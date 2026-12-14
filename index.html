@@ -119,7 +119,11 @@ textarea{padding:16px}
 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23000000' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:48px;cursor:pointer}
 select:hover,input:hover,textarea:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 textarea{min-height:136px;resize:vertical}
-.res{margin:16px 0 24px;font:400 15px/20px var(--mono)}
+.sec.gs,.gs{padding-bottom:0}
+.sh.ru{border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:0}
+.ru+.cards .card:nth-child(n),.res+.cards .card:nth-child(n){padding-top:16px}
+.res{margin:16px 0 0;padding-bottom:16px;border-bottom:1px solid var(--ink);font:400 15px/20px var(--mono)}
+.res+.notice{border-top:0;margin-top:0;padding-bottom:64px}
 
 /* passi e prezzi */
 .steps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--m)}
@@ -260,6 +264,7 @@ h2{font-size:32px;line-height:28px}
 .sh h2{grid-column:1/-1}.sh .tl{grid-column:1/-1;margin-top:8px}
 .sh{margin-bottom:16px}
 .sec{padding:32px 0 48px}
+.sec.gs{padding-bottom:0}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;padding-bottom:24px}
 .card:nth-child(n){border-left:1px solid var(--ink)}.card:nth-child(n)::before{display:block;left:0;right:0}
@@ -413,7 +418,7 @@ return `<section class="hero hh"><div class="w g">
 <a class="choice c2" href="#vendi"><span class="t">Vendi la tua moto ${ARR}</span><span class="s">Annuncio online in pochi minuti, da 9,99 €</span></a>
 </div>
 </section>
-<section class="sec"><div class="w"><div class="sh"><h2>Ultime moto in vendita</h2><a class="tl" href="#moto">Vedi tutte le ${M.length} moto ${ARR}</a></div>
+<section class="sec gs"><div class="w"><div class="sh ru"><h2>Ultime moto in vendita</h2><a class="tl" href="#moto">Vedi tutte le ${M.length} moto ${ARR}</a></div>
 <div class="cards">${M.slice(0,6).map(card).join('')}</div></div></section>
 <section class="sec soft"><div class="w"><div class="sh"><h2>Vendere è semplice</h2></div>${steps}
 <div style="margin-top:32px">${prices}</div>
@@ -427,7 +432,7 @@ const any=Object.keys(S0).some(k=>k!='ord'&&S[k]);
 return `<div class="fbar" role="search" aria-label="Filtra le moto"><div class="fld fq" style="margin:0"><label for="f-q">Cerca per parola</label><input type="search" id="f-q" value="${esc(S.q)}" placeholder="Modello, stile o città" autocomplete="off"></div>${sel('mar','Marca',MAR)}${sel('sti','Stile',STF)}${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('cc','Cilindrata',CC.map(x=>x[0]))}${sel('km','Chilometri',KM.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="fa2">${any?`<button type="button" class="btn b3" data-reset>Togli i filtri</button>`:''}</div></div>
 <div class="res"><p aria-live="polite"><strong>${r.length} ${r.length==1?'moto trovata':'moto trovate'}</strong>${any?' con i filtri scelti':''}</p></div>
 ${r.length?`<div class="cards">${r.map(card).join('')}</div>`:`<div class="notice"><p>Nessuna moto con questi filtri. Prova a togliere qualche filtro.</p><p style="margin-top:12px"><button type="button" class="btn b2 sm" data-reset>Togli i filtri</button></p></div>`}`}
-function moto(){return `<section class="hero" style="padding-bottom:0"><div class="w g"><h1>Moto in vendita</h1><div class="hl"><p class="lead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></div></section><section style="padding:24px 0 64px"><div class="w" id="catw">${catalogo()}</div></section>`}
+function moto(){return `<section class="hero" style="padding-bottom:0"><div class="w g"><h1>Moto in vendita</h1><div class="hl"><p class="lead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></div></section><section class="gs" style="padding-top:24px"><div class="w" id="catw">${catalogo()}</div></section>`}
 
 function annuncio(m){
 const gal=m.gal||[m.img];const tel=m.n%2==1;
