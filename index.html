@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Griglia (invisibile): desktop 12 colonne, margine = gutter = 24 px; mobile 4 colonne, 16 px. Modulo verticale 8 px. */
-:root{color-scheme:light;--bg:#f3f2ee;--ink:#121211;--g:#5d5c58;--or:#c2410c;--orh:#9a3412;--m:24px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
+:root{color-scheme:light;--bg:#ffffff;--ink:#121211;--g:#5d5c58;--or:#c2410c;--orh:#9a3412;--m:24px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/24px var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
@@ -63,16 +63,16 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .hero{padding:40px 0 64px}
 .hl{grid-column:1/6;grid-row:2;margin-top:40px}
 .hl .lead{max-width:30ch}
-.choose{grid-column:7/13;grid-row:2;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--m);margin-top:40px;align-self:start}
+.choose{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .hfig{margin-top:64px;row-gap:24px}
 .hfig figure{grid-column:span 6}
 .hfig img{width:100%;aspect-ratio:5/4;object-fit:cover}
-.choice{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:144px;padding:16px;text-decoration:none}
-.choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(28px,2.8vw,40px);line-height:1;letter-spacing:-.03em}
-.choice .t .ic{width:32px;height:32px;margin-top:2px;stroke-width:2}
+.choice{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:176px;padding:16px calc(var(--m)/2) 16px var(--m);text-decoration:none;background:#fff;color:var(--ink)}
+.choice.c2{border-left:1px solid var(--ink);padding:16px var(--m) 16px calc(var(--m)/2)}
+.choice:hover{background:var(--ink);color:#fff}
+.choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(32px,4.4vw,72px);line-height:.9;letter-spacing:-.03em}
+.choice .t .ic{width:clamp(28px,3vw,48px);height:clamp(28px,3vw,48px);margin-top:4px;stroke-width:2}
 .choice .s{font:400 15px/24px var(--mono);letter-spacing:-.01em}
-.choice.c1{background:var(--or);color:#fff}.choice.c1:hover{background:var(--orh)}
-.choice.c2{background:var(--ink);color:var(--bg)}.choice.c2:hover{background:#3a3a38}
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--m);margin-top:24px;padding-top:8px;border-top:1px solid var(--ink);font:400 15px/24px var(--mono);letter-spacing:-.01em}
 .trust li{display:flex;gap:8px;align-items:flex-start}
 .trust .ic{width:16px;height:16px;margin-top:4px}
@@ -217,14 +217,16 @@ h2{font-size:26px;line-height:32px}
 h1{font-size:48px;line-height:44px}
 h2{font-size:32px;line-height:32px}
 .sh h2{font-size:48px;line-height:44px}
-.hl,.choose{grid-column:1/-1;grid-row:auto}
+.hl,
 .hl{margin-top:16px}
-.choose{grid-template-columns:1fr;row-gap:8px;margin-top:24px}
+.choose{grid-template-columns:1fr;margin-top:24px}
+.choice,.choice.c2{padding:16px var(--m)}
+.choice.c2{border-left:0;border-top:1px solid var(--ink)}
 .hfig{margin-top:48px;row-gap:16px}
 .hfig figure{grid-column:span 2}
 .hfig img{aspect-ratio:4/5}
-.choice{min-height:96px;gap:8px}
-.choice .t{font-size:32px;line-height:32px}
+.choice{min-height:112px;gap:16px}
+.choice .t{font-size:36px;line-height:32px}
 .trust{grid-template-columns:1fr}
 .sh h2{grid-column:1/-1}.sh .tl{grid-column:1/-1;margin-top:8px}
 .sh{margin-bottom:24px}
@@ -359,10 +361,10 @@ return `<section class="hero"><div class="w g">
 <h1 class="h1x">Compra e vendi moto custom, da privato a privato.</h1>
 <div class="hl"><p class="lead">Harley-Davidson, bobber e chopper messe in vendita da chi le ha guidate.</p>
 <ul class="trust"><li>${CHK} Senza registrazione</li><li>${CHK} Contatto diretto con chi vende</li><li>${CHK} Nessun rinnovo automatico</li></ul></div>
+</div>
 <div class="choose">
 <a class="choice c1" href="#moto"><span class="t">Cerca una moto ${ARR}</span><span class="s">${M.length} moto in vendita in tutta Italia</span></a>
 <a class="choice c2" href="#vendi"><span class="t">Vendi la tua moto ${ARR}</span><span class="s">Annuncio online in pochi minuti, da 9,99 €</span></a>
-</div>
 </div>
 <div class="w g hfig"><figure><img src="${IMG}hero-a.webp" width="825" height="660" alt="Harley-Davidson Sportster XL 1200 trasformata in bobber, vista di lato"><figcaption>Annuncio 031, Sportster XL 1200 del 1998.</figcaption></figure><figure><img src="${IMG}hero2.webp" width="825" height="660" alt="Dettaglio del motore della stessa Sportster"><figcaption>Lo stesso motore, da vicino.</figcaption></figure></div></section>
 <section class="sec"><div class="w"><div class="sh"><h2>Ultime moto in vendita</h2><a class="tl" href="#moto">Vedi tutte le ${M.length} moto ${ARR}</a></div>
