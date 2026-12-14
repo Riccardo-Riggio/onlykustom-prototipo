@@ -113,7 +113,6 @@ figcaption,.cap{margin-top:8px;font:400 var(--mo) var(--mono);letter-spacing:-.0
 .card h3{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.1vw,30px);line-height:.88;letter-spacing:-.03em}
 .card{transition:background-color .15s,color .15s}.card:hover,.card:focus-visible{background:var(--ink);color:#fff}
 .card:hover .no,.card:hover .meta,.card:hover .pz,.card:hover h3,.card:focus-visible .no,.card:focus-visible .meta,.card:focus-visible .pz,.card:focus-visible h3{color:#fff}
-.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .card .meta{font:400 var(--mo) var(--mono);letter-spacing:-.01em;color:var(--g);margin-top:8px}
 .card .pz{font-size:19px;line-height:22px;font-weight:500;margin-top:8px}
 
@@ -339,7 +338,7 @@ footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
 .nav a{position:relative;min-height:48px;justify-self:stretch;margin:0 calc(var(--m) / -2);padding:0 calc(var(--m) / 2);color:var(--ink);transition:background-color .12s,color .12s}
 .nav a:last-child{margin-right:calc(var(--m) * -1);padding-right:var(--m)}
 .nav a:hover,.nav a:focus-visible{background:var(--ink);color:#fff;text-decoration-line:none;outline:0}
-.nav a[aria-current]:hover{text-decoration-line:underline}
+.nav a[aria-current]:hover,.nav a[aria-current]:focus-visible{text-decoration-line:none}
 .nav a::before{content:"";position:absolute;top:0;bottom:-1px;left:0;border-left:1px solid var(--ink)}
 .steps,.prices{row-gap:0;border-top:1px solid currentColor}
 .step,.price{position:relative;border-top:0;padding-bottom:var(--s)}
@@ -441,7 +440,7 @@ background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-rep
 .csl{position:absolute;z-index:25;top:100%;left:0;right:0;margin:0;padding:0;list-style:none;background:#fff;color:#000;border:1px solid var(--ink);border-top:0;max-height:min(360px,60vh);overflow:auto}
 .csl li{padding:12px 16px;font-size:17px;line-height:20px;cursor:pointer;border-top:1px solid var(--ink)}
 .csl li:first-child{border-top:0}
-.csl li:hover,.csl li:focus{background:var(--ink);color:#fff;outline:0}
+.csl li:hover,.csl li:focus{background:var(--ink);color:#fff;outline:0;text-decoration:none}
 .csl li[aria-selected=true]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .csl li[aria-disabled]{opacity:.4;cursor:default}
 .csl li[aria-disabled]:hover{background:#fff;color:#000}
