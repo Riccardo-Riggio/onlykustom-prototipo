@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Griglia (invisibile): desktop 12 colonne, margine = gutter = 24 px; mobile 4 colonne, 16 px. Modulo verticale 8 px. */
-:root{color-scheme:light;--bg:#ffffff;--ink:#121211;--g:#5d5c58;--or:#c2410c;--orh:#9a3412;--m:24px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
+:root{color-scheme:light;--bg:#ffffff;--ink:#000000;--g:#000000;--or:#ff4800;--orh:#a82e04;--m:24px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/24px var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
@@ -24,7 +24,7 @@ h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
 ul{list-style:none}
 button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 [tabindex="-1"]:focus{outline:0}
 .skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:12px 16px;z-index:20}.skip:focus{top:12px}
 .w{max-width:1920px;margin:0 auto;padding:0 var(--m)}
@@ -42,12 +42,12 @@ h3{font-size:19px;line-height:24px;font-weight:500;letter-spacing:-.01em}
 
 /* pulsanti: rettangoli pieni, testo esplicito, 56 px */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px;padding:0 16px;border:1px solid transparent;border-radius:0;font:500 17px/24px var(--sans);text-decoration:none;cursor:pointer;text-align:left}
-.b1{background:var(--or);color:#fff}.b1:hover{background:var(--orh)}
-.b2{background:var(--ink);color:var(--bg)}.b2:hover{background:#3a3a38}
-.b3{background:transparent;color:inherit;border-color:currentColor}.b3:hover{background:rgba(127,127,127,.12)}
+.b1{background:var(--or);color:#000}.b1:hover{background:var(--orh);color:#fff}
+.b2{background:var(--ink);color:var(--bg)}.b2:hover{background:var(--orh)}
+.b3{background:transparent;color:inherit;border-color:currentColor}.b3:hover{background:var(--ink);color:#fff}
 .sm{min-height:48px}
 .tl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:400 15px/24px var(--mono);letter-spacing:-.01em;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background:none;border:0;padding:0;cursor:pointer}
-.tl:hover{color:var(--or)}
+.tl:hover{color:var(--orh)}
 
 /* testata: logo col 1-2, menu col 3-10 (2 colonne per voce), pulsante col 11-12 */
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ink)}
@@ -69,7 +69,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .hfig img{width:100%;aspect-ratio:5/4;object-fit:cover}
 .choice{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:176px;padding:16px calc(var(--m)/2) 16px var(--m);text-decoration:none;background:#fff;color:var(--ink)}
 .choice.c2{border-left:1px solid var(--ink);padding:16px var(--m) 16px calc(var(--m)/2)}
-.choice:hover{background:var(--ink);color:#fff}
+.choice:hover{background:var(--or);color:#000}
 .choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(32px,4.4vw,72px);line-height:.9;letter-spacing:-.03em}
 .choice .t .ic{width:clamp(28px,3vw,48px);height:clamp(28px,3vw,48px);margin-top:4px;stroke-width:2}
 .choice .s{font:400 15px/24px var(--mono);letter-spacing:-.01em}
@@ -81,7 +81,7 @@ figcaption,.cap{margin-top:8px;font:400 15px/24px var(--mono);letter-spacing:-.0
 /* sezioni: un solo filetto in testa */
 .sec{padding:24px 0 96px;border-top:1px solid var(--ink)}
 .soft{background:var(--ink);color:var(--bg);border-top:0;padding-top:24px}
-.soft .gr{color:#aeaca5}
+.soft .gr{color:#fff}
 .sh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);align-items:baseline;margin-bottom:40px}
 .sh h2{grid-column:1/9}
 .sh .tl{grid-column:10/13;justify-self:start}
@@ -89,7 +89,7 @@ figcaption,.cap{margin-top:8px;font:400 15px/24px var(--mono);letter-spacing:-.0
 /* card: numero in prima colonna, testo dalla seconda */
 .cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px var(--m)}
 .card{grid-column:span 4;display:grid;grid-template-columns:subgrid;row-gap:16px;align-content:start;text-decoration:none}
-.card img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 85%;background:#e3e1db}
+.card img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 85%;background:#fff}
 .card .no{grid-column:1;grid-row:2;font:400 15px/24px var(--mono);color:var(--g)}
 .card .tx{grid-column:2/-1;grid-row:2}
 .card h3{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:28px;letter-spacing:-.03em}
@@ -104,7 +104,7 @@ figcaption,.cap{margin-top:8px;font:400 15px/24px var(--mono);letter-spacing:-.0
 .fld label{display:block;font:400 15px/24px var(--mono);letter-spacing:-.01em;margin-bottom:8px}
 select,input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:#fff;font-size:17px;line-height:24px}
 textarea{padding:16px}
-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23121211' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:48px;cursor:pointer}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23000000' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:48px;cursor:pointer}
 select:hover,input:hover,textarea:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 textarea{min-height:136px;resize:vertical}
 .res{margin:16px 0 40px;font:400 15px/24px var(--mono)}
@@ -125,7 +125,7 @@ textarea{min-height:136px;resize:vertical}
 .sk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--m);align-items:start}
 .gal{grid-column:1/8;display:grid;grid-template-columns:subgrid}
 .gal>*{grid-column:1/-1}
-.gm img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e3e1db}
+.gm img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
 .gnav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:16px}
 .gnav .btn{width:56px;padding:0;justify-content:center}
 .gnav p{font:400 15px/24px var(--mono)}
@@ -145,7 +145,7 @@ textarea{min-height:136px;resize:vertical}
 .spec{display:grid;grid-template-columns:subgrid;margin-top:24px}
 .gal .spec,.gal .desc,.gal .form,.gal section>p{grid-column:1/-1}
 .spec{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--m)}
-.spec div{padding:8px 0;border-bottom:1px solid #b9b7b0}
+.spec div{padding:8px 0;border-bottom:1px solid var(--ink)}
 .spec dt{font:400 15px/24px var(--mono);color:var(--g)}
 .desc{max-width:62ch}
 .mbar{display:none}
@@ -154,22 +154,22 @@ textarea{min-height:136px;resize:vertical}
 /* moduli */
 .form{max-width:calc((100% + var(--m)) * 7 / 12 - var(--m))}
 .gal .form{max-width:none}
-.prog{height:2px;background:#b9b7b0;margin:16px 0 40px}
-.prog span{display:block;height:2px;background:var(--ink)}
+.prog{height:2px;background:var(--ink);margin:16px 0 40px}
+.prog span{display:block;height:2px;background:var(--or)}
 .fld{margin-bottom:24px}
 .hint{font:400 15px/24px var(--mono);color:var(--g);margin-top:8px}
-.err{color:#b42318;font-size:16px;line-height:24px;margin-top:8px;font-weight:500}
+.err{color:var(--orh);font-size:16px;line-height:24px;margin-top:8px;font-weight:500}
 .chk{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;cursor:pointer}
 .chk input{width:24px;height:24px;margin:0;accent-color:var(--ink);flex:none}
 .opts2{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--m)}
 .opt{display:block;border:1px solid var(--ink);padding:16px;cursor:pointer;background:#fff}
 .opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink)}
-.opt:has(input:focus-visible){outline:3px solid #1d4ed8;outline-offset:3px}
+.opt:has(input:focus-visible){outline:3px solid var(--or);outline-offset:3px}
 .opt input{accent-color:var(--ink);width:20px;height:20px;margin:0 8px 0 0;vertical-align:-4px}
 .opt .v{display:block;font:400 32px/40px var(--sans);letter-spacing:-.03em;margin-top:8px}
 .up{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px dashed var(--ink);padding:24px 16px;cursor:pointer;background:#fff}
 .up:hover{border-style:solid}
-.up:has(input:focus-visible){outline:3px solid #1d4ed8;outline-offset:3px}
+.up:has(input:focus-visible){outline:3px solid var(--or);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .prev{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
 .prev img{aspect-ratio:1;object-fit:cover}
@@ -184,16 +184,16 @@ details[open] summary::after{background:linear-gradient(currentColor,currentColo
 details p{padding:0 0 24px;max-width:62ch}
 .faq{max-width:calc((100% + var(--m)) * 8 / 12 - var(--m))}
 
-footer{background:var(--ink);color:var(--bg);padding:24px 0 40px;border-top:1px solid #4a4946}
+footer{background:var(--ink);color:var(--bg);padding:24px 0 40px;border-top:1px solid #fff}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:4px}
 footer .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:40px}
 footer .cols>div:first-child{grid-column:1/5}
 footer .cols>div:nth-child(2){grid-column:7/9}
 footer .cols>div:nth-child(3){grid-column:9/11}
 footer .cols>div:nth-child(4){grid-column:11/13}
-footer h2{font:400 15px/24px var(--mono);letter-spacing:-.01em;text-transform:none;color:#aeaca5;margin-bottom:8px}
+footer h2{font:400 15px/24px var(--mono);letter-spacing:-.01em;text-transform:none;color:#fff;margin-bottom:8px}
 footer li{margin-bottom:8px}
-footer .leg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:8px;border-top:1px solid #4a4946;margin-top:64px;padding-top:16px;font:400 15px/24px var(--mono);color:#aeaca5}
+footer .leg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:8px;border-top:1px solid #fff;margin-top:64px;padding-top:16px;font:400 15px/24px var(--mono);color:#fff}
 footer .leg p:first-child{grid-column:1/7}footer .leg p:last-child{grid-column:7/13}
 .pt{border-collapse:collapse;width:100%;font-size:16px;line-height:24px}
 .pt th,.pt td{text-align:left;vertical-align:top;padding:8px var(--m) 16px 0;border-top:1px solid var(--ink)}
@@ -481,7 +481,7 @@ function progetto(){return `<section class="hero"><div class="w"><h1>Note di pro
 function nf(){return `<section class="hero"><div class="w"><h1>Pagina non trovata</h1><p class="lead" style="margin-top:12px">L'indirizzo è sbagliato oppure l'annuncio è scaduto.</p><p style="margin-top:24px"><a class="btn b1" href="#moto">Vedi le moto in vendita ${ARR}</a></p></div></section>`}
 
 document.getElementById('footer').innerHTML=`<div class="w"><div class="cols">
-<div><p class="logo">OnlyKustom</p><p style="margin-top:8px;color:#aeaca5;max-width:32ch">Compravendita di moto custom e Harley-Davidson tra privati.</p></div>
+<div><p class="logo">OnlyKustom</p><p style="margin-top:8px;color:#fff;max-width:32ch">Compravendita di moto custom e Harley-Davidson tra privati.</p></div>
 <div><h2>Moto</h2><ul><li><a href="#moto">Cerca una moto</a></li><li><a href="#vendi">Vendi la tua moto</a></li><li><a href="#accedi">I tuoi annunci</a></li></ul></div>
 <div><h2>Aiuto</h2><ul><li><a href="#domande">Domande frequenti</a></li><li><a href="#legale">Segnala un annuncio</a></li><li><a href="#legale">Contatti</a></li></ul></div>
 <div><h2>Legale</h2><ul><li><a href="#legale">Condizioni</a></li><li><a href="#legale">Privacy</a></li><li><a href="#legale">Cookie</a></li><li><a href="#legale">Dichiarazione di accessibilità</a></li></ul></div></div>
