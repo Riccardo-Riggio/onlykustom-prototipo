@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Griglia (invisibile): desktop 12 colonne, margine = gutter = 24 px; mobile 4 colonne, 16 px. Modulo verticale 8 px. */
-:root{color-scheme:light;--bg:#ffffff;--ink:#000000;--g:#000000;--or:#ff4800;--orh:#a82e04;--m:24px;--hh:49px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
+:root{color-scheme:light;--bg:#ffffff;--ink:#000000;--g:#000000;--or:#ff4800;--orh:#a82e04;--gr:#ececec;--m:24px;--hh:49px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--hh) + 24px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/22px var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
@@ -102,6 +102,7 @@ figcaption,.cap{margin-top:8px;font:400 15px/20px var(--mono);letter-spacing:-.0
 .card .no{grid-column:1;grid-row:2;font:400 15px/20px var(--mono);color:var(--g)}
 .card .tx{grid-column:2/-1;grid-row:2}
 .card h3{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:26px;letter-spacing:-.03em}
+.card{transition:background-color .15s}.card:hover,.card:focus-visible{background:var(--gr)}
 .card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .card .meta{font:400 15px/20px var(--mono);letter-spacing:-.01em;color:var(--g);margin-top:8px}
 .card .pz{font-size:19px;line-height:22px;font-weight:500;margin-top:8px}
