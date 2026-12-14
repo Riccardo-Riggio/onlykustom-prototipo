@@ -382,9 +382,9 @@ footer .cols>div:nth-child(3)::before{display:block;top:0;bottom:0}
 #wnext{grid-column:4/7;grid-row:1}#wback{grid-column:7/10;grid-row:1}
 #pmsg{margin-top:var(--s)}#pmsg:empty{display:none}
 @media (max-width:900px){
-.wsteps{grid-template-columns:repeat(3,minmax(0,1fr))}
-.wsteps li{grid-column:span 1}
-.wsteps .sl{display:none}.wsteps .ts{display:inline}
+.wsteps{grid-template-columns:1fr}
+.wsteps li{grid-column:1/-1;margin:0;display:none}.wsteps li.on{display:flex;padding-left:12px}
+.wsteps li.on .n::after{content:" / 03"}
 #pf .fld,#pf .rw,#pf .fa{grid-template-columns:repeat(4,minmax(0,1fr))}
 #pf .fld>label,#pf .rl,#pf .fld>input,#pf .fld>select,#pf .fld>textarea,#pf .rv,#pf .hint,#pf .err,#pf .prev{grid-column:1/-1;grid-row:auto}
 #pf .fld>label:has(+textarea){padding-top:0}
