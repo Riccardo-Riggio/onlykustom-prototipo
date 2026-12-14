@@ -377,7 +377,7 @@ footer .cols>div:nth-child(3)::before{display:block;top:0;bottom:0}
 #pf .prev{grid-column:4/13}
 #pf .prev:empty{display:none}
 #pf .opts2{margin:0}
-#pf .fa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);margin:0;padding:var(--s) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#pf .fa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);margin:0;padding:var(--s) 0 0}
 #pf .fa .btn{min-width:0;width:100%;justify-content:space-between}
 #wnext{grid-column:4/7;grid-row:1}#wback{grid-column:7/10;grid-row:1}
 #pmsg{margin-top:var(--s)}#pmsg:empty{display:none}
@@ -399,8 +399,8 @@ footer .cols>div:nth-child(3)::before{display:block;top:0;bottom:0}
 .mmenu[hidden]{display:none}
 .mmh{min-height:48px;border-bottom:1px solid #fff}
 .mmh .mlogo{grid-column:1/4;align-self:center;color:#fff}.mmh .mlogo svg{display:block;height:14px;width:auto}
-.mmenu nav{display:flex;flex-direction:column;padding:0 var(--m)}
-.mmenu nav a{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;font-size:48px;line-height:38px;color:var(--or);text-decoration:none;padding:var(--s) 0;border-bottom:1px solid #fff}
+.mmenu nav{display:flex;flex-direction:column;padding:var(--s) var(--m)}
+.mmenu nav a{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;font-size:48px;line-height:38px;color:var(--or);text-decoration:none;padding:3px 0}
 .mmenu nav a:hover,.mmenu nav a:focus-visible{color:#fff;outline:0}
 .mmenu nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 @media (max-width:900px){
@@ -413,6 +413,20 @@ footer .cols>div:nth-child(3)::before{display:block;top:0;bottom:0}
 .mmh .mx{color:#fff}.mmh .mx::before{border-color:#fff;bottom:0}
 .mmh .mx:hover,.mmh .mx:focus-visible{background:#fff;color:#000}
 }
+
+
+/* campi senza riquadro: solo un cursore che lampeggia dove si inizia a scrivere */
+#pf .fld>input,#pf .fld>textarea{border:0;background-color:transparent;padding:0;min-height:24px;font-size:17px;line-height:24px;box-shadow:none;outline:0;caret-color:var(--ink);
+background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 50%;background-size:1px 22px;animation:caret 1.06s steps(1) infinite}
+#pf .fld>textarea{min-height:96px;background-position:0 1px;resize:vertical}
+#pf .fld>input:focus,#pf .fld>textarea:focus,#pf .fld>input:not(:placeholder-shown),#pf .fld>textarea:not(:placeholder-shown){background-image:none;animation:none}
+#pf .fld>input::placeholder,#pf .fld>textarea::placeholder{color:transparent}
+#pf .fld>input:hover,#pf .fld>textarea:hover{box-shadow:none}
+#pf .fld:focus-within>label{text-decoration:underline;text-underline-offset:4px}
+#pf .fld>select{border:0;padding:0 32px 0 0;min-height:24px;background-position:right 0 center;background-color:transparent}
+#pf .fld>select:hover{box-shadow:none}
+@keyframes caret{50%{background-size:0 22px}}
+@media (prefers-reduced-motion:reduce){#pf .fld>input,#pf .fld>textarea{animation:none}}
 
 /* apertura: da OK a ONLY KUSTOM, una volta per sessione */
 #intro{position:fixed;inset:0;z-index:50;background:var(--or);color:#000;display:grid;place-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1);cursor:pointer}
@@ -594,22 +608,22 @@ return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div cl
 <form id="pf" novalidate>
 <fieldset class="ws" data-w="0" style="border:0;padding:0;margin:0"><legend class="sr">Il tuo account</legend>
 <div class="rw"><p class="rl">Hai già un account?</p><p class="rv"><a href="#accedi">Accedi</a></p></div>
-<div class="fld"><label for="vn">Nome e cognome</label><input type="text" id="vn" autocomplete="name"><p class="err" id="vn-e" hidden></p></div>
-<div class="fld"><label for="ve">Email</label><input type="email" id="ve" autocomplete="email"><p class="hint">Qui ricevi i messaggi di chi è interessato.</p><p class="err" id="ve-e" hidden></p></div>
-<div class="fld"><label for="vp">Password</label><input type="password" id="vp" autocomplete="new-password"><p class="hint">Almeno 8 caratteri.</p><p class="err" id="vp-e" hidden></p></div>
+<div class="fld"><label for="vn">Nome e cognome</label><input type="text" id="vn" autocomplete="name" placeholder=" "><p class="err" id="vn-e" hidden></p></div>
+<div class="fld"><label for="ve">Email</label><input type="email" id="ve" autocomplete="email" placeholder=" "><p class="hint">Qui ricevi i messaggi di chi è interessato.</p><p class="err" id="ve-e" hidden></p></div>
+<div class="fld"><label for="vp">Password</label><input type="password" id="vp" autocomplete="new-password" placeholder=" "><p class="hint">Almeno 8 caratteri.</p><p class="err" id="vp-e" hidden></p></div>
 <div class="rw"><p class="rl">Condizioni</p><label class="chk rv"><input type="checkbox" id="vc"><span>Accetto le <a href="#legale">condizioni</a> e ho letto l'<a href="#legale">informativa privacy</a></span></label><p class="err" id="vc-e" hidden></p></div>
 </fieldset>
 <fieldset class="ws" data-w="1" hidden style="border:0;padding:0;margin:0"><legend class="sr">La tua moto</legend>
-<div class="fld"><label for="pmo">Marca e modello</label><input type="text" id="pmo" placeholder="Per esempio: Harley-Davidson Sportster 1200"><p class="err" id="pmo-e" hidden></p></div>
-<div class="fld"><label for="pa">Anno</label><input type="number" id="pa" inputmode="numeric"></div><div class="fld"><label for="pk">Chilometri</label><input type="number" id="pk" inputmode="numeric"></div>
-<div class="fld"><label for="pp">Prezzo in euro</label><input type="number" id="pp" inputmode="numeric"><p class="err" id="pp-e" hidden></p></div><div class="fld"><label for="pz">Provincia</label><input type="text" id="pz"></div>
+<div class="fld"><label for="pmo">Marca e modello</label><input type="text" id="pmo" placeholder=" "><p class="err" id="pmo-e" hidden></p></div>
+<div class="fld"><label for="pa">Anno</label><input type="number" id="pa" inputmode="numeric" placeholder=" "></div><div class="fld"><label for="pk">Chilometri</label><input type="number" id="pk" inputmode="numeric" placeholder=" "></div>
+<div class="fld"><label for="pp">Prezzo in euro</label><input type="number" id="pp" inputmode="numeric" placeholder=" "><p class="err" id="pp-e" hidden></p></div><div class="fld"><label for="pz">Provincia</label><input type="text" id="pz" placeholder=" "></div>
 <div class="fld"><label for="ps">Stile</label><select id="ps">${STI.map(x=>`<option>${x}</option>`).join('')}</select></div>
 <div class="rw"><p class="rl">Foto</p><label class="up rv"><input class="sr" type="file" id="pf1" accept="image/*" multiple><strong>Aggiungi le foto</strong></label><p class="hint">Fino a 20 foto. La prima sarà la copertina.</p><div class="prev" id="pv2"></div></div>
-<div class="fld"><label for="pd">Descrizione</label><textarea id="pd"></textarea><p class="hint">Cosa hai modificato, tagliandi, eventuali difetti.</p></div>
+<div class="fld"><label for="pd">Descrizione</label><textarea id="pd" placeholder=" "></textarea><p class="hint">Cosa hai modificato, tagliandi, eventuali difetti.</p></div>
 </fieldset>
 <fieldset class="ws" data-w="2" hidden style="border:0;padding:0;margin:0"><legend class="sr">Durata e pubblicazione</legend>
 <div class="rw"><p class="rl">Per quanto tempo?</p><div class="opts2 rv"><label class="opt"><input type="radio" name="du" value="14" checked>14 giorni<span class="v">9,99 €</span></label><label class="opt"><input type="radio" name="du" value="30">30 giorni<span class="v">14,99 €</span></label></div></div>
-<div class="fld"><label for="vt">Telefono (facoltativo)</label><input type="tel" id="vt" autocomplete="tel"></div>
+<div class="fld"><label for="vt">Telefono (facoltativo)</label><input type="tel" id="vt" autocomplete="tel" placeholder=" "></div>
 <div class="rw"><p class="rl">Visibilità</p><label class="chk rv"><input type="checkbox" id="vs"><span>Mostra il mio numero nell'annuncio</span></label></div>
 </fieldset>
 <div class="fa"><button class="btn b1" type="submit" id="wnext">Continua ${ARR}</button><button type="button" class="btn b3" id="wback" hidden>${BACK} Indietro</button></div>
