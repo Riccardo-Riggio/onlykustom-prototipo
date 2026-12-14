@@ -428,6 +428,42 @@ background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-rep
 @keyframes caret{50%{background-size:0 22px}}
 @media (prefers-reduced-motion:reduce){#pf .fld>input,#pf .fld>textarea{animation:none}}
 
+
+/* menu a tendina del sito */
+.csel{position:relative}
+.csel>select{position:absolute;inset:0;opacity:0;pointer-events:none}
+.csb{display:block;width:100%;min-height:48px;padding:0 48px 0 16px;border:1px solid var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23000000' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center;color:#000;font-size:17px;line-height:22px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csb:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.csel.on .csb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 9l5-5 5 5' fill='none' stroke='%23000000' stroke-width='1.5'/%3E%3C/svg%3E")}
+.csel.on .csl{border-top:1px solid var(--ink)}
+.fbar .csb{border-color:#fff}
+.csl{position:absolute;z-index:25;top:100%;left:0;right:0;margin:0;padding:0;list-style:none;background:#fff;color:#000;border:1px solid var(--ink);border-top:0;max-height:min(360px,60vh);overflow:auto}
+.csl li{padding:12px 16px;font-size:17px;line-height:20px;cursor:pointer;border-top:1px solid var(--ink)}
+.csl li:first-child{border-top:0}
+.csl li:hover,.csl li:focus{background:var(--ink);color:#fff;outline:0}
+.csl li[aria-selected=true]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.csl li[aria-disabled]{opacity:.4;cursor:default}
+.csl li[aria-disabled]:hover{background:#fff;color:#000}
+#pf .fld>.csel{grid-column:4/10;grid-row:1}
+#pf .csb{border:0;padding:0 32px 0 0;min-height:24px;background-position:right 0 center;background-color:transparent}
+#pf .csb:hover{box-shadow:none}
+#pf .csel.on .csb{background-color:transparent;color:#000;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 9l5-5 5 5' fill='none' stroke='%23000000' stroke-width='1.5'/%3E%3C/svg%3E")}
+#pf .csl{top:calc(100% + 12px);border-top:1px solid var(--ink)}
+@media (max-width:900px){#pf .fld>.csel{grid-column:1/-1;grid-row:auto}}
+
+
+/* accedi: filetto verticale fino al footer, pulsanti allineati in basso */
+.acc{margin-bottom:0}
+.acc>div{padding-bottom:var(--s)}
+.acc>div:first-child{display:flex;flex-direction:column}
+.acc>div:first-child>*{max-width:calc((100% + var(--m)) * 5 / 6 - var(--m))}
+.acc>div:first-child>form{flex:1;display:flex;flex-direction:column;width:100%}
+.acc>div:last-child{display:flex;flex-direction:column}
+.acc .fa{margin-top:auto;padding-top:var(--s)}
+.acc>div:last-child>.btn{margin-top:auto;align-self:flex-start}
+.acc .lst{margin-bottom:0}
+#amsg:empty{display:none}
+
 /* apertura: da OK a ONLY KUSTOM, una volta per sessione */
 #intro{position:fixed;inset:0;z-index:50;background:var(--or);color:#000;display:grid;place-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1);cursor:pointer}
 #intro svg{width:min(86vw,1400px);height:auto;overflow:visible;transform:scale(1.8);transition:transform 1s cubic-bezier(.7,0,.2,1)}
@@ -638,7 +674,7 @@ function accedi(){return `<section class="hero"><div class="w"><h1>Accedi</h1></
 <form id="af" novalidate><div class="fld"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email"><p class="err" id="ae-e" hidden></p></div><div class="fld"><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password"><p class="hint"><a href="#accedi">Password dimenticata?</a></p></div><div class="fa"><button class="btn b1" type="submit">Accedi ${ARR}</button></div><p id="amsg" aria-live="polite" style="margin-top:12px"></p></form></div>
 <div><h2>Sei nuovo su OnlyKustom</h2><p class="lead" style="color:var(--ink)">Per vendere serve un account. Lo crei nel primo passaggio dell'annuncio.</p>
 <ul class="lst"><li><span>01</span><span>Crea il tuo account</span></li><li><span>02</span><span>Descrivi la moto</span></li><li><span>03</span><span>Scegli la durata e pubblica</span></li></ul>
-<a class="btn b2" href="#vendi">Crea il tuo account ${ARR}</a></div>
+<a class="btn b2" href="#pubblica">Crea il tuo account ${ARR}</a></div>
 </div></div></section>`}
 function legale(){return `<section class="hero"><div class="w"><div class="form"><h1>Note legali</h1><p class="lead" style="margin-top:12px">Struttura delle pagine. I testi vanno scritti e verificati da un consulente prima di attivare i pagamenti.</p>
 <dl class="spec" style="margin-top:32px">${['Ragione sociale','Sede','Partita IVA','Email e PEC','Punto di contatto (DSA)'].map(a=>`<div><dt>${a}</dt><dd class="gr">Da inserire</dd></div>`).join('')}</dl>
@@ -685,12 +721,12 @@ document.getElementById('footer').innerHTML=`<div class="w"><div class="cols">
 <div class="leg"><p>© 2026 Ragione sociale, P.IVA 00000000000. Prezzi IVA inclusa.</p></div>
 <p class="wm"><span class="lck lckd"><svg class="lckt" viewBox="569.4 261.27 141.22 34.1" fill="currentColor" role="img" aria-label="Only Kustom Motorcycles"><g transform="translate(-43.15 18)"><path d="M621.77,259.39c-4.8,0-6.18-1.45-6.18-7.9s1.1-8.22,6.18-8.22,6.18,2.06,6.18,8.22-1.38,7.9-6.18,7.9ZM621.77,246.07c-1.81,0-1.81,1.36-1.81,5.44,0,3.57,0,5.08,1.81,5.08s1.8-1.46,1.8-5.1c0-4.08,0-5.42-1.8-5.42Z"/><path d="M635.43,259l-2.57-12.34v12.34h-3.46v-15.36h6.27l2.57,12.34v-12.34h3.46v15.36h-6.27Z"/><path d="M643.74,259v-15.36h4.38v12.53h4.71v2.83h-9.09Z"/><path d="M659.25,254.35v4.65h-4.38v-4.65l-4.33-10.71h4.59l1.93,6.82,2.23-6.82h4.46l-4.5,10.71Z"/></g><g transform="translate(25.75 0)"><path d="M599.4,277v-15.36h4.38v15.36h-4.38ZM607.04,277l-3.25-8.43,2.93-6.92h4.88l-3.5,6.75,3.89,8.6h-4.95Z"/><path d="M618.7,277.38c-4.08,0-6.16-1.53-6.16-5.54v-10.2h4.38v10.28c0,1.78.42,2.65,1.78,2.65,1.49,0,1.78-.98,1.78-2.65v-10.28h4.27v10.15c0,4.38-2.17,5.59-6.05,5.59Z"/><path d="M631.68,277.38c-3.57,0-5.69-1.02-5.69-5.12v-.32h4.27v.42c0,1.57.42,2.21,1.49,2.21.83,0,1.34-.55,1.34-1.23,0-1.06-.91-1.81-2.17-2.42l-1.38-.68c-1.8-.89-3.33-1.87-3.33-4.44,0-3.57,2.7-4.55,5.8-4.55,3.42,0,5.22,1.17,5.22,4.55v.34h-4.23v-.4c0-.83-.06-1.68-1.19-1.68-.74,0-1.23.34-1.23,1.06s.68,1.38,1.64,1.87l1.3.68c3.27,1.72,3.97,2.65,3.97,5.18,0,3.57-2.87,4.52-5.8,4.52Z"/><path d="M645.09,264.44v12.55h-4.38v-12.55h-3.23v-2.8h10.83v2.8h-3.23Z"/><path d="M654.39,277.38c-4.8,0-6.18-1.45-6.18-7.9s1.1-8.22,6.18-8.22,6.18,2.06,6.18,8.22-1.38,7.9-6.18,7.9ZM654.39,264.06c-1.81,0-1.81,1.36-1.81,5.44,0,3.57,0,5.08,1.81,5.08s1.8-1.46,1.8-5.1c0-4.08,0-5.42-1.8-5.42Z"/><path d="M675.12,277v-12.53l-2.32,12.53h-4.84l-2.32-12.66v12.66h-3.63v-15.36h6.86l1.57,10.56,1.72-10.56h6.88v15.36h-3.93Z"/></g><path d="M583.84,294.99v-12.53l-2.32,12.53h-4.84l-2.31-12.66v12.66h-3.63v-15.36h6.86l1.57,10.56,1.72-10.56h6.88v15.36h-3.93Z"/><path d="M595.4,295.37c-4.8,0-6.18-1.44-6.18-7.9s1.1-8.22,6.18-8.22,6.18,2.06,6.18,8.22-1.38,7.9-6.18,7.9ZM595.4,282.05c-1.8,0-1.8,1.36-1.8,5.44,0,3.57,0,5.08,1.8,5.08s1.81-1.47,1.81-5.1c0-4.08,0-5.42-1.81-5.42Z"/><path d="M609.08,282.44v12.55h-4.38v-12.55h-3.23v-2.8h10.83v2.8h-3.23Z"/><path d="M618.39,295.37c-4.8,0-6.18-1.44-6.18-7.9s1.1-8.22,6.18-8.22,6.18,2.06,6.18,8.22-1.38,7.9-6.18,7.9ZM618.39,282.05c-1.8,0-1.8,1.36-1.8,5.44,0,3.57,0,5.08,1.8,5.08s1.81-1.47,1.81-5.1c0-4.08,0-5.42-1.81-5.42Z"/><path d="M633.53,294.99c-.11-.7-.15-1.17-.15-2,0-3.21-.06-3.99-2.02-3.99h-.98v5.99h-4.38v-15.36h6.46c2.8,0,5.33.45,5.33,4.14,0,2.12-.64,3.44-2.83,3.87,2.15.23,2.76,1,2.76,3.44.02,2.57.02,2.83.3,3.91h-4.5ZM631.47,282.39h-1.21v4.04h1.27c1.38,0,1.98-.76,1.98-1.91,0-1.7-.76-2.12-2.04-2.12Z"/><path d="M645.07,295.37c-4.69,0-6.08-1.49-6.08-7.71,0-5.27.38-8.41,5.93-8.41,3.33,0,5.97.57,5.97,4.95v.62h-4.31v-.47c0-1.23-.11-2.29-1.55-2.29-1.64,0-1.66,1.93-1.66,4.99,0,4.1.13,5.52,1.7,5.52s1.57-1.23,1.57-2.8v-.42h4.38v.47c0,4.23-1.74,5.56-5.95,5.56Z"/><path d="M659.34,290.34v4.65h-4.38v-4.65l-4.33-10.71h4.59l1.93,6.82,2.23-6.82h4.46l-4.5,10.71Z"/><path d="M669.88,295.37c-4.69,0-6.08-1.49-6.08-7.71,0-5.27.38-8.41,5.93-8.41,3.33,0,5.97.57,5.97,4.95v.62h-4.31v-.47c0-1.23-.11-2.29-1.55-2.29-1.63,0-1.66,1.93-1.66,4.99,0,4.1.13,5.52,1.7,5.52s1.57-1.23,1.57-2.8v-.42h4.38v.47c0,4.23-1.74,5.56-5.95,5.56Z"/><path d="M676.93,294.99v-15.36h4.38v12.53h4.71v2.83h-9.09Z"/><path d="M687,294.99v-15.36h9.56v2.76h-5.18v3.5h4.5v2.61h-4.5v3.72h5.18v2.76h-9.56Z"/><path d="M702.72,295.37c-3.57,0-5.69-1.02-5.69-5.12v-.32h4.27v.43c0,1.57.42,2.21,1.49,2.21.83,0,1.34-.55,1.34-1.23,0-1.06-.91-1.81-2.17-2.42l-1.38-.68c-1.8-.89-3.33-1.87-3.33-4.44,0-3.57,2.7-4.55,5.8-4.55,3.42,0,5.22,1.17,5.22,4.55v.34h-4.23v-.4c0-.83-.06-1.68-1.19-1.68-.74,0-1.23.34-1.23,1.06s.68,1.38,1.64,1.87l1.3.68c3.27,1.72,3.97,2.66,3.97,5.18,0,3.57-2.87,4.52-5.8,4.52Z"/></svg><svg class="lcko" viewBox="569.4 297.93 141.22 45.16" preserveAspectRatio="none" fill="currentColor" aria-hidden="true"><path d="M601.03,297.93c18.54,0,32.22,5.2,32.22,13.48v19.2c0,8.29-13.68,13.48-32.22,13.48-21.83,0-31.63-5.19-31.63-13.48v-19.2c0-8.29,9.8-13.48,31.63-13.48ZM601.03,333.9c2.63,0,4.27-1.78,4.27-4.6v-16.57c0-2.83-1.64-4.6-4.27-4.6-2.24,0-3.68,1.78-3.68,4.6v16.57c0,2.83,1.45,4.6,3.68,4.6Z"/><path d="M671.06,311.47h-2.63v6.77l10.32-6.77h-4.41v-12.49h35.71v12.49h-9.21l-10.39,6.77h.26l14.53,12.3h6.9v12.49h-37.81v-12.49h2.83l-8.75-6.71v6.71h2.63v12.49h-37.81v-12.49h7.23v-19.07h-7.23v-12.49h37.81v12.49Z"/></svg></span><svg class="lck lckm" viewBox="569.4 243.2 141.2 100.9" fill="currentColor" role="img" aria-label="Only Kustom Motorcycles"><path d="M621.77,259.39c-4.8,0-6.18-1.45-6.18-7.9s1.1-8.22,6.18-8.22,6.18,2.06,6.18,8.22-1.38,7.9-6.18,7.9ZM621.77,246.07c-1.81,0-1.81,1.36-1.81,5.44,0,3.57,0,5.08,1.81,5.08s1.8-1.46,1.8-5.1c0-4.08,0-5.42-1.8-5.42Z"/><path d="M635.43,259l-2.57-12.34v12.34h-3.46v-15.36h6.27l2.57,12.34v-12.34h3.46v15.36h-6.27Z"/><path d="M643.74,259v-15.36h4.38v12.53h4.71v2.83h-9.09Z"/><path d="M659.25,254.35v4.65h-4.38v-4.65l-4.33-10.71h4.59l1.93,6.82,2.23-6.82h4.46l-4.5,10.71Z"/><path d="M599.4,277v-15.36h4.38v15.36h-4.38ZM607.04,277l-3.25-8.43,2.93-6.92h4.88l-3.5,6.75,3.89,8.6h-4.95Z"/><path d="M618.7,277.38c-4.08,0-6.16-1.53-6.16-5.54v-10.2h4.38v10.28c0,1.78.42,2.65,1.78,2.65,1.49,0,1.78-.98,1.78-2.65v-10.28h4.27v10.15c0,4.38-2.17,5.59-6.05,5.59Z"/><path d="M631.68,277.38c-3.57,0-5.69-1.02-5.69-5.12v-.32h4.27v.42c0,1.57.42,2.21,1.49,2.21.83,0,1.34-.55,1.34-1.23,0-1.06-.91-1.81-2.17-2.42l-1.38-.68c-1.8-.89-3.33-1.87-3.33-4.44,0-3.57,2.7-4.55,5.8-4.55,3.42,0,5.22,1.17,5.22,4.55v.34h-4.23v-.4c0-.83-.06-1.68-1.19-1.68-.74,0-1.23.34-1.23,1.06s.68,1.38,1.64,1.87l1.3.68c3.27,1.72,3.97,2.65,3.97,5.18,0,3.57-2.87,4.52-5.8,4.52Z"/><path d="M645.09,264.44v12.55h-4.38v-12.55h-3.23v-2.8h10.83v2.8h-3.23Z"/><path d="M654.39,277.38c-4.8,0-6.18-1.45-6.18-7.9s1.1-8.22,6.18-8.22,6.18,2.06,6.18,8.22-1.38,7.9-6.18,7.9ZM654.39,264.06c-1.81,0-1.81,1.36-1.81,5.44,0,3.57,0,5.08,1.81,5.08s1.8-1.46,1.8-5.1c0-4.08,0-5.42-1.8-5.42Z"/><path d="M675.12,277v-12.53l-2.32,12.53h-4.84l-2.32-12.66v12.66h-3.63v-15.36h6.86l1.57,10.56,1.72-10.56h6.88v15.36h-3.93Z"/><path d="M583.84,294.99v-12.53l-2.32,12.53h-4.84l-2.31-12.66v12.66h-3.63v-15.36h6.86l1.57,10.56,1.72-10.56h6.88v15.36h-3.93Z"/><path d="M595.4,295.37c-4.8,0-6.18-1.44-6.18-7.9s1.1-8.22,6.18-8.22,6.18,2.06,6.18,8.22-1.38,7.9-6.18,7.9ZM595.4,282.05c-1.8,0-1.8,1.36-1.8,5.44,0,3.57,0,5.08,1.8,5.08s1.81-1.47,1.81-5.1c0-4.08,0-5.42-1.81-5.42Z"/><path d="M609.08,282.44v12.55h-4.38v-12.55h-3.23v-2.8h10.83v2.8h-3.23Z"/><path d="M618.39,295.37c-4.8,0-6.18-1.44-6.18-7.9s1.1-8.22,6.18-8.22,6.18,2.06,6.18,8.22-1.38,7.9-6.18,7.9ZM618.39,282.05c-1.8,0-1.8,1.36-1.8,5.44,0,3.57,0,5.08,1.8,5.08s1.81-1.47,1.81-5.1c0-4.08,0-5.42-1.81-5.42Z"/><path d="M633.53,294.99c-.11-.7-.15-1.17-.15-2,0-3.21-.06-3.99-2.02-3.99h-.98v5.99h-4.38v-15.36h6.46c2.8,0,5.33.45,5.33,4.14,0,2.12-.64,3.44-2.83,3.87,2.15.23,2.76,1,2.76,3.44.02,2.57.02,2.83.3,3.91h-4.5ZM631.47,282.39h-1.21v4.04h1.27c1.38,0,1.98-.76,1.98-1.91,0-1.7-.76-2.12-2.04-2.12Z"/><path d="M645.07,295.37c-4.69,0-6.08-1.49-6.08-7.71,0-5.27.38-8.41,5.93-8.41,3.33,0,5.97.57,5.97,4.95v.62h-4.31v-.47c0-1.23-.11-2.29-1.55-2.29-1.64,0-1.66,1.93-1.66,4.99,0,4.1.13,5.52,1.7,5.52s1.57-1.23,1.57-2.8v-.42h4.38v.47c0,4.23-1.74,5.56-5.95,5.56Z"/><path d="M659.34,290.34v4.65h-4.38v-4.65l-4.33-10.71h4.59l1.93,6.82,2.23-6.82h4.46l-4.5,10.71Z"/><path d="M669.88,295.37c-4.69,0-6.08-1.49-6.08-7.71,0-5.27.38-8.41,5.93-8.41,3.33,0,5.97.57,5.97,4.95v.62h-4.31v-.47c0-1.23-.11-2.29-1.55-2.29-1.63,0-1.66,1.93-1.66,4.99,0,4.1.13,5.52,1.7,5.52s1.57-1.23,1.57-2.8v-.42h4.38v.47c0,4.23-1.74,5.56-5.95,5.56Z"/><path d="M676.93,294.99v-15.36h4.38v12.53h4.71v2.83h-9.09Z"/><path d="M687,294.99v-15.36h9.56v2.76h-5.18v3.5h4.5v2.61h-4.5v3.72h5.18v2.76h-9.56Z"/><path d="M702.72,295.37c-3.57,0-5.69-1.02-5.69-5.12v-.32h4.27v.43c0,1.57.42,2.21,1.49,2.21.83,0,1.34-.55,1.34-1.23,0-1.06-.91-1.81-2.17-2.42l-1.38-.68c-1.8-.89-3.33-1.87-3.33-4.44,0-3.57,2.7-4.55,5.8-4.55,3.42,0,5.22,1.17,5.22,4.55v.34h-4.23v-.4c0-.83-.06-1.68-1.19-1.68-.74,0-1.23.34-1.23,1.06s.68,1.38,1.64,1.87l1.3.68c3.27,1.72,3.97,2.66,3.97,5.18,0,3.57-2.87,4.52-5.8,4.52Z"/><path d="M601.03,297.93c18.54,0,32.22,5.2,32.22,13.48v19.2c0,8.29-13.68,13.48-32.22,13.48-21.83,0-31.63-5.19-31.63-13.48v-19.2c0-8.29,9.8-13.48,31.63-13.48ZM601.03,333.9c2.63,0,4.27-1.78,4.27-4.6v-16.57c0-2.83-1.64-4.6-4.27-4.6-2.24,0-3.68,1.78-3.68,4.6v16.57c0,2.83,1.45,4.6,3.68,4.6Z"/><path d="M671.06,311.47h-2.63v6.77l10.32-6.77h-4.41v-12.49h35.71v12.49h-9.21l-10.39,6.77h.26l14.53,12.3h6.9v12.49h-37.81v-12.49h2.83l-8.75-6.71v6.71h2.63v12.49h-37.81v-12.49h7.23v-19.07h-7.23v-12.49h37.81v12.49Z"/></svg></p></div>`;
 
-const TT={home:'OnlyKustom: compra e vendi moto custom e Harley-Davidson tra privati',moto:'Moto custom e Harley-Davidson usate in vendita, OnlyKustom',vendi:'Vendi la tua moto, OnlyKustom',domande:'Domande frequenti, OnlyKustom',accedi:'Accedi, OnlyKustom',legale:'Note legali, OnlyKustom',progetto:'Note di progetto, OnlyKustom'};
+const TT={pubblica:'Pubblica il tuo annuncio, OnlyKustom',home:'OnlyKustom: compra e vendi moto custom e Harley-Davidson tra privati',moto:'Moto custom e Harley-Davidson usate in vendita, OnlyKustom',vendi:'Vendi la tua moto, OnlyKustom',domande:'Domande frequenti, OnlyKustom',accedi:'Accedi, OnlyKustom',legale:'Note legali, OnlyKustom',progetto:'Note di progetto, OnlyKustom'};
 const main=document.getElementById('main'),mbar=document.getElementById('mbar');
 const $=id=>document.getElementById(id);
 const err=(id,msg)=>{const e=$(id+'-e'),f=$(id);if(!e)return;if(msg){e.textContent=msg;e.hidden=false;f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby',id+'-e')}else{e.hidden=true;f.removeAttribute('aria-invalid')}};
 function route(){
-const h=(location.hash||'#home').slice(1);let html,key=h,m=null;
+const h0=(location.hash||'#home').slice(1),PA=h0==='pubblica',h=PA?'vendi':h0;let html,key=h,m=null;
 const am=h.match(/^annuncio-(\d{3})$/);if(am){m=BYN[+am[1]];key='moto'}
 const R={home,moto,vendi,domande,accedi,legale,progetto};
 if(m)html=annuncio(m);else if(R[h])html=R[h]();else{html=nf();key=''}
@@ -700,9 +736,10 @@ document.title=m?`Harley-Davidson ${m.mod} (${m.anno}) usata in vendita, OnlyKus
 document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav==key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(m){mbar.hidden=false;document.body.classList.add('has-mbar');mbar.innerHTML=`<a class="btn b1" href="#contatta">Scrivi</a>${m.n%2==1?`<button type="button" class="btn b3" id="mtel">Mostra numero</button>`:`<a class="btn b3" href="#moto">Altre moto</a>`}`}else{mbar.hidden=true;document.body.classList.remove('has-mbar')}
 window.scrollTo(0,0);const h1=main.querySelector('h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}
+if(PA&&$('modulo')){$('modulo').scrollIntoView();const t=$('wt');t.tabIndex=-1;t.focus({preventScroll:true})}
 bind(m)}
 function bind(m){
-const cw=$('catw');if(cw){cw.onchange=e=>{const x=e.target.closest('select[data-k]');if(!x)return;S[x.dataset.k]=+x.value;cw.innerHTML=catalogo();$('f-'+x.dataset.k).focus()};cw.oninput=e=>{if(e.target.id!='f-q')return;S.q=e.target.value;const c=e.target.selectionStart;cw.innerHTML=catalogo();const q=$('f-q');q.focus();q.setSelectionRange(c,c)};cw.onclick=e=>{if(!e.target.closest('[data-reset]'))return;Object.assign(S,{...S0,ord:S.ord});cw.innerHTML=catalogo();$('f-q').focus()}}
+const cw=$('catw');if(cw){cw.onchange=e=>{const x=e.target.closest('select[data-k]');if(!x)return;S[x.dataset.k]=+x.value;cw.innerHTML=catalogo();csAll(cw);($('f-'+x.dataset.k+'-b')||$('f-'+x.dataset.k)).focus()};cw.oninput=e=>{if(e.target.id!='f-q')return;S.q=e.target.value;const c=e.target.selectionStart;cw.innerHTML=catalogo();const q=$('f-q');q.focus();q.setSelectionRange(c,c)};cw.onclick=e=>{if(!e.target.closest('[data-reset]'))return;Object.assign(S,{...S0,ord:S.ord});cw.innerHTML=catalogo();$('f-q').focus()}}
 if(m){const gal=m.gal||[m.img];let k=0;
 const set=j=>{k=(j+gal.length)%gal.length;$('gm').src=IMG+gal[k]+'-l.webp';$('gm').alt=`Harley-Davidson ${m.mod} del ${m.anno}, foto ${k+1} di ${gal.length}`;if($('gc'))$('gc').textContent=`Foto ${k+1} di ${gal.length}`;main.querySelectorAll('[data-g]').forEach(b=>+b.dataset.g==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
 main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>set(k+ +b.dataset.s));
@@ -741,6 +778,32 @@ const close=(f)=>{m.hidden=true;b.setAttribute('aria-expanded','false');document
 b.onclick=open;m.querySelector('.mx').onclick=()=>close(true);
 m.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>close(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close(true)});})();
+
+/* menu a tendina con l'estetica del sito: il select nativo resta nascosto e sincronizzato */
+window.csAll=root=>{(root||document).querySelectorAll('select:not([data-cs])').forEach(sel=>{
+sel.dataset.cs=1;const w=document.createElement('div');w.className='csel';sel.parentNode.insertBefore(w,sel);w.appendChild(sel);
+sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+const id=sel.id||('cs'+Math.random().toString(36).slice(2));const lab=sel.id?document.querySelector('label[for="'+sel.id+'"]'):null;
+const b=document.createElement('button');b.type='button';b.className='csb';b.id=id+'-b';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+if(lab){lab.id=lab.id||id+'-l';lab.htmlFor=b.id;b.setAttribute('aria-labelledby',lab.id+' '+b.id)}
+const ul=document.createElement('ul');ul.className='csl';ul.setAttribute('role','listbox');ul.hidden=true;if(lab)ul.setAttribute('aria-labelledby',lab.id);
+[...sel.options].forEach((o,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.tabIndex=-1;li.textContent=o.textContent;li.dataset.i=i;if(o.disabled)li.setAttribute('aria-disabled','true');ul.appendChild(li)});
+const sync=()=>{const o=sel.options[sel.selectedIndex];b.textContent=o?o.textContent:'';[...ul.children].forEach((li,i)=>li.setAttribute('aria-selected',i==sel.selectedIndex))};
+const items=()=>[...ul.children].filter(li=>!li.hasAttribute('aria-disabled'));
+const close=f=>{ul.hidden=true;b.setAttribute('aria-expanded','false');w.classList.remove('on');if(f)b.focus()};
+const open=()=>{document.querySelectorAll('.csel.on').forEach(x=>{if(x!==w&&x._close)x._close()});ul.hidden=false;b.setAttribute('aria-expanded','true');w.classList.add('on');(ul.children[sel.selectedIndex]||items()[0]).focus()};
+w._close=()=>close(false);
+const pick=li=>{if(!li||li.hasAttribute('aria-disabled'))return;sel.selectedIndex=+li.dataset.i;sync();close(true);sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))};
+b.onclick=()=>{if(ul.hidden)open();else close(true)};
+b.onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();open()}};
+ul.onclick=e=>pick(e.target.closest('li'));
+ul.onkeydown=e=>{const it=items(),k=it.indexOf(document.activeElement);
+if(e.key=='ArrowDown'){e.preventDefault();(it[k+1]||it[k]||it[0]).focus()}else if(e.key=='ArrowUp'){e.preventDefault();(it[k-1]||it[0]).focus()}
+else if(e.key=='Home'){e.preventDefault();it[0].focus()}else if(e.key=='End'){e.preventDefault();it[it.length-1].focus()}
+else if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(document.activeElement)}else if(e.key=='Escape'){e.preventDefault();close(true)}else if(e.key=='Tab'){close(false)}};
+w.insertBefore(b,sel);w.appendChild(ul);sync();sel.addEventListener('change',sync)})};
+document.addEventListener('click',e=>{document.querySelectorAll('.csel.on').forEach(w=>{if(!w.contains(e.target))w._close()})});
+new MutationObserver(()=>csAll(document)).observe(document.getElementById('main'),{childList:true,subtree:true});csAll(document);
 </script>
 </body>
 </html>
