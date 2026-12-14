@@ -200,7 +200,9 @@ textarea{min-height:136px;resize:vertical}
 .prog span{display:block;height:3px;margin-top:-1px;background:var(--or)}
 .fld{margin-bottom:16px}
 .hint{font:400 var(--mo) var(--mono);color:var(--g);margin-top:8px}
-.err{color:var(--orh);font-size:16px;line-height:20px;margin-top:8px;font-weight:500}
+.err{font:400 var(--mo) var(--mono);color:var(--orh);margin-top:8px}
+.fld:has(.err:not([hidden])) .hint,.rw:has(.err:not([hidden])) .hint{display:none}
+#pf .fld:has(.err:not([hidden]))>label,#pf .rw:has(.err:not([hidden]))>.rl{color:var(--orh)}
 .chk{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;cursor:pointer}
 .chk input{width:24px;height:24px;margin:0;accent-color:var(--ink);flex:none}
 .opts2{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--m)}
@@ -371,7 +373,7 @@ footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
 #pf .fld>textarea{align-self:start}
 #pf .fld>label:has(+textarea){align-self:start;padding-top:14px}
 #pf .hint{grid-column:10/13;grid-row:1;margin:0}
-#pf .err{grid-column:4/10;grid-row:2;margin:0}
+#pf .err{grid-column:10/13;grid-row:1;margin:0}
 #pf .rv.chk{margin:0}
 #pf .prev{grid-column:4/13}
 #pf .prev:empty{display:none}
@@ -754,7 +756,7 @@ if(pf){let w=0;const ws=[...pf.querySelectorAll('.ws')],T=['Il tuo account','La 
 const show=()=>{ws.forEach((f,i)=>f.hidden=i!=w);document.querySelectorAll('.wsteps li').forEach((l,i)=>{l.classList.toggle('on',i==w);l.classList.toggle('done',i<w);if(i==w)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});$('wback').hidden=!w;$('wnext').innerHTML=w==2?'Continua al pagamento':'Continua '+ARR;$('pmsg').textContent='';$('modulo').scrollIntoView();$('wt').tabIndex=-1;$('wt').focus({preventScroll:true})};
 $('wback').onclick=()=>{w--;show()};
 pf.onsubmit=e=>{e.preventDefault();
-if(w==0){const n=$('vn').value.trim(),a=$('ve').value.includes('@'),p=$('vp').value.length>=8,c=$('vc').checked;err('vn',n?'':'Scrivi nome e cognome.');err('ve',a?'':'Scrivi un indirizzo email valido.');err('vp',p?'':'La password deve avere almeno 8 caratteri.');err('vc',c?'':'Per creare l\'account serve accettare le condizioni.');if(!n){$('vn').focus();return}if(!a){$('ve').focus();return}if(!p){$('vp').focus();return}if(!c)return}
+if(w==0){const n=$('vn').value.trim(),a=$('ve').value.includes('@'),p=$('vp').value.length>=8,c=$('vc').checked;err('vn',n?'':'Scrivi nome e cognome.');err('ve',a?'':'Scrivi un indirizzo email valido.');err('vp',p?'':'Servono almeno 8 caratteri.');err('vc',c?'':'Accetta le condizioni per continuare.');if(!n){$('vn').focus();return}if(!a){$('ve').focus();return}if(!p){$('vp').focus();return}if(!c)return}
 if(w==1){const a=$('pmo').value.trim(),b=$('pp').value.trim();err('pmo',a?'':'Scrivi marca e modello.');err('pp',b?'':'Scrivi il prezzo che chiedi.');if(!a){$('pmo').focus();return}if(!b){$('pp').focus();return}}
 if(w<2){w++;show();return}
 $('pmsg').textContent='Qui si passa al pagamento. I pagamenti non sono ancora attivi: l\'annuncio resta in bozza nel tuo account.'};
