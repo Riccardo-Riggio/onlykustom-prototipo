@@ -72,9 +72,9 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .choice{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:24px calc(var(--m)/2) 24px var(--m);text-decoration:none}
 .choice.c1{background:var(--or);color:var(--orh)}
 .choice.c2{background:var(--orh);color:var(--or);padding:24px var(--m) 24px calc(var(--m)/2)}
-.choice.c1:hover{background:var(--orh);color:var(--or)}
-.choice.c2:hover{background:var(--or);color:var(--orh)}
+.choice.c1:hover,.choice.c2:hover{background:#000;color:var(--or)}
 .choice:focus-visible{outline:3px solid #000;outline-offset:-8px}
+.choice:hover:focus-visible{outline-color:var(--or)}
 .choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(32px,4.4vw,72px);line-height:.9;letter-spacing:-.03em}
 .choice .t .ic{width:clamp(28px,3vw,48px);height:clamp(28px,3vw,48px);margin-top:4px;stroke-width:2}
 .choice .s{font:400 17px/24px var(--mono);letter-spacing:-.01em}
