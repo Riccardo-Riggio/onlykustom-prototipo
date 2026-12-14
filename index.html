@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnlyKustom, proposta sito 5</title>
+<meta name="claude:search" content="Prototipo navigabile della quarta proposta per il sito di annunci OnlyKustom, compravendita di moto custom e Harley-Davidson tra privati. Stessa struttura accessibile della proposta 3 (pulsanti Cerca una moto e Vendi la tua moto visibili subito, catalogo a foto con filtri prezzo, anno e regione, scheda, modulo a passaggi) con estetica svizzera: griglia a 12 colonne, filetti, numeri degli annunci, un solo carattere, colore quasi assente.">
+<meta name="description" id="mdesc" content="">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://use.typekit.net/lkm6xrv.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Griglia (invisibile): desktop 12 colonne, margine = gutter = 24 px; mobile 4 colonne, 16 px. Modulo verticale 8 px. */
+:root{color-scheme:light;--bg:#f3f2ee;--ink:#121211;--g:#5d5c58;--or:#c2410c;--orh:#9a3412;--m:24px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/24px var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p a,.note a,dd a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:12px 16px;z-index:20}.skip:focus{top:12px}
+.w{max-width:1920px;margin:0 auto;padding:0 var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m)}
+.gr{color:var(--g)}
+.mo{font-family:var(--mono);font-size:15px;line-height:24px;letter-spacing:-.01em}
+h1,h2,.cd{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em}
+h1{font-size:clamp(56px,7vw,112px);line-height:.9}
+h2{font-size:40px;line-height:40px}
+.h1x{font-size:clamp(52px,9.4vw,152px);line-height:.88;grid-column:1/-1}
+.sh h2{font-size:clamp(48px,8vw,128px);line-height:.88}
+h3{font-size:19px;line-height:24px;font-weight:500;letter-spacing:-.01em}
+.lead{font-size:21px;line-height:32px;color:var(--g);letter-spacing:-.01em}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+
+/* pulsanti: rettangoli pieni, testo esplicito, 56 px */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px;padding:0 16px;border:1px solid transparent;border-radius:0;font:500 17px/24px var(--sans);text-decoration:none;cursor:pointer;text-align:left}
+.b1{background:var(--or);color:#fff}.b1:hover{background:var(--orh)}
+.b2{background:var(--ink);color:var(--bg)}.b2:hover{background:#3a3a38}
+.b3{background:transparent;color:inherit;border-color:currentColor}.b3:hover{background:rgba(127,127,127,.12)}
+.sm{min-height:48px}
+.tl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:400 15px/24px var(--mono);letter-spacing:-.01em;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background:none;border:0;padding:0;cursor:pointer}
+.tl:hover{color:var(--or)}
+
+/* testata: logo col 1-2, menu col 3-10 (2 colonne per voce), pulsante col 11-12 */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ink)}
+.hb{min-height:64px;align-items:center}
+.logo{grid-column:1/3;font:500 20px/24px var(--sans);letter-spacing:-.03em;text-decoration:none}
+.nav{grid-column:3/11;display:grid;grid-template-columns:subgrid}
+.nav a{grid-column:span 2;justify-self:start;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px;text-decoration-thickness:1px}
+.nav a:hover{text-decoration-line:underline}
+.nav a[aria-current]{text-decoration-line:underline;text-decoration-thickness:2px}
+.hb>.btn{grid-column:11/13;min-height:48px}
+
+/* hero: titolo e due scelte visibili subito, foto con didascalia sotto */
+.hero{padding:40px 0 64px}
+.hl{grid-column:1/6;grid-row:2;margin-top:40px}
+.hl .lead{max-width:30ch}
+.choose{grid-column:7/13;grid-row:2;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--m);margin-top:40px;align-self:start}
+.hfig{margin-top:64px;row-gap:24px}
+.hfig figure{grid-column:span 6}
+.hfig img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.choice{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:144px;padding:16px;text-decoration:none}
+.choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:40px;line-height:40px}
+.choice .t .ic{width:32px;height:32px;margin-top:2px;stroke-width:2}
+.choice .s{font:400 15px/24px var(--mono);letter-spacing:-.01em}
+.choice.c1{background:var(--or);color:#fff}.choice.c1:hover{background:var(--orh)}
+.choice.c2{background:var(--ink);color:var(--bg)}.choice.c2:hover{background:#3a3a38}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--m);margin-top:24px;padding-top:8px;border-top:1px solid var(--ink);font:400 15px/24px var(--mono);letter-spacing:-.01em}
+.trust li{display:flex;gap:8px;align-items:flex-start}
+.trust .ic{width:16px;height:16px;margin-top:4px}
+figcaption,.cap{margin-top:8px;font:400 15px/24px var(--mono);letter-spacing:-.01em;color:var(--g)}
+
+/* sezioni: un solo filetto in testa */
+.sec{padding:24px 0 96px;border-top:1px solid var(--ink)}
+.soft{background:var(--ink);color:var(--bg);border-top:0;padding-top:24px}
+.soft .gr{color:#aeaca5}
+.sh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);align-items:baseline;margin-bottom:40px}
+.sh h2{grid-column:1/9}
+.sh .tl{grid-column:10/13;justify-self:start}
+
+/* card: numero in prima colonna, testo dalla seconda */
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px var(--m)}
+.card{grid-column:span 4;display:grid;grid-template-columns:subgrid;row-gap:16px;align-content:start;text-decoration:none}
+.card img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 85%;background:#e3e1db}
+.card .no{grid-column:1;grid-row:2;font:400 15px/24px var(--mono);color:var(--g)}
+.card .tx{grid-column:2/-1;grid-row:2}
+.card h3{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:28px;letter-spacing:0}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.card .meta{font:400 15px/24px var(--mono);letter-spacing:-.01em;color:var(--g);margin-top:8px}
+.card .pz{font-size:19px;line-height:24px;font-weight:500;margin-top:8px}
+
+/* filtri */
+.fbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--m);align-items:end;padding:16px 0 24px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.fbar .fld{grid-column:span 3}
+.fbar .fa2{grid-column:1/-1}.fbar .fa2:empty{display:none}
+.fld label{display:block;font:400 15px/24px var(--mono);letter-spacing:-.01em;margin-bottom:8px}
+select,input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:#fff;font-size:17px;line-height:24px}
+textarea{padding:16px}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23121211' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:48px;cursor:pointer}
+select:hover,input:hover,textarea:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+textarea{min-height:136px;resize:vertical}
+.res{margin:16px 0 40px;font:400 15px/24px var(--mono)}
+
+/* passi e prezzi */
+.steps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px var(--m)}
+.step{grid-column:span 4;border-top:1px solid currentColor;padding-top:16px}
+.num{display:block;font:400 56px/56px var(--sans);letter-spacing:-.04em;margin-bottom:40px}
+.step p{margin-top:8px}
+.prices{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px var(--m)}
+.price{grid-column:span 4;border-top:1px solid currentColor;padding-top:16px}
+.price .v{font:400 56px/56px var(--sans);letter-spacing:-.04em;margin:24px 0 8px}
+.price p:first-child{font:400 15px/24px var(--mono)}
+
+/* scheda */
+.back{padding-block:16px}
+.back .tl{min-height:44px}
+.sk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--m);align-items:start}
+.gal{grid-column:1/8;display:grid;grid-template-columns:subgrid}
+.gal>*{grid-column:1/-1}
+.gm img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e3e1db}
+.gnav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:16px}
+.gnav .btn{width:56px;padding:0;justify-content:center}
+.gnav p{font:400 15px/24px var(--mono)}
+.thumbs{display:grid;grid-template-columns:subgrid;row-gap:var(--m);margin-top:8px}
+.thumbs button{grid-column:span 1;border:0;padding:0 0 4px;background:none;cursor:pointer;border-bottom:2px solid transparent}
+.thumbs button[aria-current]{border-bottom-color:var(--ink)}
+.thumbs img{aspect-ratio:1;object-fit:cover;width:100%}
+.ib{grid-column:9/13;position:sticky;top:88px;border-top:1px solid var(--ink);padding-top:16px}
+.ib .no{font:400 15px/24px var(--mono);color:var(--g)}
+.ib h1{font-size:64px;line-height:56px;margin-top:24px}
+.ib .pz{font:400 56px/56px var(--sans);letter-spacing:-.04em;margin:32px 0 8px}
+.ib .acts{display:grid;gap:8px;margin-top:40px}
+.ib .acts .btn{width:100%}
+.ib .links{margin-top:24px;display:flex;gap:24px;flex-wrap:wrap}
+.sk section{margin-top:64px}
+.sk section h2{border-top:1px solid var(--ink);padding-top:16px}
+.spec{display:grid;grid-template-columns:subgrid;margin-top:24px}
+.gal .spec,.gal .desc,.gal .form,.gal section>p{grid-column:1/-1}
+.spec{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--m)}
+.spec div{padding:8px 0;border-bottom:1px solid #b9b7b0}
+.spec dt{font:400 15px/24px var(--mono);color:var(--g)}
+.desc{max-width:62ch}
+.mbar{display:none}
+.notice{border-top:1px solid var(--ink);padding-top:16px;margin-top:16px}
+
+/* moduli */
+.form{max-width:calc((100% + var(--m)) * 7 / 12 - var(--m))}
+.gal .form{max-width:none}
+.prog{height:2px;background:#b9b7b0;margin:16px 0 40px}
+.prog span{display:block;height:2px;background:var(--ink)}
+.fld{margin-bottom:24px}
+.hint{font:400 15px/24px var(--mono);color:var(--g);margin-top:8px}
+.err{color:#b42318;font-size:16px;line-height:24px;margin-top:8px;font-weight:500}
+.chk{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--ink);flex:none}
+.opts2{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--m)}
+.opt{display:block;border:1px solid var(--ink);padding:16px;cursor:pointer;background:#fff}
+.opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink)}
+.opt:has(input:focus-visible){outline:3px solid #1d4ed8;outline-offset:3px}
+.opt input{accent-color:var(--ink);width:20px;height:20px;margin:0 8px 0 0;vertical-align:-4px}
+.opt .v{display:block;font:400 32px/40px var(--sans);letter-spacing:-.03em;margin-top:8px}
+.up{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px dashed var(--ink);padding:24px 16px;cursor:pointer;background:#fff}
+.up:hover{border-style:solid}
+.up:has(input:focus-visible){outline:3px solid #1d4ed8;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prev{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.prev img{aspect-ratio:1;object-fit:cover}
+.fa{display:flex;gap:var(--m);flex-wrap:wrap;align-items:center;margin-top:8px}
+.fa .btn{min-width:calc((100% + var(--m)) * 3 / 7 - var(--m))}
+details{border-bottom:1px solid currentColor}
+details:first-child{border-top:1px solid currentColor}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;list-style:none;font-size:19px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/16px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 16px no-repeat}
+details[open] summary::after{background:linear-gradient(currentColor,currentColor) center/16px 1.5px no-repeat}
+details p{padding:0 0 24px;max-width:62ch}
+.faq{max-width:calc((100% + var(--m)) * 8 / 12 - var(--m))}
+
+footer{background:var(--ink);color:var(--bg);padding:24px 0 40px;border-top:1px solid #4a4946}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:4px}
+footer .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:40px}
+footer .cols>div:first-child{grid-column:1/5}
+footer .cols>div:nth-child(2){grid-column:7/9}
+footer .cols>div:nth-child(3){grid-column:9/11}
+footer .cols>div:nth-child(4){grid-column:11/13}
+footer h2{font:400 15px/24px var(--mono);color:#aeaca5;margin-bottom:8px}
+footer li{margin-bottom:8px}
+footer .leg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:8px;border-top:1px solid #4a4946;margin-top:64px;padding-top:16px;font:400 15px/24px var(--mono);color:#aeaca5}
+footer .leg p:first-child{grid-column:1/7}footer .leg p:last-child{grid-column:7/13}
+.pt{border-collapse:collapse;width:100%;font-size:16px;line-height:24px}
+.pt th,.pt td{text-align:left;vertical-align:top;padding:8px var(--m) 16px 0;border-top:1px solid var(--ink)}
+.pt thead th{font:400 15px/24px var(--mono);color:var(--g)}
+.pt th{font-weight:500;width:25%}
+.src li{margin-bottom:8px}
+
+@media (max-width:900px){
+:root{--m:16px}
+.g,.sh,.cards,.fbar,.steps,.prices,.sk,footer .cols,footer .leg{grid-template-columns:repeat(4,minmax(0,1fr))}
+h2{font-size:26px;line-height:32px}
+.lead{font-size:19px;line-height:28px}
+.hb{row-gap:0;padding-top:8px}
+.logo{grid-column:1/3}
+.hb>.btn{grid-column:3/5;font-size:16px;padding:0 12px;white-space:nowrap}
+.nav{grid-column:1/-1;grid-row:2;margin-top:8px}
+.nav a{grid-column:span 1;font-size:16px}
+.lg{display:none}
+.hero{padding:24px 0 56px}
+.h1x{font-size:clamp(44px,13.4vw,72px)}
+h1{font-size:48px;line-height:44px}
+h2{font-size:32px;line-height:32px}
+.sh h2{font-size:48px;line-height:44px}
+.hl,.choose{grid-column:1/-1;grid-row:auto}
+.hl{margin-top:16px}
+.choose{grid-template-columns:1fr;row-gap:8px;margin-top:24px}
+.hfig{margin-top:48px;row-gap:16px}
+.hfig figure{grid-column:span 2}
+.hfig img{aspect-ratio:4/5}
+.choice{min-height:96px;gap:8px}
+.choice .t{font-size:32px;line-height:32px}
+.trust{grid-template-columns:1fr}
+.sh h2{grid-column:1/-1}.sh .tl{grid-column:1/-1;margin-top:8px}
+.sh{margin-bottom:24px}
+.sec{padding-bottom:64px}
+.cards{row-gap:40px}
+.card{grid-column:span 2}
+.card .no,.card .tx{grid-column:1/-1;grid-row:auto}
+.card{row-gap:8px}
+.card h3{font-size:24px;line-height:24px}
+.fbar .fld{grid-column:span 2}
+.step{grid-column:1/-1}.num{font-size:40px;line-height:40px;margin-bottom:24px}
+.price{grid-column:span 2}.price .v{font-size:40px;line-height:40px}
+.gal,.ib{grid-column:1/-1}
+.ib{position:static;grid-row:1;margin-bottom:24px}.gal{grid-row:2}
+.ib h1{font-size:44px;line-height:40px;margin-top:16px}
+.ib .pz{font-size:40px;line-height:40px;margin-top:24px}
+.ib .acts{display:none}
+.thumbs button{grid-column:span 1}
+.sk section{margin-top:56px}
+.mbar{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ink);padding:8px var(--m) calc(8px + env(safe-area-inset-bottom,0px));z-index:9}
+.mbar .btn{width:100%;justify-content:center;text-align:center}
+body.has-mbar{padding-bottom:80px}
+.form,.faq{max-width:none}
+.opts2{grid-template-columns:1fr}
+.fa .btn{min-width:0;flex:1}
+footer .cols>div:first-child{grid-column:1/-1}
+footer .cols>div:nth-child(2){grid-column:1/3}
+footer .cols>div:nth-child(3){grid-column:3/5}
+footer .cols>div:nth-child(4){grid-column:1/3}
+footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
+.pt th{width:auto}
+}
+@media (max-width:420px){.card{grid-column:1/-1;grid-template-columns:subgrid}.card .no{grid-column:1;grid-row:2}.card .tx{grid-column:2/-1;grid-row:2}.fbar .fld{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Salta al contenuto</a>
+<header><div class="w g hb">
+<a class="logo" href="#home">OnlyKustom</a>
+<nav class="nav" aria-label="Principale"><a href="#moto" data-nav="moto">Cerca<span class="lg">&nbsp;una moto</span></a><a href="#vendi" data-nav="vendi">Vendi<span class="lg">&nbsp;la tua moto</span></a><a href="#domande" data-nav="domande">Domande</a><a href="#accedi" data-nav="accedi">Accedi</a></nav>
+<a class="btn b1 sm" href="#vendi">Pubblica annuncio</a>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer id="footer"></footer>
+<div class="mbar" id="mbar" hidden></div>
+<script>
+{
+const IMG='img/';
+const A='<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg>';
+const B='<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6H2M5.5 2.5 2 6l3.5 3.5"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const th=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const eur=n=>th(n)+' €';
+const km=n=>th(n)+' km';
+
+/* Annunci di esempio: foto dal catalogo Kustomporn, dati verosimili da sostituire */
+const M=[
+{n:31,img:'01',gal:['01','01-01','01-02','01-03','01-04'],mod:'Sportster XL 1200',anno:1998,cc:1200,km:38500,stile:'Bobber',fam:'Sportster',p:7900,reg:'Lombardia',prov:'Pavia (PV)',gg:2,
+d:'Sportster 1200 trasformato in bobber: serbatoio verniciato argento e nero, sella monoposto, filtro a nido d\'ape, scarichi fasciati e borsello in pelle sulla forcella. Tagliandata, gomme al 70 %, libretto e targa originali.'},
+{n:30,img:'17',mod:'FXS Low Rider Shovelhead',anno:1980,cc:1340,km:52000,stile:'Club style',fam:'Shovelhead',p:14500,reg:'Emilia-Romagna',prov:'Reggio Emilia (RE)',gg:3,
+d:'Low Rider Shovelhead in condizioni originali, cerchi a razze con filetto rosso, schienale passeggero. Iscritta ASI, motore revisionato nel 2023.'},
+{n:29,img:'04',mod:'Softail Bobber',anno:1990,cc:1340,km:41000,stile:'Bobber',fam:'Softail',p:9800,reg:'Piemonte',prov:'Torino (TO)',gg:4,
+d:'Evolution Softail trasformata in bobber: serbatoio patinato arancio, ruote da 16 pollici con gomme a spalla alta, borsa laterale in pelle. Moto usata tutti i giorni, nessun lavoro da fare.'},
+{n:28,img:'08',mod:'Dyna Low Rider S',anno:2016,cc:1801,km:18200,stile:'Club style',fam:'Dyna',p:21500,reg:'Lombardia',prov:'Milano (MI)',gg:5,
+d:'Low Rider S in allestimento club style: cupolino, mono ammortizzatori, scarico 2 in 1, cerchi oro. Verniciatura personalizzata. Tagliandi certificati.'},
+{n:27,img:'29',mod:'Heritage Softail Classic',anno:1991,cc:1340,km:46000,stile:'Softail',fam:'Softail',p:12900,reg:'Veneto',prov:'Verona (VR)',gg:6,
+d:'Heritage Classic Evolution rosso e crema, gomme a fascia bianca, borse in pelle borchiate e parabrezza. Conservata, sempre in garage.'},
+{n:26,img:'25',mod:'Road Glide Special bagger',anno:2015,cc:1690,km:22000,stile:'Bagger',fam:'Touring',p:29900,reg:'Lazio',prov:'Roma (RM)',gg:8,
+d:'Road Glide trasformata in bagger: ruota anteriore da 26 pollici, borse allungate, impianto frenante maggiorato, tutto nero con dettagli rossi. Omologata.'},
+{n:25,img:'26',mod:'Sportster 1200 scrambler',anno:2003,cc:1200,km:31000,stile:'Scrambler',fam:'Sportster',p:8500,reg:'Toscana',prov:'Firenze (FI)',gg:9,
+d:'Sportster in stile scrambler: doppio scarico alto, sella in cuoio, gomme tassellate e manubrio largo. Divertente e leggera.'},
+{n:24,img:'27',mod:'Softail Custom',anno:1995,cc:1340,km:27000,stile:'Chopper',fam:'Softail',p:13800,reg:'Lombardia',prov:'Bergamo (BG)',gg:11,
+d:'Softail Custom con verniciatura giallo e viola a fiamme, telaio in tinta e cromature curate. Moto da esposizione, pochi chilometri.'},
+{n:23,img:'02',mod:'FXR Super Glide',anno:1987,cc:1340,km:60000,stile:'Club style',fam:'FXR',p:16900,reg:'Emilia-Romagna',prov:'Rimini (RN)',gg:12,
+d:'FXR con carenatura e verniciatura verde a scaglie, cerchi a raggi in acciaio, scarico RR. Una delle FXR più fotografate d\'Italia.'},
+{n:22,img:'22',mod:'CVO Street Glide',anno:2012,cc:1802,km:34000,stile:'Touring',fam:'Touring',p:23500,reg:'Lombardia',prov:'Pavia (PV)',gg:13,
+d:'CVO Street Glide 110 con verniciatura originale CVO, navigatore e impianto audio. Tagliandi in concessionaria.'},
+{n:21,img:'09',mod:'FXR street tracker',anno:1990,cc:1340,km:48000,stile:'Tracker',fam:'FXR',p:12500,reg:'Piemonte',prov:'Novara (NO)',gg:14,
+d:'FXR in stile tracker: serbatoio e codino verde, manubrio alto, forcella con piedini oro. Moto agile e già pronta per la stagione.'},
+{n:20,img:'20',mod:'Softail Night Train',anno:2004,cc:1450,km:29000,stile:'Softail',fam:'Softail',p:10900,reg:'Liguria',prov:'Genova (GE)',gg:16,
+d:'Night Train rosso con sissy bar alto, ruote a raggi e scarichi originali. Due proprietari.'},
+{n:19,img:'21',mod:'Softail Deluxe custom',anno:2007,cc:1584,km:24000,stile:'Bagger',fam:'Softail',p:17500,reg:'Campania',prov:'Napoli (NA)',gg:18,
+d:'Deluxe trasformata con borse rigide allungate, ruota anteriore a raggi fitti e sella in pelle color cuoio. Verniciatura bordeaux e crema.'},
+{n:18,img:'18',mod:'Electra Glide Standard',anno:2006,cc:1450,km:71000,stile:'Touring',fam:'Touring',p:9900,reg:'Veneto',prov:'Padova (PD)',gg:19,
+d:'Electra Glide blu, borse rigide, cupolino batwing. Moto da viaggio, tenuta bene e sempre tagliandata.'},
+{n:17,img:'16',mod:'Softail Springer',anno:2001,cc:1450,km:33000,stile:'Softail',fam:'Softail',p:14900,reg:'Lombardia',prov:'Brescia (BS)',gg:21,
+d:'Springer con forcella a molle cromata, serbatoio argento e giallo, parafanghi avvolgenti. Accessori originali.'},
+{n:16,img:'28',mod:'Softail chopper',anno:1998,cc:1340,km:15000,stile:'Chopper',fam:'Softail',p:18500,reg:'Toscana',prov:'Lucca (LU)',gg:23,
+d:'Chopper su base Softail: telaio allungato, forcella lunga, scarico 2 in 1 in acciaio, nero lucido. Omologata.'},
+{n:15,img:'24',mod:'Softail Deluxe',anno:2008,cc:1584,km:19000,stile:'Softail',fam:'Softail',p:15900,reg:'Sicilia',prov:'Catania (CT)',gg:25,
+d:'Deluxe argento con gomme a fascia bianca e fanaleria originale. Perfetta.'},
+{n:14,img:'03',mod:'CVO Road Glide',anno:2024,cc:1977,km:3200,stile:'Touring',fam:'Touring',p:42000,reg:'Lombardia',prov:'Milano (MI)',gg:27,
+d:'CVO Road Glide 121 nera, come nuova, garanzia ufficiale residua. Fatture e tagliandi disponibili.'}
+];
+const BYN={};M.forEach(m=>BYN[m.n]=m);
+const pad=n=>String(n).padStart(3,'0');
+const nome=m=>'Harley-Davidson '+m.mod;
+const dati=m=>`<span class="nw">${m.anno},</span> <span class="nw">${th(m.cc)} cc,</span> <span class="nw">${km(m.km)}</span>`;
+const ARR='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';
+const BACK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>';
+const CHK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
+const PRZ=[['Tutti i prezzi',0,1e9],['Fino a 10.000 €',0,10000],['Da 10.000 a 15.000 €',10000,15000],['Da 15.000 a 25.000 €',15000,25000],['Oltre 25.000 €',25000,1e9]];
+const ANN=[['Tutti gli anni',0,9999],['Prima del 1985',0,1984],['Dal 1985 al 1999',1985,1999],['Dal 2000 al 2014',2000,2014],['Dal 2015 in poi',2015,9999]];
+const REG=['Tutta Italia',...[...new Set(M.map(m=>m.reg))].sort()];
+const ORD=['Più recenti','Prezzo più basso','Prezzo più alto','Anno, dalla più vecchia','Anno, dalla più nuova'];
+const STI=['Bobber','Chopper','Club style','Bagger','Touring','Softail','Tracker','Scrambler','Originale','Altro'];
+const S={prz:0,ann:0,reg:0,ord:0};
+const ok=(m,t)=>m.p>=PRZ[t.prz][1]&&m.p<PRZ[t.prz][2]&&m.anno>=ANN[t.ann][1]&&m.anno<=ANN[t.ann][2]&&(t.reg==0||m.reg==REG[t.reg]);
+const filt=()=>{const o=S.ord;return M.filter(m=>ok(m,S)).sort((a,b)=>o==1?a.p-b.p:o==2?b.p-a.p:o==3?a.anno-b.anno:o==4?b.anno-a.anno:b.n-a.n)};
+
+const card=m=>`<a class="card" href="#annuncio-${pad(m.n)}"><img src="${IMG}${m.img}-s.webp" width="600" height="800" loading="lazy" alt=""><p class="no"><span class="sr">Annuncio </span>${pad(m.n)}</p><div class="tx"><h3>Harley-Davidson ${esc(m.mod)}</h3><p class="meta">${m.anno} · ${th(m.cc)} cc · ${km(m.km)}<br>${esc(m.reg)}</p><p class="pz">${eur(m.p)}</p></div></a>`;
+
+const FAQ=[
+['Quanto costa pubblicare un annuncio?','9,99 € per 14 giorni oppure 14,99 € per 30 giorni, IVA inclusa. Paghi una volta sola: non ci sono abbonamenti né rinnovi automatici.'],
+['Devo registrarmi?','No. Compili l\'annuncio senza account. Alla fine ti chiediamo solo l\'email, per mandarti il link con cui gestire l\'annuncio.'],
+['Il mio numero di telefono sarà visibile?','Solo se lo scegli tu, e comunque appare dopo un clic su “Mostra numero”. Di base chi è interessato ti scrive tramite il modulo e ricevi il messaggio per email.'],
+['Cosa succede quando l\'annuncio scade?','Esce dal sito. Tre giorni prima ti mandiamo un\'email: se vuoi lo ripubblichi con un clic.'],
+['Come faccio foto buone con il telefono?','Di giorno, all\'aperto, con la moto intera di lato. Poi motore, cruscotto e dettagli. Almeno 6 foto.'],
+['Non voglio occuparmene io. Cosa posso fare?','Se è una Harley-Davidson, Kustomporn a Vidigulfo (PV) la vende per te in conto vendita.'],
+['Come segnalo un annuncio sospetto?','In ogni annuncio c\'è il link “Segnala l\'annuncio”. Rispondiamo entro 48 ore.']];
+const faq=l=>`<div class="faq">${l.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+
+const steps=`<div class="steps">
+<div class="step"><span class="num">01</span><h3>Descrivi la moto</h3><p>Modello, anno, chilometri e prezzo. Bastano due minuti.</p></div>
+<div class="step"><span class="num">02</span><h3>Aggiungi le foto</h3><p>Quelle fatte con il telefono vanno benissimo.</p></div>
+<div class="step"><span class="num">03</span><h3>Pubblica</h3><p>Chi è interessato ti scrive. Tu rispondi da dove vuoi.</p></div></div>`;
+const prices=`<div class="prices"><div class="price"><p>14 giorni</p><p class="v">9,99 €</p><p class="gr">IVA inclusa</p></div><div class="price"><p>30 giorni</p><p class="v">14,99 €</p><p class="gr">IVA inclusa</p></div></div><p class="gr" style="margin-top:16px">Pagamento unico, nessun rinnovo automatico. Registrarsi è gratis.</p>`;
+
+function home(){
+return `<section class="hero"><div class="w g">
+<h1 class="h1x">Compra e vendi moto custom, da privato a privato.</h1>
+<div class="hl"><p class="lead">Harley-Davidson, bobber e chopper messe in vendita da chi le ha guidate.</p>
+<ul class="trust"><li>${CHK} Senza registrazione</li><li>${CHK} Contatto diretto con chi vende</li><li>${CHK} Nessun rinnovo automatico</li></ul></div>
+<div class="choose">
+<a class="choice c1" href="#moto"><span class="t">Cerca una moto ${ARR}</span><span class="s">${M.length} moto in vendita in tutta Italia</span></a>
+<a class="choice c2" href="#vendi"><span class="t">Vendi la tua moto ${ARR}</span><span class="s">Annuncio online in pochi minuti, da 9,99 €</span></a>
+</div>
+</div>
+<div class="w g hfig"><figure><img src="${IMG}hero-a.webp" width="825" height="660" alt="Harley-Davidson Sportster XL 1200 trasformata in bobber, vista di lato"><figcaption>Annuncio 031, Sportster XL 1200 del 1998.</figcaption></figure><figure><img src="${IMG}hero2.webp" width="825" height="660" alt="Dettaglio del motore della stessa Sportster"><figcaption>Lo stesso motore, da vicino.</figcaption></figure></div></section>
+<section class="sec"><div class="w"><div class="sh"><h2>Ultime moto in vendita</h2><a class="tl" href="#moto">Vedi tutte le ${M.length} moto ${ARR}</a></div>
+<div class="cards">${M.slice(0,6).map(card).join('')}</div></div></section>
+<section class="sec soft"><div class="w"><div class="sh"><h2>Vendere è semplice</h2></div>${steps}
+<div style="margin-top:40px">${prices}</div>
+<p style="margin-top:28px"><a class="btn b1" href="#vendi">Vendi la tua moto ${ARR}</a></p></div></section>
+<section class="sec"><div class="w"><div class="sh"><h2>Domande frequenti</h2><a class="tl" href="#domande">Tutte le domande ${ARR}</a></div>${faq(FAQ.slice(0,4))}</div></section>`}
+
+function catalogo(){
+const r=filt();
+const sel=(k,t,o)=>`<div class="fld" style="margin:0"><label for="f-${k}">${t}</label><select id="f-${k}" data-k="${k}">${o.map((x,i)=>`<option value="${i}" ${S[k]==i?'selected':''}>${esc(x)}${k=='ord'||i==0?'':' ('+M.filter(m=>ok(m,{...S,[k]:i})).length+')'}</option>`).join('')}</select></div>`;
+const any=S.prz||S.ann||S.reg;
+return `<div class="fbar" role="search" aria-label="Filtra le moto">${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="fa2">${any?`<button type="button" class="btn b3 sm" data-reset style="min-height:52px">Togli i filtri</button>`:''}</div></div>
+<div class="res"><p aria-live="polite"><strong>${r.length} ${r.length==1?'moto trovata':'moto trovate'}</strong>${any?' con i filtri scelti':''}</p></div>
+${r.length?`<div class="cards">${r.map(card).join('')}</div>`:`<div class="notice"><p>Nessuna moto con questi filtri. Prova a cambiare prezzo, anno o regione.</p><p style="margin-top:12px"><button type="button" class="btn b2 sm" data-reset>Togli i filtri</button></p></div>`}`}
+function moto(){return `<section class="hero" style="padding-bottom:0"><div class="w"><h1>Moto in vendita</h1><p class="lead" style="margin-top:12px">Annunci di privati. Scegli prezzo, anno e regione.</p></div></section><section style="padding:32px 0 64px"><div class="w" id="catw">${catalogo()}</div></section>`}
+
+function annuncio(m){
+const gal=m.gal||[m.img];const tel=m.n%2==1;
+const altre=M.filter(x=>x!==m&&(x.fam==m.fam||x.stile==m.stile)).slice(0,3);
+const T=[['Anno',m.anno],['Chilometri',km(m.km)],['Cilindrata',th(m.cc)+' cc'],['Stile',m.stile],['Famiglia',m.fam],['Zona',m.prov],['Venditore','Privato'],['Online da',m.gg+' giorni']];
+return `<div class="w back"><a class="tl" href="#moto">${BACK} Torna alle moto</a></div>
+<article class="w sk">
+<div class="gal"><div class="gm"><img id="gm" src="${IMG}${gal[0]}-l.webp" alt="Harley-Davidson ${esc(m.mod)} del ${m.anno}, foto 1 di ${gal.length}" fetchpriority="high"></div>
+${gal.length>1?`<div class="gnav"><button type="button" class="btn b3 sm" data-s="-1" aria-label="Foto precedente">${BACK}</button><p class="gr" id="gc" aria-live="polite">Foto 1 di ${gal.length}</p><button type="button" class="btn b3 sm" data-s="1" aria-label="Foto successiva">${ARR}</button></div>
+<div class="thumbs">${gal.map((g,k)=>`<button type="button" data-g="${k}" ${k?'':'aria-current="true"'} aria-label="Mostra foto ${k+1}"><img src="${IMG}${g}-l.webp" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+<section><h2>Descrizione</h2><p class="desc" style="margin-top:12px">${esc(m.d)}</p></section>
+<section><h2>Dati della moto</h2><dl class="spec">${T.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
+<section id="contatta"><h2>Scrivi a chi vende</h2><p class="gr" style="margin-top:8px">Ricevi la risposta per email. Il telefono è facoltativo.</p>
+<form id="cf" class="form" novalidate style="margin-top:24px">
+<div class="fld"><label for="cn">Nome</label><input type="text" id="cn" autocomplete="name"><p class="err" id="cn-e" hidden></p></div>
+<div class="fld"><label for="ce">Email</label><input type="email" id="ce" autocomplete="email"><p class="err" id="ce-e" hidden></p></div>
+<div class="fld"><label for="ct">Telefono (facoltativo)</label><input type="tel" id="ct" autocomplete="tel"></div>
+<div class="fld"><label for="cm">Messaggio</label><textarea id="cm">Buongiorno, la ${esc(m.mod)} del ${m.anno} è ancora disponibile?</textarea></div>
+<label class="chk"><input type="checkbox" id="cp"><span>Ho letto l'<a href="#legale">informativa privacy</a>. I miei dati arrivano solo a chi vende.</span></label>
+<p class="err" id="cp-e" hidden></p>
+<div class="fa"><button class="btn b1" type="submit">Invia il messaggio</button></div><p id="cmsg" aria-live="polite" style="margin-top:12px"></p></form></section>
+</div>
+<aside class="ib" aria-label="Riepilogo e contatti"><p class="no">Annuncio n. ${pad(m.n)}</p><h1>Harley-Davidson ${esc(m.mod)}</h1><p class="pz">${eur(m.p)}</p><p class="gr">${m.anno} · ${km(m.km)} · ${esc(m.prov)}</p>
+<div class="acts"><a class="btn b1" href="#contatta">Scrivi a chi vende</a>${tel?`<button type="button" class="btn b3" id="tel">Mostra il numero</button>`:''}</div>
+<p class="links"><button type="button" class="tl" id="share">Copia il link</button><button type="button" class="tl" id="rep">Segnala l'annuncio</button></p><p class="gr" id="info2" aria-live="polite"></p></aside>
+</article>
+<section class="sec" style="margin-top:96px"><div class="w"><div class="sh"><h2>Moto simili</h2><a class="tl" href="#moto">Vedi tutte ${ARR}</a></div><div class="cards">${altre.map(card).join('')}</div></div></section>`}
+
+function vendi(){
+return `<section class="hero" style="padding-bottom:40px"><div class="w"><h1>Vendi la tua moto</h1><p class="lead" style="margin-top:12px;max-width:40ch">Tre passaggi, senza registrazione. Chi è interessato ti scrive direttamente.</p></div></section>
+<section class="sec soft"><div class="w">${steps}<div style="margin-top:40px">${prices}</div></div></section>
+<section class="sec" id="modulo"><div class="w"><div class="form">
+<h2 id="wt">La tua moto</h2><p class="gr" id="wn" style="margin-top:8px">Passaggio 1 di 3</p>
+<div class="prog" role="progressbar" aria-label="Avanzamento" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="pb"><span style="width:33%"></span></div>
+<form id="pf" novalidate>
+<fieldset class="ws" data-w="0" style="border:0;padding:0;margin:0"><legend class="sr">La tua moto</legend>
+<div class="fld"><label for="pmo">Marca e modello</label><input type="text" id="pmo" placeholder="Per esempio: Harley-Davidson Sportster 1200"><p class="err" id="pmo-e" hidden></p></div>
+<div class="opts2"><div class="fld"><label for="pa">Anno</label><input type="number" id="pa" inputmode="numeric"></div><div class="fld"><label for="pk">Chilometri</label><input type="number" id="pk" inputmode="numeric"></div></div>
+<div class="opts2"><div class="fld"><label for="pp">Prezzo in euro</label><input type="number" id="pp" inputmode="numeric"><p class="err" id="pp-e" hidden></p></div><div class="fld"><label for="pz">Provincia</label><input type="text" id="pz"></div></div>
+<div class="fld"><label for="ps">Stile</label><select id="ps">${STI.map(x=>`<option>${x}</option>`).join('')}</select></div>
+</fieldset>
+<fieldset class="ws" data-w="1" hidden style="border:0;padding:0;margin:0"><legend class="sr">Foto e descrizione</legend>
+<div class="fld"><label class="up"><input class="sr" type="file" id="pf1" accept="image/*" multiple><strong>Aggiungi le foto</strong><span class="gr">Fino a 20 foto. La prima sarà la copertina.</span></label><div class="prev" id="pv2"></div></div>
+<div class="fld"><label for="pd">Descrizione</label><textarea id="pd"></textarea><p class="hint">Cosa hai modificato, tagliandi, eventuali difetti.</p></div>
+</fieldset>
+<fieldset class="ws" data-w="2" hidden style="border:0;padding:0;margin:0"><legend class="sr">Durata e contatti</legend>
+<p style="font-weight:500;margin-bottom:8px">Per quanto tempo?</p>
+<div class="opts2" style="margin-bottom:20px"><label class="opt"><input type="radio" name="du" value="14" checked>14 giorni<span class="v">9,99 €</span></label><label class="opt"><input type="radio" name="du" value="30">30 giorni<span class="v">14,99 €</span></label></div>
+<div class="fld"><label for="ve">La tua email</label><input type="email" id="ve" autocomplete="email"><p class="hint">Ti mandiamo qui i messaggi e il link per gestire l'annuncio.</p><p class="err" id="ve-e" hidden></p></div>
+<div class="fld"><label for="vt">Telefono (facoltativo)</label><input type="tel" id="vt" autocomplete="tel"></div>
+<label class="chk"><input type="checkbox" id="vs"><span>Mostra il mio numero nell'annuncio</span></label>
+<label class="chk"><input type="checkbox" id="vc"><span>Accetto le <a href="#legale">condizioni</a> e ho letto l'<a href="#legale">informativa privacy</a></span></label><p class="err" id="vc-e" hidden></p>
+</fieldset>
+<div class="fa"><button class="btn b1" type="submit" id="wnext">Continua ${ARR}</button><button type="button" class="btn b3" id="wback" hidden>${BACK} Indietro</button></div>
+<p id="pmsg" aria-live="polite" style="margin-top:16px"></p>
+</form></div></div></section>
+<section class="sec soft"><div class="w"><div class="sh"><h2>Domande</h2></div>${faq(FAQ.slice(0,6))}</div></section>`}
+
+function domande(){return `<section class="hero"><div class="w"><h1>Domande frequenti</h1></div></section><section style="padding-bottom:64px"><div class="w">${faq(FAQ)}</div></section>`}
+function accedi(){return `<section class="hero"><div class="w"><div class="form"><h1>Accedi</h1><p class="lead" style="margin-top:12px">Niente password: ti mandiamo un link via email.</p>
+<form id="af" novalidate style="margin-top:32px"><div class="fld"><label for="ae">La tua email</label><input type="email" id="ae" autocomplete="email"><p class="err" id="ae-e" hidden></p></div><div class="fa"><button class="btn b1" type="submit">Mandami il link</button></div><p id="amsg" aria-live="polite" style="margin-top:12px"></p></form></div></div></section>`}
+function legale(){return `<section class="hero"><div class="w"><div class="form"><h1>Note legali</h1><p class="lead" style="margin-top:12px">Struttura delle pagine. I testi vanno scritti e verificati da un consulente prima di attivare i pagamenti.</p>
+<dl class="spec" style="margin-top:32px">${['Ragione sociale','Sede','Partita IVA','Email e PEC','Punto di contatto (DSA)'].map(a=>`<div><dt>${a}</dt><dd class="gr">Da inserire</dd></div>`).join('')}</dl>
+${[['Condizioni d\'uso e di vendita','Cosa si può pubblicare, responsabilità, foto, prezzi IVA inclusa, recesso e rimborsi.'],['Segnalazioni e rimozioni','Come si segnala un annuncio, tempi di risposta, come contestare una decisione.'],['Privacy','Quali dati raccogliamo, perché e per quanto tempo. Il telefono non è mai obbligatorio.'],['Cookie','Solo cookie tecnici, nessun tracciamento pubblicitario.'],['Dichiarazione di accessibilità','Livello di conformità alle WCAG 2.2 AA, parti non ancora accessibili e come segnalarle.']].map(([t,d])=>`<h2 style="margin-top:40px">${t}</h2><p class="gr" style="margin-top:8px">${d}</p>`).join('')}</div></div></section>`}
+
+const ES=[
+['Griglia a 12 colonne, margine uguale al gutter','Unstated, Ben Kicic, regola di Riccardo','Ogni testo parte da una colonna: l\'occhio trova subito dove inizia ogni cosa.'],
+['Un solo carattere in due versioni: Geist per testi e titoli, Geist Mono per numeri, didascalie ed etichette','Unstated, Klikkentheke (un carattere, pochi corpi)','Univers Next Pro Condensed Black solo nei titoli. Il testo resta a 17 px; il mono non scende sotto i 15 px.'],
+['Colore quasi assente: carta, nero, arancio solo su Cerca e Pubblica','Unstated, proposta 2','I due pulsanti principali si distinguono per colore e per forma piena.'],
+['Filetti al posto di box e ombre','Subdivision, Diploma USI','Filetti neri pieni, contrasto alto; mai doppi.'],
+['Annunci numerati, numero in prima colonna','Subdivision, Ben Kicic','Il numero è un aiuto in più: modello, prezzo, anno e regione restano scritti per esteso.'],
+['Titoli in grottesco condensato nero, maiuscolo, molto grandi','Pinacoteca Agnelli; Oswald nel sito attuale','Solo per titoli brevi; testi, dati e pulsanti secondari restano in Geist minuscolo.'],
+['Hero in due tempi: titolo e pulsanti, poi le foto a tutta larghezza','Pinacoteca Agnelli','I pulsanti restano nella prima schermata; le foto non hanno testo sopra.'],
+['Area Vendi scura','Proposta 2','Testo chiaro su nero, contrasto oltre 15:1.'],
+['Didascalie sotto le foto, mai sopra','Regola di Riccardo','Le foto non coprono il testo e il testo non dipende dalla foto.']];
+const RS=[
+['Le azioni principali vanno nella prima schermata','Il 57% del tempo di lettura resta sopra la piega e il 74% nelle prime due schermate. NN/g consiglia di tenere lì le azioni principali.','Cerca e Vendi sono subito visibili accanto al titolo, senza scorrere. Su mobile la foto è più bassa e i pulsanti restano nella prima schermata.'],
+['I pulsanti devono sembrare pulsanti','Con segni di cliccabilità deboli (testo semplice, niente forma) le persone impiegano il 22% di tempo in più e guardano la pagina il 25% di volte in più.','Pulsanti pieni e rettangolari, testo esplicito ("Cerca una moto") e freccia. I link nel testo sono sottolineati.'],
+['Mostrare subito cosa c\'è nel sito','Baymard: il 62% dei siti non aiuta a capire l\'offerta dalla home e chi non la capisce pensa che il sito non abbia ciò che cerca.','Sotto la hero ci sono le ultime 6 moto con foto, prezzo, anno, km e regione.'],
+['Pochi filtri, chiari','Per un catalogo piccolo bastano i filtri che decidono l\'acquisto.','Prezzo, anno, regione e ordine, in menu a tendina con etichetta. Ogni voce mostra quante moto trova.'],
+['Testo leggibile','Le linee guida sulla leggibilità chiedono almeno 16 px; i campi a 16 px evitano lo zoom su iPhone.','Testo a 17 px, didascalie a 15 px, titoli fino a 72 px, contrasto almeno 4,5:1, niente grigi chiari.'],
+['Bersagli grandi','WCAG 2.2: minimo 24×24 px (AA), 44×44 px consigliati per i comandi importanti.','Pulsanti alti 56 px, link e voci di menu almeno 44 px, caselle da 24 px.'],
+['Moduli senza attrito','Chiedere l\'account prima di mostrare il modulo fa abbandonare.','Modulo in 3 passaggi con barra di avanzamento, etichette sopra i campi, errori scritti sotto il campo, email solo alla fine.']];
+function progetto(){return `<section class="hero"><div class="w"><h1>Note di progetto</h1><p class="lead" style="margin-top:12px;max-width:60ch">Proposta 5, 14/12/2026. Struttura della proposta 3 (ricerche su usabilità e accessibilità), estetica della 4 (reference), titoli e hero ispirati alla Pinacoteca Agnelli.</p></div></section>
+<section style="padding-bottom:40px"><div class="w"><h2>Pulsanti subito visibili o dopo lo scroll?</h2><p style="margin-top:12px;max-width:70ch">Subito visibili. Le persone scorrono, ma la prima schermata riceve più attenzione di tutto il resto e chi non è abituato a siti "di design" cerca prima di tutto un pulsante che dica cosa fare. La proposta 2 metteva Compra e Vendi dopo uno scroll: bella, ma meno chiara.</p>
+<h2 style="margin-top:48px">Scelte estetiche</h2><div style="overflow-x:auto;margin-top:24px"><table class="pt"><thead><tr><th scope="col">Scelta</th><th scope="col">Da dove viene</th><th scope="col">Come resta accessibile</th></tr></thead><tbody>${ES.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
+<h2 style="margin-top:48px">Ricerca</h2>
+<div style="overflow-x:auto;margin-top:32px"><table class="pt"><thead><tr><th scope="col">Principio</th><th scope="col">Cosa dice la ricerca</th><th scope="col">Come è applicato</th></tr></thead><tbody>${RS.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
+<h2 style="margin-top:48px">Fonti</h2><ul class="src" style="margin-top:12px">
+<li><a href="https://www.nngroup.com/articles/scrolling-and-attention/">Nielsen Norman Group, Scrolling and Attention</a></li>
+<li><a href="https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/">Nielsen Norman Group, Flat UI Elements Attract Less Attention and Cause Uncertainty</a></li>
+<li><a href="https://www.nngroup.com/articles/clickable-elements/">Nielsen Norman Group, Beyond Blue Links: Making Clickable Elements Recognizable</a></li>
+<li><a href="https://baymard.com/blog/ecommerce-homepage-ux">Baymard Institute, Homepage UX</a></li>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">W3C, WCAG 2.2 Target Size (Minimum)</a></li>
+<li><a href="https://odphp.health.gov/healthliteracyonline/design-easy-scanning/use-readable-font-thats-least-16-pixels">Health Literacy Online, Use a readable font that's at least 16 pixels</a></li></ul>
+<h2 style="margin-top:48px">Dati di esempio</h2><p class="gr" style="margin-top:12px">Foto dal catalogo Kustomporn; modelli, prezzi e zone inventati. Titoli in Univers Next Pro Condensed Black dal kit Adobe Fonts dello studio (per il sito finale serve una licenza web del cliente); testi in Geist e Geist Mono, gratuiti (OFL).</p></div></section>`}
+function nf(){return `<section class="hero"><div class="w"><h1>Pagina non trovata</h1><p class="lead" style="margin-top:12px">L'indirizzo è sbagliato oppure l'annuncio è scaduto.</p><p style="margin-top:24px"><a class="btn b1" href="#moto">Vedi le moto in vendita ${ARR}</a></p></div></section>`}
+
+document.getElementById('footer').innerHTML=`<div class="w"><div class="cols">
+<div><p class="logo">OnlyKustom</p><p style="margin-top:8px;color:#aeaca5;max-width:32ch">Compravendita di moto custom e Harley-Davidson tra privati.</p></div>
+<div><h2>Moto</h2><ul><li><a href="#moto">Cerca una moto</a></li><li><a href="#vendi">Vendi la tua moto</a></li><li><a href="#accedi">I tuoi annunci</a></li></ul></div>
+<div><h2>Aiuto</h2><ul><li><a href="#domande">Domande frequenti</a></li><li><a href="#legale">Segnala un annuncio</a></li><li><a href="#legale">Contatti</a></li></ul></div>
+<div><h2>Legale</h2><ul><li><a href="#legale">Condizioni</a></li><li><a href="#legale">Privacy</a></li><li><a href="#legale">Cookie</a></li><li><a href="#legale">Dichiarazione di accessibilità</a></li></ul></div></div>
+<div class="leg"><p>© 2026 Ragione sociale, P.IVA 00000000000. Prezzi IVA inclusa.</p><p><a href="#progetto" style="text-decoration:underline">Note di progetto e ricerca</a> (solo nel prototipo)</p></div></div>`;
+
+const TT={home:'OnlyKustom: compra e vendi moto custom e Harley-Davidson tra privati',moto:'Moto custom e Harley-Davidson usate in vendita, OnlyKustom',vendi:'Vendi la tua moto, OnlyKustom',domande:'Domande frequenti, OnlyKustom',accedi:'Accedi, OnlyKustom',legale:'Note legali, OnlyKustom',progetto:'Note di progetto, OnlyKustom'};
+const main=document.getElementById('main'),mbar=document.getElementById('mbar');
+const $=id=>document.getElementById(id);
+const err=(id,msg)=>{const e=$(id+'-e'),f=$(id);if(!e)return;if(msg){e.textContent=msg;e.hidden=false;f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby',id+'-e')}else{e.hidden=true;f.removeAttribute('aria-invalid')}};
+function route(){
+const h=(location.hash||'#home').slice(1);let html,key=h,m=null;
+const am=h.match(/^annuncio-(\d{3})$/);if(am){m=BYN[+am[1]];key='moto'}
+const R={home,moto,vendi,domande,accedi,legale,progetto};
+if(m)html=annuncio(m);else if(R[h])html=R[h]();else{html=nf();key=''}
+main.innerHTML=html;
+$('mdesc').content=m?`Harley-Davidson ${m.mod} del ${m.anno}, ${km(m.km)}, ${eur(m.p)}. In vendita da privato a ${m.prov} su OnlyKustom.`:'Compra e vendi moto custom e Harley-Davidson da privato a privato. Annunci con foto, prezzo, anno e regione; pubblichi la tua moto da 9,99 €.';
+document.title=m?`Harley-Davidson ${m.mod} (${m.anno}) usata in vendita, OnlyKustom`:(TT[h]||'Pagina non trovata, OnlyKustom');
+document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav==key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(m){mbar.hidden=false;document.body.classList.add('has-mbar');mbar.innerHTML=`<a class="btn b1" href="#contatta">Scrivi</a>${m.n%2==1?`<button type="button" class="btn b3" id="mtel">Mostra numero</button>`:`<a class="btn b3" href="#moto">Altre moto</a>`}`}else{mbar.hidden=true;document.body.classList.remove('has-mbar')}
+window.scrollTo(0,0);const h1=main.querySelector('h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}
+bind(m)}
+function bind(m){
+const cw=$('catw');if(cw){cw.onchange=e=>{const x=e.target.closest('select[data-k]');if(!x)return;S[x.dataset.k]=+x.value;cw.innerHTML=catalogo();$('f-'+x.dataset.k).focus()};cw.onclick=e=>{if(!e.target.closest('[data-reset]'))return;Object.assign(S,{prz:0,ann:0,reg:0});cw.innerHTML=catalogo();$('f-prz').focus()}}
+if(m){const gal=m.gal||[m.img];let k=0;
+const set=j=>{k=(j+gal.length)%gal.length;$('gm').src=IMG+gal[k]+'-l.webp';$('gm').alt=`Harley-Davidson ${m.mod} del ${m.anno}, foto ${k+1} di ${gal.length}`;if($('gc'))$('gc').textContent=`Foto ${k+1} di ${gal.length}`;main.querySelectorAll('[data-g]').forEach(b=>+b.dataset.g==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>set(k+ +b.dataset.s));
+main.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>set(+b.dataset.g));
+const showTel=()=>{$('info2').textContent='Telefono: +39 333 000 0000 (numero di esempio)';const t=$('tel');if(t)t.textContent='+39 333 000 0000'};
+if($('tel'))$('tel').onclick=showTel;if($('mtel'))$('mtel').onclick=()=>{showTel();$('mtel').textContent='+39 333 000 0000'};
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('info2').textContent='Link copiato.'}catch(e){$('info2').textContent='Copia il link dalla barra degli indirizzi.'}};
+$('rep').onclick=()=>{$('info2').textContent='Qui si apre il modulo di segnalazione. Rispondiamo entro 48 ore.'};
+$('cf').onsubmit=e=>{e.preventDefault();const a=$('cn').value.trim(),b=$('ce').value.includes('@'),c=$('cp').checked;err('cn',a?'':'Scrivi il tuo nome.');err('ce',b?'':'Scrivi un indirizzo email valido, per esempio nome@email.it.');err('cp',c?'':'Serve la conferma per inviare il messaggio.');$('cmsg').textContent=a&&b&&c?'Messaggio pronto. In questo prototipo non viene inviato.':'';if(!a)$('cn').focus();else if(!b)$('ce').focus()}}
+const pf=$('pf');
+if(pf){let w=0;const ws=[...pf.querySelectorAll('.ws')],T=['La tua moto','Foto e descrizione','Durata e contatti'];
+const show=()=>{ws.forEach((f,i)=>f.hidden=i!=w);$('wt').textContent=T[w];$('wn').textContent=`Passaggio ${w+1} di 3`;$('pb').setAttribute('aria-valuenow',w+1);$('pb').firstChild.style.width=((w+1)/3*100)+'%';$('wback').hidden=!w;$('wnext').innerHTML=w==2?'Continua al pagamento':'Continua '+ARR;$('pmsg').textContent='';$('modulo').scrollIntoView();$('wt').tabIndex=-1;$('wt').focus({preventScroll:true})};
+$('wback').onclick=()=>{w--;show()};
+pf.onsubmit=e=>{e.preventDefault();
+if(w==0){const a=$('pmo').value.trim(),b=$('pp').value.trim();err('pmo',a?'':'Scrivi marca e modello.');err('pp',b?'':'Scrivi il prezzo che chiedi.');if(!a){$('pmo').focus();return}if(!b){$('pp').focus();return}}
+if(w<2){w++;show();return}
+const a=$('ve').value.includes('@'),c=$('vc').checked;err('ve',a?'':'Scrivi un indirizzo email valido.');err('vc',c?'':'Per pubblicare serve accettare le condizioni.');
+$('pmsg').textContent=a&&c?'Qui si passa al pagamento. I pagamenti non sono ancora attivi: l\'annuncio resta in bozza.':'';if(!a)$('ve').focus()};
+$('pf1').onchange=e=>{$('pv2').innerHTML=[...e.target.files].slice(0,20).map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')}}
+const af=$('af');if(af)af.onsubmit=e=>{e.preventDefault();const a=$('ae').value.includes('@');err('ae',a?'':'Scrivi un indirizzo email valido.');$('amsg').textContent=a?'Ti abbiamo mandato il link (nel prototipo non parte nessuna email).':''};
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
