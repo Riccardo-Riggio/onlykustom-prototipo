@@ -13,9 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Griglia (invisibile): desktop 12 colonne, margine = gutter = 24 px; mobile 4 colonne, 16 px. Modulo verticale 8 px. */
-:root{color-scheme:light;--bg:#ffffff;--ink:#000000;--g:#000000;--or:#ff4800;--orh:#a82e04;--m:24px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
+:root{color-scheme:light;--bg:#ffffff;--ink:#000000;--g:#000000;--or:#ff4800;--orh:#a82e04;--m:24px;--hh:49px;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--cond:"univers-next-pro-condensed","Mona Sans","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:88px}
+html{scroll-padding-top:calc(var(--hh) + 24px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/24px var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
@@ -49,18 +49,18 @@ h3{font-size:19px;line-height:24px;font-weight:500;letter-spacing:-.01em}
 .tl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:400 15px/24px var(--mono);letter-spacing:-.01em;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background:none;border:0;padding:0;cursor:pointer}
 .tl:hover{color:var(--orh)}
 
-/* testata: logo col 1-2, menu col 3-10 (2 colonne per voce), pulsante col 11-12 */
+/* testata bassa (48 px): logo col 1-2, menu col 5-12, due colonne per voce */
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ink)}
-.hb{min-height:64px;align-items:center}
-.logo{grid-column:1/3;font:500 20px/24px var(--sans);letter-spacing:-.03em;text-decoration:none}
-.nav{grid-column:3/11;display:grid;grid-template-columns:subgrid}
-.nav a{grid-column:span 2;justify-self:start;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px;text-decoration-thickness:1px}
+.hb{min-height:48px;align-items:center}
+.logo{grid-column:1/3;font:500 17px/24px var(--sans);letter-spacing:-.03em;text-decoration:none}
+.nav{grid-column:5/13;display:grid;grid-template-columns:subgrid}
+.nav a{grid-column:span 2;justify-self:start;text-decoration:none;min-height:44px;font-size:15px;line-height:24px;display:inline-flex;align-items:center;text-underline-offset:6px;text-decoration-thickness:1px}
 .nav a:hover{text-decoration-line:underline}
 .nav a[aria-current]{text-decoration-line:underline;text-decoration-thickness:2px}
-.hb>.btn{grid-column:11/13;min-height:48px;white-space:nowrap;padding:0 12px;font-size:clamp(15px,1.2vw,17px)}
 
 /* hero: titolo e due scelte visibili subito, foto con didascalia sotto */
-.hero{display:flex;flex-direction:column;min-height:calc(100svh - 65px);padding-top:40px}
+.hero{padding:40px 0}
+.hh{display:flex;flex-direction:column;min-height:calc(100svh - var(--hh));padding-bottom:0}
 .hero>.w{width:100%}
 .hl{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:16px;margin-top:40px;padding-top:16px;border-top:1px solid var(--ink)}
 .hl .lead{grid-column:1/7;font-size:24px;line-height:32px;color:var(--ink);max-width:none}
@@ -92,8 +92,11 @@ figcaption,.cap{margin-top:8px;font:400 15px/24px var(--mono);letter-spacing:-.0
 .sh .tl{grid-column:10/13;justify-self:start}
 
 /* card: numero in prima colonna, testo dalla seconda */
-.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px var(--m)}
-.card{grid-column:span 4;display:grid;grid-template-columns:subgrid;row-gap:16px;align-content:start;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 calc(var(--m) / -2)}
+.card{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--m);row-gap:16px;align-content:start;padding:16px calc(var(--m) / 2) 40px;border-left:1px solid var(--ink);text-decoration:none}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--ink)}
+.card:nth-child(3n+1){border-left:0}.card:nth-child(3n+1)::before{left:calc(var(--m) / 2)}.card:nth-child(3n)::before{right:calc(var(--m) / 2)}
+.card:nth-child(-n+3){padding-top:0}.card:nth-child(-n+3)::before{display:none}
 .card img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 85%;background:#fff}
 .card .no{grid-column:1;grid-row:2;font:400 15px/24px var(--mono);color:var(--g)}
 .card .tx{grid-column:2/-1;grid-row:2}
@@ -105,9 +108,11 @@ figcaption,.cap{margin-top:8px;font:400 15px/24px var(--mono);letter-spacing:-.0
 /* filtri */
 .fbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--m);align-items:end;padding:16px 0 24px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .fbar .fld{grid-column:span 3}
-.fbar .fa2{grid-column:1/-1}.fbar .fa2:empty{display:none}
+.fbar .fq{grid-column:1/7}
+.fbar .fa2{grid-column:10/13}.fbar .fa2 .btn{width:100%;min-height:56px}
+select option:disabled{color:#000;opacity:.5}
 .fld label{display:block;font:400 15px/24px var(--mono);letter-spacing:-.01em;margin-bottom:8px}
-select,input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],textarea{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:#fff;font-size:17px;line-height:24px}
+select,input[type=text],input[type=search],input[type=email],input[type=password],input[type=tel],input[type=number],textarea{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:#fff;font-size:17px;line-height:24px}
 textarea{padding:16px}
 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23000000' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:48px;cursor:pointer}
 select:hover,input:hover,textarea:hover{box-shadow:inset 0 0 0 1px var(--ink)}
@@ -138,7 +143,7 @@ textarea{min-height:136px;resize:vertical}
 .thumbs button{grid-column:span 1;border:0;padding:0 0 4px;background:none;cursor:pointer;border-bottom:2px solid transparent}
 .thumbs button[aria-current]{border-bottom-color:var(--ink)}
 .thumbs img{aspect-ratio:1;object-fit:cover;width:100%}
-.ib{grid-column:9/13;position:sticky;top:88px;border-top:1px solid var(--ink);padding-top:16px}
+.ib{grid-column:9/13;position:sticky;top:calc(var(--hh) + 24px);border-top:1px solid var(--ink);padding-top:16px}
 .ib .no{font:400 15px/24px var(--mono);color:var(--g)}
 .ib h1{font-size:64px;line-height:56px;margin-top:24px}
 .ib .pz{font:400 56px/56px var(--sans);letter-spacing:-.04em;margin:32px 0 8px}
@@ -155,6 +160,18 @@ textarea{min-height:136px;resize:vertical}
 .desc{max-width:62ch}
 .mbar{display:none}
 .notice{border-top:1px solid var(--ink);padding-top:16px;margin-top:16px}
+
+/* accedi: due metà divise da un filetto in mezzo al gutter */
+.acc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);border-top:1px solid var(--ink);margin-bottom:96px}
+.acc>div{padding-top:24px}
+.acc>div:first-child{grid-column:1/7;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--m);align-content:start}
+.acc>div:first-child>*{grid-column:1/6}
+.acc>div:last-child{grid-column:7/13;margin-left:calc(var(--m) / -2);padding-left:calc(var(--m) / 2);border-left:1px solid var(--ink)}
+.acc h2{font-size:48px;line-height:44px;margin-bottom:24px}
+.acc .lst{margin:24px 0 32px;font:400 15px/24px var(--mono);letter-spacing:-.01em}
+.acc .lst li{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--m);padding:8px 0;border-top:1px solid var(--ink)}
+.acc .lst li span:last-child{grid-column:2/-1}
+.acc .lst li:last-child{border-bottom:1px solid var(--ink)}
 
 /* moduli */
 .form{max-width:calc((100% + var(--m)) * 7 / 12 - var(--m))}
@@ -189,7 +206,7 @@ details[open] summary::after{background:linear-gradient(currentColor,currentColo
 details p{padding:0 0 24px;max-width:62ch}
 .faq{max-width:calc((100% + var(--m)) * 8 / 12 - var(--m))}
 
-footer{background:var(--ink);color:var(--bg);padding:24px 0 40px;border-top:1px solid #fff}
+footer{background:var(--ink);color:var(--bg);padding:40px 0 24px;border-top:1px solid #fff}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:4px}
 footer .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:40px}
 footer .cols>div:first-child{grid-column:1/5}
@@ -198,7 +215,8 @@ footer .cols>div:nth-child(3){grid-column:9/11}
 footer .cols>div:nth-child(4){grid-column:11/13}
 footer h2{font:400 15px/24px var(--mono);letter-spacing:-.01em;text-transform:none;color:#fff;margin-bottom:8px}
 footer li{margin-bottom:8px}
-footer .leg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:8px;border-top:1px solid #fff;margin-top:64px;padding-top:16px;font:400 15px/24px var(--mono);color:#fff}
+footer .wm{display:block;margin-top:120px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.8;white-space:nowrap;color:#fff;font-size:18vw;padding-bottom:16px}
+footer .leg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:8px;border-top:1px solid #fff;margin-top:0;padding-top:16px;font:400 15px/24px var(--mono);color:#fff}
 footer .leg p:first-child{grid-column:1/7}footer .leg p:last-child{grid-column:7/13}
 .pt{border-collapse:collapse;width:100%;font-size:16px;line-height:24px}
 .pt th,.pt td{text-align:left;vertical-align:top;padding:8px var(--m) 16px 0;border-top:1px solid var(--ink)}
@@ -206,18 +224,18 @@ footer .leg p:first-child{grid-column:1/7}footer .leg p:last-child{grid-column:7
 .pt th{font-weight:500;width:25%}
 .src li{margin-bottom:8px}
 
+@media (max-width:1100px){.lg{display:none}}
 @media (max-width:900px){
-:root{--m:16px}
+:root{--m:16px;--hh:85px}
 .g,.sh,.cards,.fbar,.steps,.prices,.sk,footer .cols,footer .leg{grid-template-columns:repeat(4,minmax(0,1fr))}
 h2{font-size:26px;line-height:32px}
 .lead{font-size:19px;line-height:28px}
-.hb{row-gap:0;padding-top:8px}
-.logo{grid-column:1/3}
-.hb>.btn{grid-column:3/5;font-size:16px;padding:0 12px;white-space:nowrap}
-.nav{grid-column:1/-1;grid-row:2;margin-top:8px}
-.nav a{grid-column:span 1;font-size:16px}
-.lg{display:none}
-.hero{min-height:calc(100svh - 109px);padding-top:24px}
+.hb{row-gap:0}
+.logo{grid-column:1/-1;min-height:40px;display:flex;align-items:flex-end}
+.nav{grid-column:1/-1;grid-row:2}
+.nav a{grid-column:span 1}
+.hero{padding:24px 0}
+.hh{padding-bottom:0}
 .h1x{font-size:clamp(44px,13.4vw,72px)}
 h1{font-size:48px;line-height:44px}
 h2{font-size:32px;line-height:32px}
@@ -238,12 +256,21 @@ h2{font-size:32px;line-height:32px}
 .sh h2{grid-column:1/-1}.sh .tl{grid-column:1/-1;margin-top:8px}
 .sh{margin-bottom:24px}
 .sec{padding-bottom:64px}
-.cards{row-gap:40px}
-.card{grid-column:span 2}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;padding-bottom:32px}
+.card:nth-child(n){border-left:1px solid var(--ink)}.card:nth-child(n)::before{display:block;left:0;right:0}
+.card:nth-child(2n+1){border-left:0}.card:nth-child(2n+1)::before{left:calc(var(--m) / 2)}.card:nth-child(2n)::before{right:calc(var(--m) / 2)}
+.card:nth-child(-n+2)::before{display:none}.card:nth-child(-n+2){padding-top:0}.card:nth-child(n+3){padding-top:16px}
 .card .no,.card .tx{grid-column:1/-1;grid-row:auto}
-.card{row-gap:8px}
 .card h3{font-size:24px;line-height:24px}
 .fbar .fld{grid-column:span 2}
+.fbar .fq,.fbar .fa2{grid-column:1/-1}
+.acc>div:first-child,.acc>div:last-child{grid-column:1/-1}
+.acc .lst li{grid-template-columns:repeat(4,minmax(0,1fr))}
+.acc>div:first-child{grid-template-columns:repeat(4,minmax(0,1fr))}.acc>div:first-child>*{grid-column:1/-1}
+.acc>div:last-child{margin:40px 0 0;padding-left:0;border-left:0;border-top:1px solid var(--ink)}
+.acc{margin-bottom:64px}.acc h2{font-size:40px;line-height:36px}
+footer .wm{margin-top:64px}
 .step{grid-column:1/-1}.num{font-size:40px;line-height:40px;margin-bottom:24px}
 .price{grid-column:span 2}.price .v{font-size:40px;line-height:40px}
 .gal,.ib{grid-column:1/-1}
@@ -266,7 +293,9 @@ footer .cols>div:nth-child(4){grid-column:1/3}
 footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
 .pt th{width:auto}
 }
-@media (max-width:420px){.card{grid-column:1/-1;grid-template-columns:subgrid}.card .no{grid-column:1;grid-row:2}.card .tx{grid-column:2/-1;grid-row:2}.fbar .fld{grid-column:1/-1}}
+@media (max-width:420px){.cards{grid-template-columns:1fr}.card{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card:nth-child(n){border-left:0}.card:nth-child(n)::before{display:block;left:calc(var(--m) / 2);right:calc(var(--m) / 2)}.card:nth-child(1)::before{display:none}.card:nth-child(n+2){padding-top:16px}
+.card .no{grid-column:1;grid-row:2}.card .tx{grid-column:2/-1;grid-row:2}.fbar .fld{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -275,7 +304,6 @@ footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
 <header><div class="w g hb">
 <a class="logo" href="#home">OnlyKustom</a>
 <nav class="nav" aria-label="Principale"><a href="#moto" data-nav="moto">Cerca<span class="lg">&nbsp;una moto</span></a><a href="#vendi" data-nav="vendi">Vendi<span class="lg">&nbsp;la tua moto</span></a><a href="#domande" data-nav="domande">Domande</a><a href="#accedi" data-nav="accedi">Accedi</a></nav>
-<a class="btn b1 sm" href="#vendi">Pubblica annuncio</a>
 </div></header>
 <main id="main" tabindex="-1"></main>
 <footer id="footer"></footer>
@@ -341,8 +369,15 @@ const ANN=[['Tutti gli anni',0,9999],['Prima del 1985',0,1984],['Dal 1985 al 199
 const REG=['Tutta Italia',...[...new Set(M.map(m=>m.reg))].sort()];
 const ORD=['Più recenti','Prezzo più basso','Prezzo più alto','Anno, dalla più vecchia','Anno, dalla più nuova'];
 const STI=['Bobber','Chopper','Club style','Bagger','Touring','Softail','Tracker','Scrambler','Originale','Altro'];
-const S={prz:0,ann:0,reg:0,ord:0};
-const ok=(m,t)=>m.p>=PRZ[t.prz][1]&&m.p<PRZ[t.prz][2]&&m.anno>=ANN[t.ann][1]&&m.anno<=ANN[t.ann][2]&&(t.reg==0||m.reg==REG[t.reg]);
+const MAR=['Tutte le marche','Harley-Davidson','Indian','Triumph','Moto Guzzi','Altre marche'];
+const STF=['Tutti gli stili',...[...new Set(M.map(m=>m.stile))].sort()];
+const CC=[['Tutte le cilindrate',0,1e9],['Fino a 900 cc',0,900],['Da 901 a 1.340 cc',901,1340],['Da 1.341 a 1.600 cc',1341,1600],['Oltre 1.600 cc',1601,1e9]];
+const KM=[['Tutti i chilometri',0,1e9],['Fino a 10.000 km',0,10000],['Da 10.000 a 30.000 km',10001,30000],['Da 30.000 a 50.000 km',30001,50000],['Oltre 50.000 km',50001,1e9]];
+const S0={q:'',mar:0,sti:0,prz:0,ann:0,cc:0,km:0,reg:0,ord:0};
+const S={...S0};
+const marca=m=>m.mar||'Harley-Davidson';
+const testo=m=>(marca(m)+' '+m.mod+' '+m.stile+' '+m.reg+' '+(m.prov||'')+' '+m.anno).toLowerCase();
+const ok=(m,t)=>(!t.q||t.q.trim().toLowerCase().split(/\s+/).every(w=>testo(m).includes(w)))&&(t.mar==0||marca(m)==MAR[t.mar])&&(t.sti==0||m.stile==STF[t.sti])&&m.cc>=CC[t.cc][1]&&m.cc<=CC[t.cc][2]&&m.km>=KM[t.km][1]&&m.km<=KM[t.km][2]&&m.p>=PRZ[t.prz][1]&&m.p<PRZ[t.prz][2]&&m.anno>=ANN[t.ann][1]&&m.anno<=ANN[t.ann][2]&&(t.reg==0||m.reg==REG[t.reg]);
 const filt=()=>{const o=S.ord;return M.filter(m=>ok(m,S)).sort((a,b)=>o==1?a.p-b.p:o==2?b.p-a.p:o==3?a.anno-b.anno:o==4?b.anno-a.anno:b.n-a.n)};
 
 const card=m=>`<a class="card" href="#annuncio-${pad(m.n)}"><img src="${IMG}${m.img}-s.webp" width="600" height="800" loading="lazy" alt=""><p class="no"><span class="sr">Annuncio </span>${pad(m.n)}</p><div class="tx"><h3>Harley-Davidson ${esc(m.mod)}</h3><p class="meta">${m.anno} · ${th(m.cc)} cc · ${km(m.km)}<br>${esc(m.reg)}</p><p class="pz">${eur(m.p)}</p></div></a>`;
@@ -364,7 +399,7 @@ const steps=`<div class="steps">
 const prices=`<div class="prices"><div class="price"><p>14 giorni</p><p class="v">9,99 €</p><p class="gr">IVA inclusa</p></div><div class="price"><p>30 giorni</p><p class="v">14,99 €</p><p class="gr">IVA inclusa</p></div></div><p class="gr" style="margin-top:16px">Pagamento unico, nessun rinnovo automatico. Registrarsi è gratis.</p>`;
 
 function home(){
-return `<section class="hero"><div class="w g">
+return `<section class="hero hh"><div class="w g">
 <h1 class="h1x">Compra e vendi moto custom, da privato a privato.</h1>
 <div class="hl"><p class="lead">Harley-Davidson, bobber e chopper messe in vendita da chi le ha guidate.</p>
 <ul class="trust"><li>${CHK} Solo moto custom e Harley-Davidson</li><li>${CHK} Contatto diretto con chi vende</li><li>${CHK} Nessun rinnovo automatico</li></ul></div>
@@ -383,12 +418,12 @@ return `<section class="hero"><div class="w g">
 
 function catalogo(){
 const r=filt();
-const sel=(k,t,o)=>`<div class="fld" style="margin:0"><label for="f-${k}">${t}</label><select id="f-${k}" data-k="${k}">${o.map((x,i)=>`<option value="${i}" ${S[k]==i?'selected':''}>${esc(x)}${k=='ord'||i==0?'':' ('+M.filter(m=>ok(m,{...S,[k]:i})).length+')'}</option>`).join('')}</select></div>`;
-const any=S.prz||S.ann||S.reg;
-return `<div class="fbar" role="search" aria-label="Filtra le moto">${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="fa2">${any?`<button type="button" class="btn b3 sm" data-reset style="min-height:52px">Togli i filtri</button>`:''}</div></div>
+const sel=(k,t,o)=>`<div class="fld" style="margin:0"><label for="f-${k}">${t}</label><select id="f-${k}" data-k="${k}">${o.map((x,i)=>{const c=k=='ord'||i==0?-1:M.filter(m=>ok(m,{...S,[k]:i})).length;return `<option value="${i}" ${S[k]==i?'selected':''}${c==0&&k=='mar'?' disabled':''}>${esc(x)}${c<0?'':' ('+c+')'}</option>`}).join('')}</select></div>`;
+const any=Object.keys(S0).some(k=>k!='ord'&&S[k]);
+return `<div class="fbar" role="search" aria-label="Filtra le moto"><div class="fld fq" style="margin:0"><label for="f-q">Cerca per parola</label><input type="search" id="f-q" value="${esc(S.q)}" placeholder="Modello, stile o città" autocomplete="off"></div>${sel('mar','Marca',MAR)}${sel('sti','Stile',STF)}${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('cc','Cilindrata',CC.map(x=>x[0]))}${sel('km','Chilometri',KM.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="fa2">${any?`<button type="button" class="btn b3" data-reset>Togli i filtri</button>`:''}</div></div>
 <div class="res"><p aria-live="polite"><strong>${r.length} ${r.length==1?'moto trovata':'moto trovate'}</strong>${any?' con i filtri scelti':''}</p></div>
-${r.length?`<div class="cards">${r.map(card).join('')}</div>`:`<div class="notice"><p>Nessuna moto con questi filtri. Prova a cambiare prezzo, anno o regione.</p><p style="margin-top:12px"><button type="button" class="btn b2 sm" data-reset>Togli i filtri</button></p></div>`}`}
-function moto(){return `<section class="hero" style="padding-bottom:0"><div class="w"><h1>Moto in vendita</h1><p class="lead" style="margin-top:12px">Annunci di privati. Scegli prezzo, anno e regione.</p></div></section><section style="padding:32px 0 64px"><div class="w" id="catw">${catalogo()}</div></section>`}
+${r.length?`<div class="cards">${r.map(card).join('')}</div>`:`<div class="notice"><p>Nessuna moto con questi filtri. Prova a togliere qualche filtro.</p><p style="margin-top:12px"><button type="button" class="btn b2 sm" data-reset>Togli i filtri</button></p></div>`}`}
+function moto(){return `<section class="hero" style="padding-bottom:0"><div class="w"><h1>Moto in vendita</h1><p class="lead" style="margin-top:16px">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></section><section style="padding:40px 0 64px"><div class="w" id="catw">${catalogo()}</div></section>`}
 
 function annuncio(m){
 const gal=m.gal||[m.img];const tel=m.n%2==1;
@@ -418,7 +453,7 @@ ${gal.length>1?`<div class="gnav"><button type="button" class="btn b3 sm" data-s
 <section class="sec" style="margin-top:96px"><div class="w"><div class="sh"><h2>Moto simili</h2><a class="tl" href="#moto">Vedi tutte ${ARR}</a></div><div class="cards">${altre.map(card).join('')}</div></div></section>`}
 
 function vendi(){
-return `<section class="hero" style="padding-bottom:40px"><div class="w"><h1>Vendi la tua moto</h1><p class="lead" style="margin-top:12px;max-width:40ch">Crei il tuo account, descrivi la moto, scegli la durata. Chi è interessato ti scrive direttamente.</p></div></section>
+return `<section class="hero"><div class="w"><h1>Vendi la tua moto</h1><p class="lead" style="margin-top:16px;max-width:40ch">Crei il tuo account, descrivi la moto, scegli la durata. Chi è interessato ti scrive direttamente.</p></div></section>
 <section class="sec soft"><div class="w">${steps}<div style="margin-top:40px">${prices}</div></div></section>
 <section class="sec" id="modulo"><div class="w"><div class="form">
 <h2 id="wt">Il tuo account</h2><p class="gr" id="wn" style="margin-top:8px">Passaggio 1 di 3</p>
@@ -450,10 +485,15 @@ return `<section class="hero" style="padding-bottom:40px"><div class="w"><h1>Ven
 </form></div></div></section>
 <section class="sec soft"><div class="w"><div class="sh"><h2>Domande</h2></div>${faq(FAQ.slice(0,6))}</div></section>`}
 
-function domande(){return `<section class="hero"><div class="w"><h1>Domande frequenti</h1></div></section><section style="padding-bottom:64px"><div class="w">${faq(FAQ)}</div></section>`}
-function accedi(){return `<section class="hero"><div class="w"><div class="form"><h1>Accedi</h1><p class="lead" style="margin-top:12px">Entra nel tuo account per gestire annunci, messaggi e rinnovi.</p>
-<form id="af" novalidate style="margin-top:32px"><div class="fld"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email"><p class="err" id="ae-e" hidden></p></div><div class="fld"><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password"><p class="hint"><a href="#accedi">Password dimenticata?</a></p></div><div class="fa"><button class="btn b1" type="submit">Accedi</button></div><p id="amsg" aria-live="polite" style="margin-top:12px"></p></form>
-<p style="margin-top:40px">Non hai un account? <a href="#vendi">Registrati gratis</a></p></div></div></section>`}
+function domande(){return `<section class="hero"><div class="w"><h1>Domande frequenti</h1></div></section><section style="padding-bottom:96px"><div class="w">${faq(FAQ)}</div></section>`}
+function accedi(){return `<section class="hero"><div class="w"><h1>Accedi</h1></div></section>
+<section><div class="w"><div class="acc">
+<div><h2>Hai già un account</h2>
+<form id="af" novalidate><div class="fld"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email"><p class="err" id="ae-e" hidden></p></div><div class="fld"><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password"><p class="hint"><a href="#accedi">Password dimenticata?</a></p></div><div class="fa"><button class="btn b1" type="submit">Accedi ${ARR}</button></div><p id="amsg" aria-live="polite" style="margin-top:12px"></p></form></div>
+<div><h2>Sei nuovo su OnlyKustom</h2><p class="lead" style="color:var(--ink)">Per vendere serve un account. Lo crei nel primo passaggio dell'annuncio.</p>
+<ul class="lst"><li><span>01</span><span>Crea il tuo account</span></li><li><span>02</span><span>Descrivi la moto</span></li><li><span>03</span><span>Scegli la durata e pubblica</span></li></ul>
+<a class="btn b2" href="#vendi">Crea il tuo account ${ARR}</a></div>
+</div></div></section>`}
 function legale(){return `<section class="hero"><div class="w"><div class="form"><h1>Note legali</h1><p class="lead" style="margin-top:12px">Struttura delle pagine. I testi vanno scritti e verificati da un consulente prima di attivare i pagamenti.</p>
 <dl class="spec" style="margin-top:32px">${['Ragione sociale','Sede','Partita IVA','Email e PEC','Punto di contatto (DSA)'].map(a=>`<div><dt>${a}</dt><dd class="gr">Da inserire</dd></div>`).join('')}</dl>
 ${[['Condizioni d\'uso e di vendita','Cosa si può pubblicare, responsabilità, foto, prezzi IVA inclusa, recesso e rimborsi.'],['Segnalazioni e rimozioni','Come si segnala un annuncio, tempi di risposta, come contestare una decisione.'],['Privacy','Quali dati raccogliamo, perché e per quanto tempo. Il telefono non è mai obbligatorio.'],['Cookie','Solo cookie tecnici, nessun tracciamento pubblicitario.'],['Dichiarazione di accessibilità','Livello di conformità alle WCAG 2.2 AA, parti non ancora accessibili e come segnalarle.']].map(([t,d])=>`<h2 style="margin-top:40px">${t}</h2><p class="gr" style="margin-top:8px">${d}</p>`).join('')}</div></div></section>`}
@@ -472,7 +512,7 @@ const RS=[
 ['Le azioni principali vanno nella prima schermata','Il 57% del tempo di lettura resta sopra la piega e il 74% nelle prime due schermate. NN/g consiglia di tenere lì le azioni principali.','Cerca e Vendi sono subito visibili accanto al titolo, senza scorrere. Su mobile la foto è più bassa e i pulsanti restano nella prima schermata.'],
 ['I pulsanti devono sembrare pulsanti','Con segni di cliccabilità deboli (testo semplice, niente forma) le persone impiegano il 22% di tempo in più e guardano la pagina il 25% di volte in più.','Pulsanti pieni e rettangolari, testo esplicito ("Cerca una moto") e freccia. I link nel testo sono sottolineati.'],
 ['Mostrare subito cosa c\'è nel sito','Baymard: il 62% dei siti non aiuta a capire l\'offerta dalla home e chi non la capisce pensa che il sito non abbia ciò che cerca.','Sotto la hero ci sono le ultime 6 moto con foto, prezzo, anno, km e regione.'],
-['Pochi filtri, chiari','Per un catalogo piccolo bastano i filtri che decidono l\'acquisto.','Prezzo, anno, regione e ordine, in menu a tendina con etichetta. Ogni voce mostra quante moto trova.'],
+['Filtri chiari','Gli stessi criteri del sito attuale (parola chiave, categoria, località, prezzo), più quelli che decidono l\'acquisto di una custom.','Ricerca per parola, marca, stile, prezzo, anno, cilindrata, chilometri e regione, in menu a tendina con etichetta. Ogni voce mostra quante moto trova.'],
 ['Testo leggibile','Le linee guida sulla leggibilità chiedono almeno 16 px; i campi a 16 px evitano lo zoom su iPhone.','Testo a 17 px, didascalie a 15 px, titoli fino a 72 px, contrasto almeno 4,5:1, niente grigi chiari.'],
 ['Bersagli grandi','WCAG 2.2: minimo 24×24 px (AA), 44×44 px consigliati per i comandi importanti.','Pulsanti alti 56 px, link e voci di menu almeno 44 px, caselle da 24 px.'],
 ['Moduli senza attrito','Una registrazione lunga, chiesta prima di spiegare cosa serve, fa abbandonare.','La pagina Vendi spiega passi e prezzi prima del modulo; l\'account (nome, email, password) è il primo dei 3 passaggi. Barra di avanzamento, etichette sopra i campi, errori scritti sotto il campo.']];
@@ -492,10 +532,11 @@ function progetto(){return `<section class="hero"><div class="w"><h1>Note di pro
 function nf(){return `<section class="hero"><div class="w"><h1>Pagina non trovata</h1><p class="lead" style="margin-top:12px">L'indirizzo è sbagliato oppure l'annuncio è scaduto.</p><p style="margin-top:24px"><a class="btn b1" href="#moto">Vedi le moto in vendita ${ARR}</a></p></div></section>`}
 
 document.getElementById('footer').innerHTML=`<div class="w"><div class="cols">
-<div><p class="logo">OnlyKustom</p><p style="margin-top:8px;color:#fff;max-width:32ch">Compravendita di moto custom e Harley-Davidson tra privati.</p></div>
+<div><p style="color:#fff;max-width:32ch">Compravendita di moto custom e Harley&#8209;Davidson tra privati.</p></div>
 <div><h2>Moto</h2><ul><li><a href="#moto">Cerca una moto</a></li><li><a href="#vendi">Vendi la tua moto</a></li><li><a href="#accedi">I tuoi annunci</a></li></ul></div>
 <div><h2>Aiuto</h2><ul><li><a href="#domande">Domande frequenti</a></li><li><a href="#legale">Segnala un annuncio</a></li><li><a href="#legale">Contatti</a></li></ul></div>
 <div><h2>Legale</h2><ul><li><a href="#legale">Condizioni</a></li><li><a href="#legale">Privacy</a></li><li><a href="#legale">Cookie</a></li><li><a href="#legale">Dichiarazione di accessibilità</a></li></ul></div></div>
+<p class="wm" aria-hidden="true"><span>OnlyKustom</span></p>
 <div class="leg"><p>© 2026 Ragione sociale, P.IVA 00000000000. Prezzi IVA inclusa.</p><p><a href="#progetto" style="text-decoration:underline">Note di progetto e ricerca</a> (solo nel prototipo)</p></div></div>`;
 
 const TT={home:'OnlyKustom: compra e vendi moto custom e Harley-Davidson tra privati',moto:'Moto custom e Harley-Davidson usate in vendita, OnlyKustom',vendi:'Vendi la tua moto, OnlyKustom',domande:'Domande frequenti, OnlyKustom',accedi:'Accedi, OnlyKustom',legale:'Note legali, OnlyKustom',progetto:'Note di progetto, OnlyKustom'};
@@ -515,7 +556,7 @@ if(m){mbar.hidden=false;document.body.classList.add('has-mbar');mbar.innerHTML=`
 window.scrollTo(0,0);const h1=main.querySelector('h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}
 bind(m)}
 function bind(m){
-const cw=$('catw');if(cw){cw.onchange=e=>{const x=e.target.closest('select[data-k]');if(!x)return;S[x.dataset.k]=+x.value;cw.innerHTML=catalogo();$('f-'+x.dataset.k).focus()};cw.onclick=e=>{if(!e.target.closest('[data-reset]'))return;Object.assign(S,{prz:0,ann:0,reg:0});cw.innerHTML=catalogo();$('f-prz').focus()}}
+const cw=$('catw');if(cw){cw.onchange=e=>{const x=e.target.closest('select[data-k]');if(!x)return;S[x.dataset.k]=+x.value;cw.innerHTML=catalogo();$('f-'+x.dataset.k).focus()};cw.oninput=e=>{if(e.target.id!='f-q')return;S.q=e.target.value;const c=e.target.selectionStart;cw.innerHTML=catalogo();const q=$('f-q');q.focus();q.setSelectionRange(c,c)};cw.onclick=e=>{if(!e.target.closest('[data-reset]'))return;Object.assign(S,{...S0,ord:S.ord});cw.innerHTML=catalogo();$('f-q').focus()}}
 if(m){const gal=m.gal||[m.img];let k=0;
 const set=j=>{k=(j+gal.length)%gal.length;$('gm').src=IMG+gal[k]+'-l.webp';$('gm').alt=`Harley-Davidson ${m.mod} del ${m.anno}, foto ${k+1} di ${gal.length}`;if($('gc'))$('gc').textContent=`Foto ${k+1} di ${gal.length}`;main.querySelectorAll('[data-g]').forEach(b=>+b.dataset.g==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
 main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>set(k+ +b.dataset.s));
@@ -538,6 +579,8 @@ $('pf1').onchange=e=>{$('pv2').innerHTML=[...e.target.files].slice(0,20).map(f=>
 const af=$('af');if(af)af.onsubmit=e=>{e.preventDefault();const a=$('ae').value.includes('@');err('ae',a?'':'Scrivi un indirizzo email valido.');$('amsg').textContent=a?'Accesso riuscito (nel prototipo non c\'è un vero account).':''};
 }
 addEventListener('hashchange',route);
+const fitWm=()=>{const p=document.querySelector('footer .wm'),t=p&&p.firstChild;if(!t)return;p.style.fontSize='100px';const w=p.clientWidth,tw=t.getBoundingClientRect().width;p.style.fontSize=Math.floor(100*w/tw*10)/10+'px'};
+fitWm();addEventListener('resize',fitWm);if(document.fonts)document.fonts.ready.then(fitWm);
 route();
 }
 </script>
