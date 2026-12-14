@@ -57,7 +57,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .nav a{grid-column:span 2;justify-self:start;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px;text-decoration-thickness:1px}
 .nav a:hover{text-decoration-line:underline}
 .nav a[aria-current]{text-decoration-line:underline;text-decoration-thickness:2px}
-.hb>.btn{grid-column:11/13;min-height:48px}
+.hb>.btn{grid-column:11/13;min-height:48px;white-space:nowrap;padding:0 12px;font-size:clamp(15px,1.2vw,17px)}
 
 /* hero: titolo e due scelte visibili subito, foto con didascalia sotto */
 .hero{padding:40px 0 64px}
@@ -68,7 +68,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .hfig figure{grid-column:span 6}
 .hfig img{width:100%;aspect-ratio:5/4;object-fit:cover}
 .choice{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:144px;padding:16px;text-decoration:none}
-.choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:40px;line-height:40px}
+.choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(28px,2.8vw,40px);line-height:1}
 .choice .t .ic{width:32px;height:32px;margin-top:2px;stroke-width:2}
 .choice .s{font:400 15px/24px var(--mono);letter-spacing:-.01em}
 .choice.c1{background:var(--or);color:#fff}.choice.c1:hover{background:var(--orh)}
