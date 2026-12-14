@@ -31,7 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m)}
 .gr{color:var(--g)}
 .mo{font-family:var(--mono);font-size:15px;line-height:24px;letter-spacing:-.01em}
-h1,h2,.cd{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em}
+h1,h2,.cd{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
 h1{font-size:clamp(56px,7vw,112px);line-height:.9}
 h2{font-size:40px;line-height:40px}
 .h1x{font-size:clamp(52px,9.4vw,152px);line-height:.88;grid-column:1/-1}
@@ -68,7 +68,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .hfig figure{grid-column:span 6}
 .hfig img{width:100%;aspect-ratio:5/4;object-fit:cover}
 .choice{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:144px;padding:16px;text-decoration:none}
-.choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(28px,2.8vw,40px);line-height:1}
+.choice .t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(28px,2.8vw,40px);line-height:1;letter-spacing:-.03em}
 .choice .t .ic{width:32px;height:32px;margin-top:2px;stroke-width:2}
 .choice .s{font:400 15px/24px var(--mono);letter-spacing:-.01em}
 .choice.c1{background:var(--or);color:#fff}.choice.c1:hover{background:var(--orh)}
@@ -92,7 +92,7 @@ figcaption,.cap{margin-top:8px;font:400 15px/24px var(--mono);letter-spacing:-.0
 .card img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 85%;background:#e3e1db}
 .card .no{grid-column:1;grid-row:2;font:400 15px/24px var(--mono);color:var(--g)}
 .card .tx{grid-column:2/-1;grid-row:2}
-.card h3{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:28px;letter-spacing:0}
+.card h3{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:28px;letter-spacing:-.03em}
 .card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .card .meta{font:400 15px/24px var(--mono);letter-spacing:-.01em;color:var(--g);margin-top:8px}
 .card .pz{font-size:19px;line-height:24px;font-weight:500;margin-top:8px}
@@ -191,7 +191,7 @@ footer .cols>div:first-child{grid-column:1/5}
 footer .cols>div:nth-child(2){grid-column:7/9}
 footer .cols>div:nth-child(3){grid-column:9/11}
 footer .cols>div:nth-child(4){grid-column:11/13}
-footer h2{font:400 15px/24px var(--mono);color:#aeaca5;margin-bottom:8px}
+footer h2{font:400 15px/24px var(--mono);letter-spacing:-.01em;text-transform:none;color:#aeaca5;margin-bottom:8px}
 footer li{margin-bottom:8px}
 footer .leg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);row-gap:8px;border-top:1px solid #4a4946;margin-top:64px;padding-top:16px;font:400 15px/24px var(--mono);color:#aeaca5}
 footer .leg p:first-child{grid-column:1/7}footer .leg p:last-child{grid-column:7/13}
