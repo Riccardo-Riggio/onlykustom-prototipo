@@ -111,7 +111,8 @@ figcaption,.cap{margin-top:8px;font:400 var(--mo) var(--mono);letter-spacing:-.0
 .card .no{grid-column:1;grid-row:2;font:400 var(--mo) var(--mono);color:var(--g)}
 .card .tx{grid-column:2/-1;grid-row:2}
 .card h3{font-family:var(--cond);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.1vw,30px);line-height:.88;letter-spacing:-.03em}
-.card{transition:background-color .15s}.card:hover,.card:focus-visible{background:var(--gr)}
+.card{transition:background-color .15s,color .15s}.card:hover,.card:focus-visible{background:var(--ink);color:#fff}
+.card:hover .no,.card:hover .meta,.card:hover .pz,.card:hover h3,.card:focus-visible .no,.card:focus-visible .meta,.card:focus-visible .pz,.card:focus-visible h3{color:#fff}
 .card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .card .meta{font:400 var(--mo) var(--mono);letter-spacing:-.01em;color:var(--g);margin-top:8px}
 .card .pz{font-size:19px;line-height:22px;font-weight:500;margin-top:8px}
