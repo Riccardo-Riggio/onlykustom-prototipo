@@ -626,9 +626,7 @@ addEventListener('hashchange',route);
 route();
 }
 ;(()=>{const el=document.getElementById('intro');if(!el)return;
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let seen=false;try{seen=sessionStorage.getItem('okIntro')}catch(e){}
-if(rm||seen||(location.hash&&location.hash!='#home')){el.remove();return}
-try{sessionStorage.setItem('okIntro','1')}catch(e){}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||(location.hash&&location.hash!='#home')){el.remove();return}
 const end=()=>{el.classList.add('out');setTimeout(()=>el.remove(),750)};
 el.onclick=end;addEventListener('keydown',end,{once:true});
 setTimeout(()=>el.classList.add('go'),450);setTimeout(end,2400)})();
