@@ -478,6 +478,35 @@ background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-rep
 #intro.out{transform:translateY(-100%)}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* spazi simmetrici (Riccardo 14/12): sopra e sotto ogni blocco e ogni filetto lo stesso spazio, --s */
+.sec{padding-bottom:var(--s)}
+.fbar+.notice{padding-bottom:var(--s)}
+.step,.price{padding-top:var(--s)}
+.num{margin-bottom:var(--s)}
+.pnote{margin-top:0}
+.hbtn{margin-top:var(--s)}
+.notice{padding-top:var(--s);margin-top:var(--s)}
+.sk section{margin-top:var(--s)}
+.sk section h2{padding-top:var(--s)}
+.ib{padding-top:var(--s)}
+.ib .no+h1{margin-top:var(--s)}
+.ib .pz,.ib .acts,.ib .links{margin-top:var(--s)}
+.back{padding-block:var(--s)}
+@media (max-width:900px){
+.sec{padding-bottom:var(--s)}
+.sk section{margin-top:var(--s)}
+.ib{margin-bottom:var(--s)}
+.acc{margin-bottom:0}.acc>div:last-child{margin-top:0}
+/* prima pagina da mobile: titolo più grande, interlinee più strette */
+.h1x{font-size:19vw;line-height:.8}
+.hl .lead{font-size:20px;line-height:21px}
+.trust{font-size:14px;line-height:16px;row-gap:0}
+.choice .t{font-size:48px;line-height:38px}
+.choice .t .ic{width:36px;height:36px}
+.choice .s{font-size:14px;line-height:16px}
+/* footer: logo appoggiato al fondo della pagina */
+footer .wm{justify-content:flex-end}
+}
 </style>
 </head>
 <body>
@@ -581,7 +610,7 @@ const steps=`<div class="steps">
 <div class="step"><span class="num">01</span><h3>Crea il tuo account</h3><p>Nome, email e password. È gratis e ti serve per gestire annunci e messaggi.</p></div>
 <div class="step"><span class="num">02</span><h3>Descrivi la moto</h3><p>Modello, anno, chilometri, prezzo e foto. Quelle fatte con il telefono vanno benissimo.</p></div>
 <div class="step"><span class="num">03</span><h3>Scegli la durata e pubblica</h3><p>14 o 30 giorni. Chi è interessato ti scrive, tu rispondi dal tuo account.</p></div></div>`;
-const prices=`<div class="prices"><div class="price"><p>14 giorni</p><p class="v">9,99 €</p><p class="gr">IVA inclusa</p></div><div class="price"><p>30 giorni</p><p class="v">14,99 €</p><p class="gr">IVA inclusa</p></div></div><p class="gr" style="margin-top:16px">Pagamento unico, nessun rinnovo automatico. Registrarsi è gratis.</p>`;
+const prices=`<div class="prices"><div class="price"><p>14 giorni</p><p class="v">9,99 €</p><p class="gr">IVA inclusa</p></div><div class="price"><p>30 giorni</p><p class="v">14,99 €</p><p class="gr">IVA inclusa</p></div></div><p class="gr pnote">Pagamento unico, nessun rinnovo automatico. Registrarsi è gratis.</p>`;
 
 function home(){
 return `<section class="hero hh"><div class="w g">
@@ -597,8 +626,8 @@ return `<section class="hero hh"><div class="w g">
 <section class="sec gs"><div class="w"><div class="sh ru"><h2>Ultime moto in vendita</h2><a class="tl" href="#moto">Vedi tutte le ${M.length} moto ${ARR}</a></div>
 <div class="cards">${M.slice(0,6).map(card).join('')}</div></div></section>
 <section class="sec soft"><div class="w"><div class="sh"><h2>Vendere è semplice</h2></div>${steps}
-<div style="margin-top:32px">${prices}</div>
-<p style="margin-top:24px"><a class="btn b1" href="#vendi">Vendi la tua moto ${ARR}</a></p></div></section>
+${prices}
+<p class="hbtn"><a class="btn b1" href="#vendi">Vendi la tua moto ${ARR}</a></p></div></section>
 <section class="sec"><div class="w"><div class="sh"><h2>Domande frequenti</h2><a class="tl" href="#domande">Tutte le domande ${ARR}</a></div>${faq(FAQ.slice(0,4))}</div></section>`}
 
 function catalogo(){
@@ -622,7 +651,7 @@ ${gal.length>1?`<div class="gnav"><button type="button" class="btn b3 sm" data-s
 <section><h2>Descrizione</h2><p class="desc" style="margin-top:12px">${esc(m.d)}</p></section>
 <section><h2>Dati della moto</h2><dl class="spec">${T.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
 <section id="contatta"><h2>Scrivi a chi vende</h2><p class="gr" style="margin-top:8px">Ricevi la risposta per email. Il telefono è facoltativo.</p>
-<form id="cf" class="form" novalidate style="margin-top:24px">
+<form id="cf" class="form" novalidate style="margin-top:var(--s)">
 <div class="fld"><label for="cn">Nome</label><input type="text" id="cn" autocomplete="name"><p class="err" id="cn-e" hidden></p></div>
 <div class="fld"><label for="ce">Email</label><input type="email" id="ce" autocomplete="email"><p class="err" id="ce-e" hidden></p></div>
 <div class="fld"><label for="ct">Telefono (facoltativo)</label><input type="tel" id="ct" autocomplete="tel"></div>
@@ -635,11 +664,11 @@ ${gal.length>1?`<div class="gnav"><button type="button" class="btn b3 sm" data-s
 <div class="acts"><a class="btn b1" href="#contatta">Scrivi a chi vende</a>${tel?`<button type="button" class="btn b3" id="tel">Mostra il numero</button>`:''}</div>
 <p class="links"><button type="button" class="tl" id="share">Copia il link</button><button type="button" class="tl" id="rep">Segnala l'annuncio</button></p><p class="gr" id="info2" aria-live="polite"></p></aside>
 </article>
-<section class="sec" style="margin-top:96px"><div class="w"><div class="sh"><h2>Moto simili</h2><a class="tl" href="#moto">Vedi tutte ${ARR}</a></div><div class="cards">${altre.map(card).join('')}</div></div></section>`}
+<section class="sec" style="margin-top:var(--s)"><div class="w"><div class="sh"><h2>Moto simili</h2><a class="tl" href="#moto">Vedi tutte ${ARR}</a></div><div class="cards">${altre.map(card).join('')}</div></div></section>`}
 
 function vendi(){
 return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div class="hl"><p class="lead">Crei il tuo account, descrivi la moto, scegli la durata. Chi è interessato ti scrive direttamente.</p></div></div></section>
-<section class="sec soft"><div class="w"><div class="sh"><h2>Come funziona</h2></div>${steps}<div style="margin-top:32px">${prices}</div></div></section>
+<section class="sec soft"><div class="w"><div class="sh"><h2>Come funziona</h2></div>${steps}${prices}</div></section>
 <section class="sec" id="modulo"><div class="w"><div class="form">
 <div class="sh ru"><h2 id="wt">Pubblica il tuo annuncio</h2></div>
 <ol class="wsteps" aria-label="Passaggi"><li class="on" aria-current="step"><span class="n">01</span> <span class="sl">Il tuo account</span><span class="ts">Account</span></li><li><span class="n">02</span> <span class="sl">La tua moto</span><span class="ts">Moto</span></li><li><span class="n">03</span> <span class="sl">Durata e pubblicazione</span><span class="ts">Durata</span></li></ol>
@@ -669,7 +698,7 @@ return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div cl
 </form></div></div></section>
 <section class="sec"><div class="w"><div class="sh"><h2>Domande</h2></div>${faq(FAQ.slice(0,6))}</div></section>`}
 
-function domande(){return `<section class="hero"><div class="w"><h1>Domande frequenti</h1></div></section><section style="padding-bottom:64px"><div class="w">${faq(FAQ)}</div></section>`}
+function domande(){return `<section class="hero"><div class="w"><h1>Domande frequenti</h1></div></section><section style="padding-bottom:var(--s)"><div class="w">${faq(FAQ)}</div></section>`}
 function accedi(){return `<section class="hero"><div class="w"><h1>Accedi</h1></div></section>
 <section><div class="w"><div class="acc">
 <div><h2>Hai già un account</h2>
@@ -678,7 +707,7 @@ function accedi(){return `<section class="hero"><div class="w"><h1>Accedi</h1></
 <ul class="lst"><li><span>01</span><span>Crea il tuo account</span></li><li><span>02</span><span>Descrivi la moto</span></li><li><span>03</span><span>Scegli la durata e pubblica</span></li></ul>
 <a class="btn b2" href="#pubblica">Crea il tuo account ${ARR}</a></div>
 </div></div></section>`}
-function legale(){return `<section class="hero"><div class="w"><div class="form"><h1>Note legali</h1><p class="lead" style="margin-top:12px">Struttura delle pagine. I testi vanno scritti e verificati da un consulente prima di attivare i pagamenti.</p>
+function legale(){return `<section class="hero"><div class="w"><div class="form"><h1>Note legali</h1><p class="lead" style="margin-top:var(--s)">Struttura delle pagine. I testi vanno scritti e verificati da un consulente prima di attivare i pagamenti.</p>
 <dl class="spec" style="margin-top:32px">${['Ragione sociale','Sede','Partita IVA','Email e PEC','Punto di contatto (DSA)'].map(a=>`<div><dt>${a}</dt><dd class="gr">Da inserire</dd></div>`).join('')}</dl>
 ${[['Condizioni d\'uso e di vendita','Cosa si può pubblicare, responsabilità, foto, prezzi IVA inclusa, recesso e rimborsi.'],['Segnalazioni e rimozioni','Come si segnala un annuncio, tempi di risposta, come contestare una decisione.'],['Privacy','Quali dati raccogliamo, perché e per quanto tempo. Il telefono non è mai obbligatorio.'],['Cookie','Solo cookie tecnici, nessun tracciamento pubblicitario.'],['Dichiarazione di accessibilità','Livello di conformità alle WCAG 2.2 AA, parti non ancora accessibili e come segnalarle.']].map(([t,d])=>`<h2 style="margin-top:32px">${t}</h2><p class="gr" style="margin-top:8px">${d}</p>`).join('')}</div></div></section>`}
 
@@ -713,7 +742,7 @@ function progetto(){return `<section class="hero"><div class="w"><h1>Note di pro
 <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">W3C, WCAG 2.2 Target Size (Minimum)</a></li>
 <li><a href="https://odphp.health.gov/healthliteracyonline/design-easy-scanning/use-readable-font-thats-least-16-pixels">Health Literacy Online, Use a readable font that's at least 16 pixels</a></li></ul>
 <h2 style="margin-top:48px">Dati di esempio</h2><p class="gr" style="margin-top:12px">Foto dal catalogo Kustomporn; modelli, prezzi e zone inventati. Titoli in Univers Next Pro Condensed Black dal kit Adobe Fonts dello studio (per il sito finale serve una licenza web del cliente); testi in Geist e Geist Mono, gratuiti (OFL).</p></div></section>`}
-function nf(){return `<section class="hero"><div class="w"><h1>Pagina non trovata</h1><p class="lead" style="margin-top:12px">L'indirizzo è sbagliato oppure l'annuncio è scaduto.</p><p style="margin-top:24px"><a class="btn b1" href="#moto">Vedi le moto in vendita ${ARR}</a></p></div></section>`}
+function nf(){return `<section class="hero"><div class="w"><h1>Pagina non trovata</h1><p class="lead" style="margin-top:var(--s)">L'indirizzo è sbagliato oppure l'annuncio è scaduto.</p><p style="margin-top:var(--s)"><a class="btn b1" href="#moto">Vedi le moto in vendita ${ARR}</a></p></div></section>`}
 
 document.getElementById('footer').innerHTML=`<div class="w"><div class="cols">
 <div><p style="color:#fff;max-width:32ch">Compravendita di moto custom e Harley&#8209;Davidson tra privati.</p></div>
@@ -806,6 +835,13 @@ else if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(document.activeEleme
 w.insertBefore(b,sel);w.appendChild(ul);sync();sel.addEventListener('change',sync)})};
 document.addEventListener('click',e=>{document.querySelectorAll('.csel.on').forEach(w=>{if(!w.contains(e.target))w._close()})});
 new MutationObserver(()=>csAll(document)).observe(document.getElementById('main'),{childList:true,subtree:true});csAll(document);
+/* tipografia (Riccardo 14/12): articoli, congiunzioni e preposizioni vanno a capo con la parola che segue; € e unità restano attaccati ai numeri */
+;(()=>{const W='il|lo|la|i|gli|le|un|uno|una|e|ed|o|od|ma|né|che|se|oppure|perché|però|anche|di|a|da|in|con|su|per|tra|fra|del|dello|della|dei|degli|delle|al|allo|alla|ai|agli|alle|dal|dallo|dalla|dai|dagli|dalle|nel|nello|nella|nei|negli|nelle|sul|sullo|sulla|sui|sugli|sulle|col|non|è';
+const re=new RegExp('(?<![\\p{L}\\d’\'])('+W+') +(?=\\S)','giu');
+const fix=t=>t.replace(re,'$1 ').replace(/(\d) +(€|cc|km|giorni|ore)(?![\p{L}])/gu,'$1 $2').replace(/€ +(\d)/g,'€ $1');
+const run=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,textarea,svg')?2:1});let n;while(n=w.nextNode()){const v=fix(n.data);if(v!==n.data)n.data=v}};
+window.tipo=run;run(document.body);
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType==1)run(x);else if(x.nodeType==3&&x.parentNode)run(x.parentNode)}))).observe(document.body,{childList:true,subtree:true});})();
 </script>
 </body>
 </html>
