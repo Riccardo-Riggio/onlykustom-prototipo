@@ -507,6 +507,9 @@ background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-rep
 /* footer: logo appoggiato al fondo della pagina */
 footer .wm{justify-content:flex-end}
 }
+/* niente scorrimento laterale: il titolo grande si adatta alla larghezza */
+html,body{overflow-x:clip;max-width:100%}
+.h1x{max-width:100%}
 </style>
 </head>
 <body>
@@ -842,6 +845,12 @@ const fix=t=>t.replace(re,'$1 ').replace(/(\d) +(€|cc|km|giorni|ore)(?![\p{L}
 const run=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,textarea,svg')?2:1});let n;while(n=w.nextNode()){const v=fix(n.data);if(v!==n.data)n.data=v}};
 window.tipo=run;run(document.body);
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType==1)run(x);else if(x.nodeType==3&&x.parentNode)run(x.parentNode)}))).observe(document.body,{childList:true,subtree:true});})();
+/* il titolo della home non deve mai superare la larghezza della pagina: se una riga sborda, il corpo scende finché entra */
+;(()=>{const fit=()=>{document.querySelectorAll('.h1x').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize),i=0;
+const over=()=>{const r=document.createRange();r.selectNodeContents(h);return h.scrollWidth>h.clientWidth+1||[...r.getClientRects()].some(x=>x.right>h.getBoundingClientRect().right+1)};
+while(over()&&i++<60){f-=1;h.style.fontSize=f+'px'}})};
+window.fitH1=fit;addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit);
+new MutationObserver(fit).observe(document.getElementById('main'),{childList:true});fit()})();
 </script>
 </body>
 </html>
