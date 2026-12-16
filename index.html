@@ -525,8 +525,7 @@ footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin
 /* prima schermata (Riccardo 16/12, nona versione): frase dalla colonna 7 (centro pagina), centrata in verticale sull'ultima riga del titolo ("A PRIVATO.").
    Lo script calcola l'altezza; se l'ultima riga arriva oltre la colonna 7, la frase scende sotto il titolo (classe .hstack). Pulsanti fino al fondo dello schermo. */
 .hh .g{row-gap:0;position:relative}
-.hh .hl{position:absolute;z-index:1;left:calc(50% + var(--m) / 2);right:var(--m);top:0;display:block;margin:0;padding:0;border:0;visibility:hidden}
-.hh .hl.on{visibility:visible}
+.hh .hl{position:static;grid-row:2;grid-column:7/13;margin:var(--s) 0 0;padding:0;border:0}
 .hh .hl .lead{font-size:21px;line-height:24px}
 /* tre punti dalla colonna 11 (come Domande nell'header), uno per riga, sulle stesse righe della frase */
 .hh .hl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--m);align-items:baseline}
@@ -877,19 +876,11 @@ window.fitH1=fit;addEventListener('resize',fit);if(document.fonts)document.fonts
 new MutationObserver(fit).observe(document.getElementById('main'),{childList:true});fit()})();
 
 
-/* home: la frase sta dalla colonna 7, centrata sull'occhio delle maiuscole dell'ultima riga del titolo (linea di base meno mezza altezza delle maiuscole, 0,72 em);
-   i tre punti si spartiscono la stessa altezza della frase. Se l'ultima riga arriva oltre la colonna 7, frase e punti scendono sotto il titolo */
-;(()=>{const place=()=>{const hh=document.querySelector('.hh'),h=hh&&hh.querySelector('h1'),st=hh&&hh.querySelector('.hl');if(!st)return;hh.classList.remove('hstack');st.style.top='';
-const ld=st.querySelector('.lead'),tr=st.querySelector('.trust');if(tr)tr.style.lineHeight='';
-if(innerWidth<=900)return;
-if(tr&&ld)tr.style.lineHeight=(ld.offsetHeight/3)+'px';
-const hr=h.getBoundingClientRect(),cs=getComputedStyle(h),lh=parseFloat(cs.lineHeight),fs=parseFloat(cs.fontSize),n=Math.round(hr.height/lh),r=document.createRange();r.selectNodeContents(h);
-let last=0;[...r.getClientRects()].forEach(x=>{if(x.width&&((x.top+x.bottom)/2-hr.top)>(n-1)*lh)last=Math.max(last,x.right)});
-const sr=st.getBoundingClientRect();if(n<2||last>sr.left-24){hh.classList.add('hstack');return}
-const p=document.createElement('span');p.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';h.appendChild(p);const base=p.getBoundingClientRect().top-hr.top;p.remove();
-st.style.top=(h.offsetTop+base-fs*.36-st.offsetHeight/2)+'px';st.classList.add('on')};
-addEventListener('resize',place);addEventListener('load',place);if(document.fonts)document.fonts.ready.then(place);
-new MutationObserver(()=>requestAnimationFrame(place)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(place)})();
+/* home: frase e punti sotto il titolo; i tre punti si spartiscono la stessa altezza della frase */
+;(()=>{const fit=()=>{const st=document.querySelector('.hh .hl');if(!st)return;const ld=st.querySelector('.lead'),tr=st.querySelector('.trust');if(!tr||!ld)return;tr.style.lineHeight='';
+if(innerWidth>900)tr.style.lineHeight=(ld.offsetHeight/3)+'px'};
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);
+new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(fit)})();
 </script>
 </body>
 </html>
