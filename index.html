@@ -522,15 +522,18 @@ footer .cpy{grid-column:1/6;grid-row:1;margin-top:calc(17px * 3 + 4px);font:400 
 .sh .tl{grid-column:1/-1;align-self:start}
 footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin-top:0}
 }
-/* prima schermata (Riccardo 16/12, quinta versione): una sola frase, a sinistra sotto il titolo (col 1-6), poi 4 x --s di aria e i pulsanti fino al fondo dello schermo */
+/* prima schermata (Riccardo 16/12, sesta versione): bianco sotto l'header, poi la frase piccola, il titolo e subito i pulsanti (--s sopra il filetto).
+   Il bianco in alto è elastico; i pulsanti hanno un'altezza fissa. Nel codice il titolo resta prima della frase (ordine di lettura). */
 .hh .g{row-gap:0}
-.hh .hl{grid-row:2;grid-column:1/7;display:block;margin:var(--s) 0 0;padding:0;border-top:0}
+.hh>.w{margin-top:auto;padding-top:calc(var(--s) * 4)}
+.hh .hl{grid-row:1;grid-column:1/7;display:block;margin:0 0 var(--s);padding:0;border-top:0}
+.hh .g>h1{grid-row:2}
 .hh .hl .lead{font-size:21px;line-height:24px}
-.hh .choose{flex:1 1 auto;margin-top:calc(var(--s) * 4);min-height:200px}
+.hh .choose{flex:none;margin-top:var(--s);height:clamp(200px,40svh,400px);min-height:0}
 @media (max-width:900px){
 .hh .hl{grid-column:1/-1}
 .hh .hl .lead{font-size:18px;line-height:20px}
-.hh .choose{min-height:0}
+.hh .choose{height:auto}
 .hh .choice{min-height:128px}
 }
 </style>
