@@ -522,24 +522,22 @@ footer .cpy{grid-column:1/6;grid-row:1;margin-top:calc(17px * 3 + 4px);font:400 
 .sh .tl{grid-column:1/-1;align-self:start}
 footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin-top:0}
 }
-/* prima schermata (Riccardo 16/12, seconda versione): frase e punti accanto al titolo, nel bianco a destra dell'ultima riga (col 9-12, in alto allineati all'ultima riga, lo script calcola lo scarto);
-   il filetto è quello in testa ai pulsanti, che riempiono la schermata fino in fondo. Se il testo toccherebbe il titolo, va sotto (classe .hstack). */
+/* prima schermata (Riccardo 16/12, terza versione): testo sotto il titolo dalla colonna 7 (asse centrale dei pulsanti), affiancato su due colonne: frase col 7-9, tre punti col 10-12.
+   I pulsanti tornano fino al fondo dello schermo, abbassati: tra testo e pulsanti 4 moduli (--s x 4). */
 .hh .g{row-gap:0}
-.hh .g>h1{grid-row:1;align-self:last baseline}
-.hh .hl{grid-row:1;grid-column:9/13;display:block;align-self:last baseline;margin:0;padding:0;border-top:0}
+.hh .g>h1{grid-row:1}
+.hh .hl{grid-row:2;grid-column:7/13;display:grid;grid-template-columns:subgrid;align-items:start;margin:var(--s) 0 0;padding:0;border-top:0}
+.hh .hl .lead{grid-column:1/4}.hh .trust{grid-column:4/7}
 .hh .hl .lead{font-size:17px;line-height:20px}
-.hh .trust{display:block;margin-top:4px;font-size:13px;line-height:17px}
-.hh .trust li{display:inline}.hh .trust li+li::before{content:" · "}
-.hh .trust li{padding:0}
-.hh{min-height:0}.hh .choose{flex:none;margin-top:var(--s);height:clamp(240px,42svh,420px);min-height:0}
-.hh.hstack .hl{grid-row:2;grid-column:1/-1;margin-top:var(--s);display:grid;grid-template-columns:subgrid}
-.hh.hstack .hl .lead{grid-column:1/7}.hh.hstack .trust{grid-column:7/13;margin-top:0}
+.hh .trust{display:block;margin-top:2px;font-size:13px;line-height:17px}
+.hh .trust li{display:block;padding:0}
+.hh .choose{flex:1 1 auto;margin-top:calc(var(--s) * 4);min-height:240px}
 @media (max-width:900px){
-.hh .hl,.hh.hstack .hl{grid-row:2;grid-column:1/-1;margin-top:var(--s);display:block}
+.hh .hl{grid-column:1/-1;display:block}
 .hh .hl .lead{font-size:18px;line-height:20px}
 .hh .trust{margin-top:8px}
 .hh .choose{min-height:0}
-.hh .choose{height:auto}.hh .choice{min-height:176px}.hh .trust li{display:block}.hh .trust li+li::before{content:none}
+.hh .choice{min-height:128px}
 }
 </style>
 </head>
@@ -876,17 +874,7 @@ const over=()=>{const r=document.createRange();r.selectNodeContents(h);return h.
 while(over()&&i++<60){f-=1;h.style.fontSize=f+'px'}})};
 window.fitH1=fit;addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit);
 new MutationObserver(fit).observe(document.getElementById('main'),{childList:true});fit()})();
-/* home: frase e punti chiudono sulla linea di base dell'ultima riga del titolo; se toccano le righe sopra, passano sotto il titolo */
-;(()=>{const chk=()=>{const hh=document.querySelector('.hh');if(!hh)return;const h=hh.querySelector('h1'),hl=hh.querySelector('.hl');if(!h||!hl)return;
-hh.classList.remove('hstack');if(innerWidth<=900)return;
-const hr=h.getBoundingClientRect(),lh=parseFloat(getComputedStyle(h).lineHeight),fs=parseFloat(getComputedStyle(h).fontSize),n=Math.round(hr.height/lh),b=hl.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h);
-const R=[];[...r.getClientRects()].forEach(x=>{if(x.width)R.push({i:Math.floor(((x.top+x.bottom)/2-hr.top)/lh),r:x.right})});
-const lastR=Math.max(0,...R.filter(x=>x.i==n-1).map(x=>x.r));
-/* fondo delle righe sopra: linea di base + virgola, circa 0,12 em sotto la riga */
-const hit=n<2||lastR>b.left-12||R.some(x=>x.i<n-1&&x.r>b.left-12&&b.top<hr.top+(x.i+1)*lh+fs*.12);
-if(hit)hh.classList.add('hstack')};
-addEventListener('resize',chk);addEventListener('load',chk);if(document.fonts)document.fonts.ready.then(chk);
-new MutationObserver(()=>requestAnimationFrame(chk)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(chk)})();
+
 </script>
 </body>
 </html>
