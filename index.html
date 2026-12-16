@@ -693,6 +693,9 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 
 /* 16/12 19:40 prima fila del catalogo fino al fondo dello schermo */
 #catw .cards[style*="--ih"] .card img{aspect-ratio:auto;height:var(--ih)}
+
+.hl .lead{grid-column:1/8}
+@media (max-width:900px){.hl .lead{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -823,7 +826,7 @@ return `<div class="fbar2" role="search" aria-label="Filtra le moto"><div class=
 <div class="fpan" id="fpan"${FO?'':' hidden'}>${sel('mar','Marca',MAR)}${sel('sti','Stile',STF)}${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('cc','Cilindrata',CC.map(x=>x[0]))}${sel('km','Chilometri',KM.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="fpa"><button type="button" class="btn b1" data-fc>Mostra ${r.length} ${r.length==1?'moto':'moto'} ${ARR}</button>${any?`<button type="button" class="btn b3" data-reset>Togli i filtri</button>`:''}</div></div></div>
 
 ${r.length?`<div class="cards">${r.map(card).join('')}</div>`:`<div class="notice"><p>Nessuna moto con questi filtri. Prova a togliere qualche filtro.</p><p style="margin-top:12px"><button type="button" class="btn b2 sm" data-reset>Togli i filtri</button></p></div>`}`}
-function moto(){return `<section class="hero"><div class="w g"><h1>Moto in vendita</h1><div class="hl"><p class="lead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></div></section><section class="gs"><div class="w" id="catw">${catalogo()}</div></section>`}
+function moto(){return `<section class="hero"><div class="w g"><h1>Moto in vendita</h1><div class="hl"><p class="lead">Annunci di privati.<br>Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></div></section><section class="gs"><div class="w" id="catw">${catalogo()}</div></section>`}
 
 function annuncio(m){
 const gal=m.gal||[m.img];const tel=m.n%2==1;
@@ -853,7 +856,7 @@ ${gal.length>1?`<div class="gnav"><button type="button" class="gb" data-s="-1" a
 <section class="sec" style="margin-top:var(--s)"><div class="w"><div class="sh"><h2>Moto simili</h2><a class="tl" href="#moto">Tutte le moto ${ARR}</a></div><div class="cards">${altre.map(card).join('')}</div></div></section>`}
 
 function vendi(){
-return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div class="hl"><p class="lead">Crei il tuo account, descrivi la moto, scegli la durata. Chi è interessato ti scrive direttamente.</p></div></div></section>
+return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div class="hl"><p class="lead">Crei il tuo account, descrivi la moto, scegli la durata.<br>Chi è interessato ti scrive direttamente.</p></div></div></section>
 <section class="sec soft"><div class="w"><div class="sh"><h2>Come funziona</h2></div>${steps}${prices}</div></section>
 <section class="sec" id="modulo"><div class="w"><div class="form">
 <div class="sh ru"><h2 id="wt">Pubblica il tuo annuncio</h2></div>
@@ -884,8 +887,8 @@ return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div cl
 </form></div></div></section>
 <section class="sec"><div class="w"><div class="sh"><h2>Domande</h2></div>${faq(FAQ.slice(0,6))}</div></section>`}
 
-function domande(){return `<section class="hero"><div class="w"><h1>Domande frequenti</h1></div></section><section style="padding-bottom:var(--s)"><div class="w">${faq(FAQ)}</div></section>`}
-function accedi(){return `<section class="hero"><div class="w g"><h1>Accedi</h1><div class="hl"><p class="lead">Entra per gestire i tuoi annunci e rispondere ai messaggi. Se non hai un account, lo crei mentre pubblichi.</p></div></div></section>
+function domande(){return `<section class="hero"><div class="w g"><h1>Domande frequenti</h1><div class="hl"><p class="lead">Prezzi, annunci, contatti e sicurezza.<br>Se non trovi la tua risposta, <a href="#contatta">scrivici</a>.</p></div></div></section><section style="padding-bottom:var(--s)"><div class="w">${faq(FAQ)}</div></section>`}
+function accedi(){return `<section class="hero"><div class="w g"><h1>Accedi</h1><div class="hl"><p class="lead">Entra per gestire i tuoi annunci e rispondere ai messaggi.<br>Se non hai un account, lo crei mentre pubblichi.</p></div></div></section>
 <section><div class="w"><div class="acc">
 <div><h2>Hai già un account</h2>
 <form id="af" novalidate><div class="fld"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email"><p class="err" id="ae-e" hidden></p></div><div class="fld"><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password"><p class="hint"><a href="#accedi">Password dimenticata?</a></p></div><div class="fa"><button class="btn b1" type="submit">Accedi ${ARR}</button></div><p id="amsg" aria-live="polite" style="margin-top:12px"></p></form></div>
