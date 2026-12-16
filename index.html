@@ -533,6 +533,17 @@ footer .cpy{grid-column:1/6;grid-row:1;margin-top:calc(17px * 3 + 4px);font:400 
 .sh .tl{grid-column:1/-1;align-self:start}
 footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin-top:0}
 }
+/* prima schermata (Riccardo 16/12): pulsanti più bassi e appoggiati in fondo; testo sotto il titolo dalla colonna 7 (asse di menu e "Vendi"), a sinistra resta bianco */
+.hh .hl .lead{grid-column:7/12}
+.hh .trust{grid-column:7/13;display:block}
+.hh .trust li{padding:0}
+.hh .hl{margin-bottom:calc(var(--s) * 2)}
+.hh .choose{flex:none;margin-top:auto;min-height:0;height:calc(var(--s) * 8)}
+@media (max-width:900px){
+.hh .hl .lead,.hh .trust{grid-column:1/-1}
+.hh .choose{height:auto}
+.hh .choice{min-height:calc(var(--s) * 7)}
+}
 </style>
 </head>
 <body>
