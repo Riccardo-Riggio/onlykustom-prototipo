@@ -698,7 +698,7 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 @media (max-width:900px){.hl .lead{grid-column:1/-1}}
 
 /* 16/12 21:48 apertura: ruota alata sopra i contenuti in opacita, 1,5 s */
-#ra{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);padding:0 var(--m);align-items:center;background:rgba(255,255,255,.88);cursor:pointer;animation:raIn .3s var(--ease) both}
+#ra{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);padding:0 var(--m);align-items:center;background:#fff;cursor:pointer}
 #ra img{grid-column:4/10;width:100%;height:auto;max-height:calc(100svh - var(--s) * 4);object-fit:contain;animation:raImg .8s var(--ease) .15s both}
 #ra.out img{animation:raImgOut .4s var(--ease) both}
 #ra.out{animation:raOut .3s var(--ease) .25s both}
@@ -710,7 +710,10 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 @media (prefers-reduced-motion:reduce){#ra{display:none}}
 </style>
 </head>
-<body>
+<body><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('okRA'))return;sessionStorage.setItem('okRA','1')}catch(e){}
+const d=document.createElement('div');d.id='ra';d.setAttribute('aria-hidden','true');d.innerHTML='<img src="img/ruota-alata.svg" alt="">';document.body.appendChild(d);
+let t;const go=()=>{if(d.classList.contains('out'))return;clearTimeout(t);d.classList.add('out');setTimeout(()=>d.remove(),600);removeEventListener('keydown',go)};
+t=setTimeout(go,2800);d.addEventListener('click',go);addEventListener('keydown',go)})();</script>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header><div class="w g hb">
 <a class="logo" href="#home" aria-label="OnlyKustom, home"><svg class="wmk wmk4" viewBox="274.9 303.33 1311.97 74.86" fill="currentColor" aria-hidden="true"><g><g><polygon points="622.6 362.78 590.8 362.78 590.8 318.83 607.11 318.83 607.11 306.5 537.33 306.5 537.33 318.83 550.92 318.83 550.92 362.78 537.33 362.78 537.33 375.01 644.71 375.01 644.71 354.62 622.6 354.62 622.6 362.78"/><polygon points="483.59 318.74 494.11 318.74 494.11 362.36 465.2 306.5 396.33 306.5 396.33 318.83 409.92 318.83 409.92 362.78 396.33 362.78 396.33 375.01 441.46 375.01 441.46 362.78 430.85 362.78 430.85 318.98 459.85 375.01 528.63 375.01 528.63 362.78 515.13 362.78 515.13 318.74 528.63 318.74 528.63 306.5 483.59 306.5 483.59 318.74"/><path d="M333.26,303.33c-35.79,0-58.36,8.25-58.36,21.48v31.99c0,13.14,22.56,21.39,58.36,21.39s58.45-8.25,58.45-21.39v-31.99c0-13.23-22.56-21.48-58.45-21.48ZM351.84,355.62c0,7.79-7.7,13.23-18.58,13.23s-18.49-5.44-18.49-13.23v-29.72c0-7.79,7.7-13.23,18.49-13.23s18.58,5.44,18.58,13.23v29.72Z"/><polygon points="703.43 318.83 714.22 318.83 695.82 338.95 677.15 318.83 687.48 318.83 687.48 306.5 627.5 306.5 627.5 318.83 639 318.83 666.64 347.46 666.64 362.78 650.15 362.78 650.15 375.01 722.92 375.01 722.92 362.78 706.51 362.78 706.51 347.46 734.06 318.83 745.57 318.83 745.57 306.5 703.43 306.5 703.43 318.83"/></g><g><path d="M1353.53,303.33c-35.79,0-58.36,8.25-58.36,21.48v31.99c0,13.14,22.56,21.39,58.36,21.39s58.45-8.25,58.45-21.39v-31.99c0-13.23-22.56-21.48-58.45-21.48ZM1372.11,355.62c0,7.79-7.7,13.23-18.58,13.23s-18.49-5.44-18.49-13.23v-29.72c0-7.79,7.7-13.23,18.49-13.23s18.58,5.44,18.58,13.23v29.72Z"/><g><polygon points="850.42 318.83 858.39 318.83 858.39 306.5 796.95 306.5 796.95 318.83 810.54 318.83 810.54 362.78 796.95 362.78 796.95 375.01 858.39 375.01 858.39 362.78 850.42 362.78 850.42 318.83"/><polygon points="894.73 335.23 919.92 318.83 932.79 318.83 932.79 306.5 874.34 306.5 874.34 318.83 890.65 318.83 857.12 340.76 885.85 362.78 874.34 362.78 874.34 375.01 939.95 375.01 939.95 362.78 930.89 362.78 894.73 335.23"/></g><polygon points="1586.87 318.83 1586.87 306.5 1523.8 306.5 1504.23 349.73 1484.74 306.5 1416.87 306.5 1416.87 318.83 1429.74 318.83 1429.74 362.78 1416.87 362.78 1416.87 375.01 1455.75 375.01 1455.75 362.78 1450.76 362.78 1450.76 319.01 1476.23 375.01 1508.58 375.01 1534.13 318.83 1533.95 362.78 1529.06 362.78 1529.06 375.01 1586.87 375.01 1586.87 362.78 1573.91 362.78 1573.91 318.83 1586.87 318.83"/><polygon points="1175.19 326.98 1197.39 326.98 1197.39 318.83 1213.25 318.83 1213.25 362.78 1193.32 362.78 1193.32 375.01 1272.97 375.01 1272.97 362.78 1253.12 362.78 1253.12 318.83 1268.98 318.83 1268.98 326.98 1291.18 326.98 1291.18 306.5 1175.19 306.5 1175.19 326.98"/><path d="M1141.21,333.87h-24.38c-9.51,0-14.77-3.26-14.77-9.24s5.07-9.33,14.14-9.33h6.62c9.06,0,14.14,3.35,14.14,9.33v2.27h33.26v-20.39h-74.22c-22.38,0-34.89,7.43-34.89,20.48s12.51,20.66,34.8,20.66h24.56c9.42,0,14.68,3.26,14.68,9.24s-5.07,9.33-14.14,9.33h-6.61c-9.06,0-14.14-3.35-14.14-9.33v-2.27h-35.61v20.3h76.57c22.38,0,34.89-7.34,34.89-20.48s-12.51-20.57-34.89-20.57Z"/><path d="M1015.16,318.83h10.69v36.88c0,7.79-7.7,13.14-18.58,13.14s-18.49-5.44-18.49-13.23v-36.79h10.6v-12.32h-63.34v12.32h12.87v37.97c0,13.14,18.94,21.39,49.02,21.39s49.02-8.25,49.02-21.39v-37.97h12.87v-12.32h-44.67v12.32Z"/></g></g></svg></a>
@@ -1068,10 +1071,7 @@ const ex=Math.max(...row.map(x=>x.offsetHeight))-img.offsetHeight;const t=Math.r
 c.style.setProperty('--ih',Math.max(100,t)+'px');const k=c.children[n];if(k&&t>100){const d=k.getBoundingClientRect().top+scrollY-po-innerHeight;if(Math.abs(d)>.01)c.style.setProperty('--ih',Math.max(100,t-d)+'px')}}
 window.fitRow=fr;addEventListener('resize',fr);addEventListener('load',fr);if(document.fonts)document.fonts.ready.then(fr);
 new MutationObserver(()=>requestAnimationFrame(fr)).observe(document.getElementById('main'),{childList:true,subtree:true});requestAnimationFrame(fr)})();
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('okRA'))return;sessionStorage.setItem('okRA','1')}catch(e){}
-const d=document.createElement('div');d.id='ra';d.setAttribute('aria-hidden','true');d.innerHTML='<img src="img/ruota-alata.svg" alt="">';document.body.appendChild(d);
-let t;const go=()=>{if(d.classList.contains('out'))return;clearTimeout(t);d.classList.add('out');setTimeout(()=>d.remove(),600);removeEventListener('keydown',go)};
-t=setTimeout(go,2800);d.addEventListener('click',go);addEventListener('keydown',go)})();
+
 </script>
 </body>
 </html>
