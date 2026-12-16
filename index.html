@@ -525,12 +525,12 @@ footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin
 /* prima schermata (Riccardo 16/12, ottava versione, prova): sottotitolo come un adesivo nero, ruotato, che parte dal bianco e copre un po' la O finale di PRIVATO.
    La posizione la calcola lo script (vedi "adesivo"); il resto resta sulla griglia. */
 .hh .g{row-gap:0;position:relative}
-.hh .hl{position:absolute;z-index:2;left:0;top:0;grid-column:auto;display:block;margin:0;padding:12px 16px 14px;border:0;background:#000;color:#fff;max-width:min(420px,calc(100% - 24px));transform:rotate(-4deg);transform-origin:0 50%;visibility:hidden}
+.hh .hl{position:absolute;z-index:2;left:0;top:0;grid-column:auto;display:block;margin:0;padding:12px 16px 14px;border:0;background:#000;color:#fff;max-width:none;transform:rotate(-4deg);transform-origin:0 50%;visibility:hidden}
 .hh .hl.on{visibility:visible}
-.hh .hl .lead{color:#fff;font-size:21px;line-height:24px}
+.hh .hl .lead{color:#fff;font-size:clamp(16px,1.3vw,21px);line-height:1.15;white-space:nowrap}
 .hh .choose{flex:1 1 auto;margin-top:calc(var(--s) * 4);min-height:200px}
 @media (max-width:900px){
-.hh .hl{max-width:calc(100% - 32px);padding:8px 12px 10px}
+.hh .hl{max-width:calc(100% - 32px);padding:8px 12px 10px}.hh .hl .lead{white-space:normal}
 .hh .hl .lead{font-size:17px;line-height:20px}
 .hh .choose{min-height:0}
 .hh .choice{min-height:128px}
@@ -876,7 +876,7 @@ new MutationObserver(fit).observe(document.getElementById('main'),{childList:tru
 const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n,t=null,k=-1;while(n=w.nextNode()){const j=n.data.toLowerCase().lastIndexOf('o');if(j>=0){t=n;k=j}}if(!t)return;
 const r=document.createRange();r.setStart(t,k);r.setEnd(t,k+1);const o=r.getBoundingClientRect(),gr=g.getBoundingClientRect(),pad=parseFloat(getComputedStyle(g).paddingLeft);
 const sw=st.offsetWidth,sh=st.offsetHeight;let x=o.left-gr.left+o.width*.5,y=o.top-gr.top+o.height*.45;
-const mx=gr.width-pad-sw;if(x>mx){x=mx;y=o.bottom-gr.top-o.height*.05}st.style.left=x+'px';st.style.top=y+'px';st.classList.add('on');
+const mx=gr.width-pad-sw;if(x>mx){if(mx>=o.left-gr.left)x=mx;else{x=mx;y=o.bottom-gr.top-o.height*.05}}st.style.left=x+'px';st.style.top=y+'px';st.classList.add('on');
 const over=(y+sh+16)-h.offsetTop-h.offsetHeight;if(over>0)g.style.paddingBottom=over+'px'};
 addEventListener('resize',place);addEventListener('load',place);if(document.fonts)document.fonts.ready.then(place);
 new MutationObserver(()=>requestAnimationFrame(place)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(place)})();
