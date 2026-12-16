@@ -522,15 +522,16 @@ footer .cpy{grid-column:1/6;grid-row:1;margin-top:calc(17px * 3 + 4px);font:400 
 .sh .tl{grid-column:1/-1;align-self:start}
 footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin-top:0}
 }
-/* prima schermata (Riccardo 16/12, settima versione): torna il titolo in alto. Sottotitolo come secondo livello: stesso testo, corpo grande (32/34, mobile 22/24), col 1-8, una frase per riga.
-   Poi 4 x --s di aria e i pulsanti fino al fondo dello schermo. */
-.hh .g{row-gap:0}
-.hh .hl{grid-row:2;grid-column:1/9;display:block;margin:var(--s) 0 0;padding:0;border-top:0}
-.hh .hl .lead{font-size:32px;line-height:34px;letter-spacing:-.02em}
+/* prima schermata (Riccardo 16/12, ottava versione, prova): sottotitolo come un adesivo nero, ruotato, che parte dal bianco e copre un po' la O finale di PRIVATO.
+   La posizione la calcola lo script (vedi "adesivo"); il resto resta sulla griglia. */
+.hh .g{row-gap:0;position:relative}
+.hh .hl{position:absolute;z-index:2;left:0;top:0;grid-column:auto;display:block;margin:0;padding:12px 16px 14px;border:0;background:#000;color:#fff;max-width:min(420px,calc(100% - 24px));transform:rotate(-4deg);transform-origin:0 50%;visibility:hidden}
+.hh .hl.on{visibility:visible}
+.hh .hl .lead{color:#fff;font-size:21px;line-height:24px}
 .hh .choose{flex:1 1 auto;margin-top:calc(var(--s) * 4);min-height:200px}
 @media (max-width:900px){
-.hh .hl{grid-column:1/-1}
-.hh .hl .lead{font-size:22px;line-height:24px}
+.hh .hl{max-width:calc(100% - 32px);padding:8px 12px 10px}
+.hh .hl .lead{font-size:17px;line-height:20px}
 .hh .choose{min-height:0}
 .hh .choice{min-height:128px}
 }
@@ -870,6 +871,15 @@ window.fitH1=fit;addEventListener('resize',fit);if(document.fonts)document.fonts
 new MutationObserver(fit).observe(document.getElementById('main'),{childList:true});fit()})();
 
 
+/* adesivo della home: l'angolo in alto a sinistra va sulla O finale di PRIVATO (a metà lettera); se non c'è spazio a destra (mobile) si appoggia sotto la riga, allineato a destra, coprendo appena il fondo della O */
+;(()=>{const place=()=>{const g=document.querySelector('.hh .g'),h=g&&g.querySelector('h1'),st=g&&g.querySelector('.hl');if(!st)return;g.style.paddingBottom='';
+const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n,t=null,k=-1;while(n=w.nextNode()){const j=n.data.toLowerCase().lastIndexOf('o');if(j>=0){t=n;k=j}}if(!t)return;
+const r=document.createRange();r.setStart(t,k);r.setEnd(t,k+1);const o=r.getBoundingClientRect(),gr=g.getBoundingClientRect(),pad=parseFloat(getComputedStyle(g).paddingLeft);
+const sw=st.offsetWidth,sh=st.offsetHeight;let x=o.left-gr.left+o.width*.5,y=o.top-gr.top+o.height*.45;
+const mx=gr.width-pad-sw;if(x>mx){x=mx;y=o.bottom-gr.top-o.height*.05}st.style.left=x+'px';st.style.top=y+'px';st.classList.add('on');
+const over=(y+sh+16)-h.offsetTop-h.offsetHeight;if(over>0)g.style.paddingBottom=over+'px'};
+addEventListener('resize',place);addEventListener('load',place);if(document.fonts)document.fonts.ready.then(place);
+new MutationObserver(()=>requestAnimationFrame(place)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(place)})();
 </script>
 </body>
 </html>
