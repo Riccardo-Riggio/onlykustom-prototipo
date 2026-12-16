@@ -522,21 +522,19 @@ footer .cpy{grid-column:1/6;grid-row:1;margin-top:calc(17px * 3 + 4px);font:400 
 .sh .tl{grid-column:1/-1;align-self:start}
 footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin-top:0}
 }
-/* prima schermata (Riccardo 16/12, nona versione): frase dalla colonna 7 (centro pagina), centrata in verticale sull'ultima riga del titolo ("A PRIVATO.").
-   Lo script calcola l'altezza; se l'ultima riga arriva oltre la colonna 7, la frase scende sotto il titolo (classe .hstack). Pulsanti fino al fondo dello schermo. */
-.hh .g{row-gap:0;position:relative}
-.hh .hl{position:static;grid-row:2;grid-column:7/13;margin:var(--s) 0 0;padding:0;border:0}
-.hh .hl .lead{font-size:21px;line-height:24px}
-/* tre punti dalla colonna 11 (come Domande nell'header), uno per riga, sulle stesse righe della frase */
-.hh .hl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--m);align-items:baseline}
-.hh .hl .lead{grid-column:1/5;text-wrap:pretty}.hh .hl .trust{grid-column:5/7;display:block;margin:0;font-size:15px;line-height:20px}.hh .hl .trust li{display:block;padding:0;white-space:nowrap}
-.hh .hl{align-items:start}
-.hh.hstack .hl{position:static;grid-row:2;grid-column:7/13;margin-top:var(--s);visibility:visible}
+/* prima schermata (Riccardo 16/12, decima versione): sotto il titolo, frase a sinistra (col 1-6, una frase per riga);
+   tre punti su una sola riga dalla colonna 7 (centro), come le voci dell'header: col 7-8, 9-10, 11-12, sulla linea di base della prima riga della frase. Pulsanti fino al fondo dello schermo. */
+.hh .g{row-gap:0}
+.hh .hl{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;margin:var(--s) 0 0;padding:0;border:0}
+.hh .hl .lead{grid-column:1/7;font-size:21px;line-height:24px}
+.hh .hl .trust{grid-column:7/13;display:grid;grid-template-columns:subgrid;margin:0;font-size:13px;line-height:17px}
+.hh .hl .trust li{grid-column:span 2;padding:0;white-space:nowrap}
+@media (max-width:1200px){.hh .hl .trust li{white-space:normal}}
 .hh .choose{flex:1 1 auto;margin-top:calc(var(--s) * 4);min-height:200px}
 @media (max-width:900px){
-.hh .hl,.hh.hstack .hl{position:static;grid-row:2;grid-column:1/-1;margin-top:var(--s);visibility:visible}
+.hh .hl{display:block}
 .hh .hl .lead{font-size:18px;line-height:20px}
-.hh .hl{display:block}.hh .hl .trust{margin-top:8px;font-size:14px;line-height:17px}
+.hh .hl .trust{display:block;margin-top:8px;font-size:14px;line-height:17px}
 .hh .choose{min-height:0}
 .hh .choice{min-height:128px}
 }
@@ -876,11 +874,7 @@ window.fitH1=fit;addEventListener('resize',fit);if(document.fonts)document.fonts
 new MutationObserver(fit).observe(document.getElementById('main'),{childList:true});fit()})();
 
 
-/* home: frase e punti sotto il titolo; i tre punti si spartiscono la stessa altezza della frase */
-;(()=>{const fit=()=>{const st=document.querySelector('.hh .hl');if(!st)return;const ld=st.querySelector('.lead'),tr=st.querySelector('.trust');if(!tr||!ld)return;tr.style.lineHeight='';
-if(innerWidth>900)tr.style.lineHeight=(ld.offsetHeight/3)+'px'};
-addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);
-new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(fit)})();
+
 </script>
 </body>
 </html>
