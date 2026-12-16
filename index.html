@@ -699,10 +699,12 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 
 /* 16/12 21:48 apertura: ruota alata sopra i contenuti in opacita, 1,5 s */
 #ra{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);padding:0 var(--m);align-items:center;background:rgba(255,255,255,.88);cursor:pointer;animation:raIn .3s var(--ease) both}
-#ra img{grid-column:4/10;width:100%;height:auto;max-height:calc(100svh - var(--s) * 4);object-fit:contain;animation:raImg .3s var(--ease) both}
-#ra.out{animation:raOut .3s var(--ease) both}
+#ra img{grid-column:4/10;width:100%;height:auto;max-height:calc(100svh - var(--s) * 4);object-fit:contain;animation:raImg .8s var(--ease) .15s both}
+#ra.out img{animation:raImgOut .4s var(--ease) both}
+#ra.out{animation:raOut .3s var(--ease) .25s both}
 @keyframes raIn{from{opacity:0}to{opacity:1}}
-@keyframes raImg{from{transform:scale(.96)}to{transform:none}}
+@keyframes raImg{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes raImgOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 50% 0 50%)}}
 @keyframes raOut{from{opacity:1}to{opacity:0}}
 @media (max-width:900px){#ra{grid-template-columns:repeat(4,minmax(0,1fr))}#ra img{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){#ra{display:none}}
@@ -1068,8 +1070,8 @@ window.fitRow=fr;addEventListener('resize',fr);addEventListener('load',fr);if(do
 new MutationObserver(()=>requestAnimationFrame(fr)).observe(document.getElementById('main'),{childList:true,subtree:true});requestAnimationFrame(fr)})();
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('okRA'))return;sessionStorage.setItem('okRA','1')}catch(e){}
 const d=document.createElement('div');d.id='ra';d.setAttribute('aria-hidden','true');d.innerHTML='<img src="img/ruota-alata.svg" alt="">';document.body.appendChild(d);
-let t;const go=()=>{if(d.classList.contains('out'))return;clearTimeout(t);d.classList.add('out');setTimeout(()=>d.remove(),320);removeEventListener('keydown',go)};
-t=setTimeout(go,1200);d.addEventListener('click',go);addEventListener('keydown',go)})();
+let t;const go=()=>{if(d.classList.contains('out'))return;clearTimeout(t);d.classList.add('out');setTimeout(()=>d.remove(),600);removeEventListener('keydown',go)};
+t=setTimeout(go,2800);d.addEventListener('click',go);addEventListener('keydown',go)})();
 </script>
 </body>
 </html>
