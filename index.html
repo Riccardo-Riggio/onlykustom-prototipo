@@ -422,7 +422,9 @@ footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
 background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 50%;background-size:1px 22px}
 html.cz #pf .fld>input,html.cz #pf .fld>textarea{background-size:0 22px}
 #pf .fld>textarea{min-height:96px;background-position:0 1px;resize:vertical}
-#pf .fld>input:focus,#pf .fld>textarea:focus,#pf .fld>input:not(:placeholder-shown),#pf .fld>textarea:not(:placeholder-shown){background-image:none;animation:none}
+#pf .fld>input:not(:placeholder-shown),#pf .fld>textarea:not(:placeholder-shown){background-image:none;animation:none}
+/* campo vuoto, anche se attivo: si vede solo il cursore del sito (sincronizzato), non quello del browser */
+#pf .fld>input:placeholder-shown,#pf .fld>textarea:placeholder-shown{caret-color:transparent}
 #pf .fld>input::placeholder,#pf .fld>textarea::placeholder{color:transparent}
 #pf .fld>input:hover,#pf .fld>textarea:hover{box-shadow:none}
 #pf .fld:focus-within>label{text-decoration:underline;text-underline-offset:4px}
@@ -570,6 +572,67 @@ html:has(.back){scroll-padding-top:calc(var(--hh) + 49px + var(--s))}
 @media (max-width:900px){.back .tl{grid-column:1/3}}
 /* scheda: niente doppio filetto sotto i dati della moto */
 .spec div:nth-last-child(-n+2){border-bottom:0}
+/* 16/12 19:00 (Riccardo) */
+/* domande: il contenuto si apre in un contenitore senza margini, così l'altezza scorre senza scatti */
+details .dc{overflow:visible}
+/* scheda: niente filetto sopra "Annuncio n." (si sommava a quello sotto "Torna alle moto") */
+.ib{border-top:0;padding-top:0}
+/* galleria: frecce e contatore in celle a filetti; miniature divise da filetti a metà gutter */
+.gnav{display:grid;grid-template-columns:subgrid;margin-top:var(--s);gap:0 var(--m);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);align-items:stretch}
+.gnav .gb{grid-column:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.gnav .gb[data-s="1"]{grid-column:-2/-1}
+.gnav .gb::after{content:"";position:absolute;top:0;bottom:0;right:calc(var(--m) / -2);border-right:1px solid var(--ink)}
+.gnav .gb[data-s="1"]::after{right:auto;left:calc(var(--m) / -2);border-right:0;border-left:1px solid var(--ink)}
+.gnav .gb:hover,.gnav .gb:focus-visible{background:var(--ink);color:#fff;outline:0}
+.gnav p{grid-column:2/-2;display:flex;align-items:center;justify-content:center;font:400 var(--mo) var(--mono)}
+.thumbs{margin-top:0;row-gap:0;padding-top:var(--s)}
+.thumbs button{position:relative;padding:0 0 4px;border-bottom:0;box-shadow:none}
+.thumbs button+button::before{content:"";position:absolute;top:calc(var(--s) * -1);bottom:0;left:calc(var(--m) / -2);border-left:1px solid var(--ink)}
+.thumbs button[aria-current]{box-shadow:inset 0 -3px 0 var(--ink)}
+/* filtri: barra a filetti (Filtri | cerca | risultati) e pannello che si apre al clic, su due colonne */
+.mlead{grid-column:1/7;margin:0 0 var(--s)}
+.fbar2{margin:0}
+.frow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);min-height:48px}
+.fbtn{grid-column:1/4;position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 calc(var(--m) / -2) 0 calc(var(--m) * -1);padding:0 calc(var(--m) / 2) 0 var(--m);border:0;background:none;color:var(--ink);font-size:17px;cursor:pointer;text-align:left}
+.fbtn::after{content:"";position:absolute;top:0;bottom:0;right:0;border-right:1px solid var(--ink)}
+.fbtn .ic{transition:transform .3s var(--ease)}
+.fbtn[aria-expanded="true"]{background:var(--ink);color:#fff}.fbtn[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.fbtn:hover,.fbtn:focus-visible{background:var(--ink);color:#fff;outline:0}
+.fq2{grid-column:4/10;position:relative;display:flex;align-items:center}
+.fq2::after{content:"";position:absolute;top:0;bottom:0;right:calc(var(--m) / -2);border-right:1px solid var(--ink)}
+.fq2 input{width:100%;min-height:47px;border:0;padding:0;background:none;font-size:17px;outline:0}
+.fq2 input::placeholder{color:var(--ink);opacity:1}
+.fq2 input:focus::placeholder{color:transparent}
+.fq2:focus-within{box-shadow:inset 0 -3px 0 var(--or)}
+.frow .res{grid-column:10/13;display:flex;align-items:center;font:400 var(--mo) var(--mono)}
+.fpan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);border-bottom:1px solid var(--ink);animation:okin .3s var(--ease)}
+.fpan[hidden]{display:none}
+.fpan>.fld{grid-column:span 6;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--m);align-items:center;min-height:48px;border-top:1px solid var(--ink)}
+.fpan>.fld:nth-child(-n+2){border-top:0}
+.fpan>.fld:nth-child(2n)::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--m) / -2);border-left:1px solid var(--ink)}
+.fpan>.fld>label{grid-column:1/3;margin:0;font:400 var(--mo) var(--mono)}
+.fpan>.fld>.csel,.fpan>.fld>select{grid-column:3/7}
+.fpan .csb{border:0;padding-left:0;background-position:right 0 center;min-height:47px}
+.fpan .csb:hover{box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+.fpa{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);padding:var(--s) 0;border-top:1px solid var(--ink)}
+.fpa .btn{grid-column:span 3}
+.fbar2+.cards .card:nth-child(n){padding-top:var(--s)}
+.fbar2+.notice{border-top:0;margin-top:0;padding:var(--s) 0}
+@media (max-width:900px){
+.mlead{grid-column:1/-1}
+.frow{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fbtn{grid-column:1/3;min-height:48px}
+.frow .res{grid-column:3/5}
+.fq2{grid-column:1/-1;grid-row:2;border-top:1px solid var(--ink);margin:0 calc(var(--m) * -1);padding:0 var(--m)}
+.fq2::after{display:none}
+.fpan{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fpan>.fld{grid-column:span 2;grid-template-columns:1fr;align-items:start;padding:8px 0 0;min-height:0}
+.fpan>.fld>label,.fpan>.fld>.csel,.fpan>.fld>select{grid-column:1/-1}
+.fpan .csb{min-height:40px;font-size:16px}
+.fpa{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fpa{row-gap:8px}.fpa .btn{grid-column:1/-1}
+.gnav p{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -650,7 +713,7 @@ const STF=['Tutti gli stili',...[...new Set(M.map(m=>m.stile))].sort()];
 const CC=[['Tutte le cilindrate',0,1e9],['Fino a 900 cc',0,900],['Da 901 a 1.340 cc',901,1340],['Da 1.341 a 1.600 cc',1341,1600],['Oltre 1.600 cc',1601,1e9]];
 const KM=[['Tutti i chilometri',0,1e9],['Fino a 10.000 km',0,10000],['Da 10.000 a 30.000 km',10001,30000],['Da 30.000 a 50.000 km',30001,50000],['Oltre 50.000 km',50001,1e9]];
 const S0={q:'',mar:0,sti:0,prz:0,ann:0,cc:0,km:0,reg:0,ord:0};
-const S={...S0};
+const S={...S0};let FO=false;
 const marca=m=>m.mar||'Harley-Davidson';
 const testo=m=>(marca(m)+' '+m.mod+' '+m.stile+' '+m.reg+' '+(m.prov||'')+' '+m.anno).toLowerCase();
 const ok=(m,t)=>(!t.q||t.q.trim().toLowerCase().split(/\s+/).every(w=>testo(m).includes(w)))&&(t.mar==0||marca(m)==MAR[t.mar])&&(t.sti==0||m.stile==STF[t.sti])&&m.cc>=CC[t.cc][1]&&m.cc<=CC[t.cc][2]&&m.km>=KM[t.km][1]&&m.km<=KM[t.km][2]&&m.p>=PRZ[t.prz][1]&&m.p<PRZ[t.prz][2]&&m.anno>=ANN[t.ann][1]&&m.anno<=ANN[t.ann][2]&&(t.reg==0||m.reg==REG[t.reg]);
@@ -666,7 +729,7 @@ const FAQ=[
 ['Come faccio foto buone con il telefono?','Di giorno, all\'aperto, con la moto intera di lato. Poi motore, cruscotto e dettagli. Almeno 6 foto.'],
 ['Non voglio occuparmene io. Cosa posso fare?','Se è una Harley-Davidson, Kustomporn a Vidigulfo (PV) la vende per te in conto vendita.'],
 ['Come segnalo un annuncio sospetto?','In ogni annuncio c\'è il link “Segnala l\'annuncio”. Rispondiamo entro 48 ore.']];
-const faq=l=>`<div class="faq">${l.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+const faq=l=>`<div class="faq">${l.map(([q,a])=>`<details><summary>${q}</summary><div class="dc"><p>${a}</p></div></details>`).join('')}</div>`;
 
 const steps=`<div class="steps">
 <div class="step"><span class="num">01</span><h3>Crea il tuo account</h3><p>Nome, email e password. È gratis e ti serve per gestire annunci e messaggi.</p></div>
@@ -695,10 +758,12 @@ function catalogo(){
 const r=filt();
 const sel=(k,t,o)=>`<div class="fld" style="margin:0"><label for="f-${k}">${t}</label><select id="f-${k}" data-k="${k}">${o.map((x,i)=>{const c=k=='ord'||i==0?-1:M.filter(m=>ok(m,{...S,[k]:i})).length;return `<option value="${i}" ${S[k]==i?'selected':''}${c==0&&k=='mar'?' disabled':''}>${esc(x)}${c<0?'':' ('+c+')'}</option>`}).join('')}</select></div>`;
 const any=Object.keys(S0).some(k=>k!='ord'&&S[k]);
-return `<div class="fbar" role="search" aria-label="Filtra le moto"><div class="fld fq" style="margin:0"><label for="f-q">Cerca per parola</label><input type="search" id="f-q" value="${esc(S.q)}" placeholder="Modello, stile o città" autocomplete="off"></div>${sel('mar','Marca',MAR)}${sel('sti','Stile',STF)}${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('cc','Cilindrata',CC.map(x=>x[0]))}${sel('km','Chilometri',KM.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="res"><p aria-live="polite"><strong>${r.length} ${r.length==1?'moto trovata':'moto trovate'}</strong>${any?' con i filtri scelti':''}</p></div><div class="fa2">${any?`<button type="button" class="btn b3" data-reset>Togli i filtri</button>`:''}</div></div>
+const na=Object.keys(S0).filter(k=>k!='ord'&&k!='q'&&S[k]).length;
+return `<div class="fbar2" role="search" aria-label="Filtra le moto"><div class="frow"><button type="button" class="fbtn" data-fo aria-expanded="${FO}" aria-controls="fpan">Filtri${na?` (${na})`:''}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="fq2"><label class="sr" for="f-q">Cerca per parola</label><input type="search" id="f-q" value="${esc(S.q)}" placeholder="Cerca per modello, stile o città" autocomplete="off"></div><p class="res" aria-live="polite">${r.length} ${r.length==1?'moto trovata':'moto trovate'}</p></div>
+<div class="fpan" id="fpan"${FO?'':' hidden'}>${sel('mar','Marca',MAR)}${sel('sti','Stile',STF)}${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('cc','Cilindrata',CC.map(x=>x[0]))}${sel('km','Chilometri',KM.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="fpa"><button type="button" class="btn b1" data-fc>Mostra ${r.length} ${r.length==1?'moto':'moto'} ${ARR}</button>${any?`<button type="button" class="btn b3" data-reset>Togli i filtri</button>`:''}</div></div></div>
 
 ${r.length?`<div class="cards">${r.map(card).join('')}</div>`:`<div class="notice"><p>Nessuna moto con questi filtri. Prova a togliere qualche filtro.</p><p style="margin-top:12px"><button type="button" class="btn b2 sm" data-reset>Togli i filtri</button></p></div>`}`}
-function moto(){return `<section class="hero"><div class="w g"><h1>Moto in vendita</h1></div></section><section class="gs"><div class="w"><div class="fl g"><p class="lead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></div><div class="w" id="catw">${catalogo()}</div></section>`}
+function moto(){return `<section class="hero"><div class="w g"><h1>Moto in vendita</h1></div></section><section class="gs"><div class="w g"><p class="lead mlead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div><div class="w" id="catw">${catalogo()}</div></section>`}
 
 function annuncio(m){
 const gal=m.gal||[m.img];const tel=m.n%2==1;
@@ -707,7 +772,7 @@ const T=[['Anno',m.anno],['Chilometri',km(m.km)],['Cilindrata',th(m.cc)+' cc'],[
 return `<div class="back"><div class="w g"><a class="tl" href="#moto">${BACK} Torna alle moto</a></div></div>
 <article class="w sk">
 <div class="gal"><div class="gm"><img id="gm" src="${IMG}${gal[0]}-l.webp" alt="Harley-Davidson ${esc(m.mod)} del ${m.anno}, foto 1 di ${gal.length}" fetchpriority="high"></div>
-${gal.length>1?`<div class="gnav"><button type="button" class="btn b3 sm" data-s="-1" aria-label="Foto precedente">${BACK}</button><p class="gr" id="gc" aria-live="polite">Foto 1 di ${gal.length}</p><button type="button" class="btn b3 sm" data-s="1" aria-label="Foto successiva">${ARR}</button></div>
+${gal.length>1?`<div class="gnav"><button type="button" class="gb" data-s="-1" aria-label="Foto precedente">${BACK}</button><p class="gr" id="gc" aria-live="polite">Foto 1 di ${gal.length}</p><button type="button" class="gb" data-s="1" aria-label="Foto successiva">${ARR}</button></div>
 <div class="thumbs">${gal.map((g,k)=>`<button type="button" data-g="${k}" ${k?'':'aria-current="true"'} aria-label="Mostra foto ${k+1}"><img src="${IMG}${g}-l.webp" alt="" loading="lazy"></button>`).join('')}</div>`:''}
 <section><h2>Descrizione</h2><p class="desc" style="margin-top:12px">${esc(m.d)}</p></section>
 <section><h2>Dati della moto</h2><dl class="spec">${T.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
@@ -831,7 +896,9 @@ window.scrollTo(0,0);const h1=main.querySelector('h1');if(h1){h1.tabIndex=-1;h1.
 if(PA&&$('modulo')){$('modulo').scrollIntoView();const t=$('wt');t.tabIndex=-1;t.focus({preventScroll:true})}
 bind(m)}
 function bind(m){
-const cw=$('catw');if(cw){cw.onchange=e=>{const x=e.target.closest('select[data-k]');if(!x)return;S[x.dataset.k]=+x.value;cw.innerHTML=catalogo();csAll(cw);($('f-'+x.dataset.k+'-b')||$('f-'+x.dataset.k)).focus()};cw.oninput=e=>{if(e.target.id!='f-q')return;S.q=e.target.value;const c=e.target.selectionStart;cw.innerHTML=catalogo();const q=$('f-q');q.focus();q.setSelectionRange(c,c)};cw.onclick=e=>{if(!e.target.closest('[data-reset]'))return;Object.assign(S,{...S0,ord:S.ord});cw.innerHTML=catalogo();$('f-q').focus()}}
+const cw=$('catw');if(cw){cw.onchange=e=>{const x=e.target.closest('select[data-k]');if(!x)return;S[x.dataset.k]=+x.value;cw.innerHTML=catalogo();csAll(cw);($('f-'+x.dataset.k+'-b')||$('f-'+x.dataset.k)).focus()};cw.oninput=e=>{if(e.target.id!='f-q')return;S.q=e.target.value;const c=e.target.selectionStart;cw.innerHTML=catalogo();const q=$('f-q');q.focus();q.setSelectionRange(c,c)};cw.onclick=e=>{const fo=e.target.closest('[data-fo]'),fc=e.target.closest('[data-fc]');
+if(fo||fc){FO=fo?!FO:false;const p=$('fpan'),b=cw.querySelector('.fbtn');p.hidden=!FO;b.setAttribute('aria-expanded',FO);if(fc){b.focus();const c=cw.querySelector('.cards,.notice');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}else if(FO){const f=p.querySelector('.csb');if(f)f.focus()}return}
+if(!e.target.closest('[data-reset]'))return;Object.assign(S,{...S0,ord:S.ord});cw.innerHTML=catalogo();$('f-q').focus()}}
 if(m){const gal=m.gal||[m.img];let k=0;
 const set=j=>{k=(j+gal.length)%gal.length;$('gm').src=IMG+gal[k]+'-l.webp';$('gm').alt=`Harley-Davidson ${m.mod} del ${m.anno}, foto ${k+1} di ${gal.length}`;if($('gc'))$('gc').textContent=`Foto ${k+1} di ${gal.length}`;main.querySelectorAll('[data-g]').forEach(b=>+b.dataset.g==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
 main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>set(k+ +b.dataset.s));
@@ -909,9 +976,11 @@ new MutationObserver(fit).observe(document.getElementById('main'),{childList:tru
 
 /* 16/12 sera: domande che si aprono e chiudono con una transizione; cursori del modulo sincronizzati; file 01-02-03 alta quanto la fila dei prezzi */
 ;(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.77,0,.175,1)';
-document.addEventListener('click',e=>{const sm=e.target.closest('summary');if(!sm||rm)return;const d=sm.parentNode,c=d.querySelector(':scope>p');if(!c)return;e.preventDefault();
-if(d.open){const h=c.offsetHeight;c.style.overflow='hidden';const a=c.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:300,easing:E});a.onfinish=()=>{d.open=false;c.style.overflow=''}}
-else{d.open=true;const h=c.offsetHeight;c.style.overflow='hidden';const a=c.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:300,easing:E});a.onfinish=()=>{c.style.overflow=''}}});
+document.addEventListener('click',e=>{const sm=e.target.closest('summary');if(!sm||rm)return;const d=sm.parentNode,c=d.querySelector(':scope>.dc');if(!c)return;e.preventDefault();
+if(d._a){d._a.cancel();d._a=null}const opening=!d.classList.contains('op');d.classList.toggle('op',opening);
+if(opening)d.open=true;const h=c.scrollHeight;const from=opening?0:c.getBoundingClientRect().height;c.style.overflow='hidden';
+const a=c.animate([{height:from+'px'},{height:(opening?h:0)+'px'}],{duration:300,easing:E});d._a=a;
+a.onfinish=()=>{d._a=null;c.style.overflow='';if(!opening)d.open=false}});
 if(!rm)setInterval(()=>document.documentElement.classList.toggle('cz'),530);
 const eq=()=>document.querySelectorAll('.soft').forEach(x=>{const a=x.querySelector('.steps'),b=x.querySelector('.prices');if(!a||!b)return;a.style.minHeight=b.style.minHeight='';if(innerWidth<=900)return;const h=Math.max(a.offsetHeight,b.offsetHeight);a.style.minHeight=b.style.minHeight=h+'px'});
 addEventListener('resize',eq);addEventListener('load',eq);if(document.fonts)document.fonts.ready.then(eq);
