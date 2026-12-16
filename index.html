@@ -419,7 +419,8 @@ footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
 
 /* campi senza riquadro: solo un cursore che lampeggia dove si inizia a scrivere */
 #pf .fld>input,#pf .fld>textarea{border:0;background-color:transparent;padding:0;min-height:24px;font-size:17px;line-height:24px;box-shadow:none;outline:0;caret-color:var(--ink);
-background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 50%;background-size:1px 22px;animation:caret 1.06s steps(1) infinite}
+background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 50%;background-size:1px 22px}
+html.cz #pf .fld>input,html.cz #pf .fld>textarea{background-size:0 22px}
 #pf .fld>textarea{min-height:96px;background-position:0 1px;resize:vertical}
 #pf .fld>input:focus,#pf .fld>textarea:focus,#pf .fld>input:not(:placeholder-shown),#pf .fld>textarea:not(:placeholder-shown){background-image:none;animation:none}
 #pf .fld>input::placeholder,#pf .fld>textarea::placeholder{color:transparent}
@@ -538,6 +539,37 @@ footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin
 .hh .choose{min-height:0}
 .hh .choice{min-height:128px}
 }
+/* 16/12 sera (Riccardo) */
+/* movimento: una sola curva, due durate (200 ms colori, 300 ms aperture) */
+:root{--ease:cubic-bezier(.77,0,.175,1)}
+a,button,.btn,.choice,.card,.nav a,.mbtn,.csb,.csl li,.tl,summary{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.card,.card .no,.card .meta,.card .pz,.card h3{transition:background-color .2s var(--ease),color .2s var(--ease)}
+.choice .t .ic,.tl .ic,.btn .ic{transition:transform .3s var(--ease)}
+.choice:hover .t .ic,.tl:hover .ic,.btn:hover .ic{transform:translateX(4px)}
+.back .tl:hover .ic{transform:translateX(-4px)}
+summary::after{transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(180deg)}
+.mmenu:not([hidden]){animation:okin .3s var(--ease)}
+.mmenu:not([hidden]) nav a{animation:okup .3s var(--ease) both}
+.mmenu nav a:nth-child(2){animation-delay:.04s}.mmenu nav a:nth-child(3){animation-delay:.08s}.mmenu nav a:nth-child(4){animation-delay:.12s}
+.csl:not([hidden]){animation:okin .2s var(--ease)}
+@keyframes okin{from{opacity:0}}
+@keyframes okup{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* header: la pagina corrente resta nera, senza sottolineatura */
+.nav a[aria-current],.nav a[aria-current]:hover{background:var(--ink);color:#fff;text-decoration-line:none}
+/* scheda: "Torna alle moto" fisso sotto l'header, in una cella a filetti; il resto scorre sotto il bianco */
+.back{position:sticky;top:var(--hh);z-index:8;background:#fff;border-bottom:1px solid var(--ink);padding:0}
+.back .g{min-height:48px}
+.back .tl{grid-column:1/4;position:relative;display:flex;align-items:center;min-height:48px;margin:0 calc(var(--m) / -2) 0 calc(var(--m) * -1);padding:0 calc(var(--m) / 2) 0 var(--m);text-decoration:none;color:var(--ink)}
+.back .tl::after{content:"";position:absolute;top:0;bottom:0;right:0;border-right:1px solid var(--ink)}
+.back .tl:hover,.back .tl:focus-visible{background:var(--ink);color:#fff;outline:0}
+.sk{margin-top:var(--s)}
+.ib{top:calc(var(--hh) + 49px + var(--s))}
+html:has(.back){scroll-padding-top:calc(var(--hh) + 49px + var(--s))}
+@media (max-width:900px){.back .tl{grid-column:1/3}}
+/* scheda: niente doppio filetto sotto i dati della moto */
+.spec div:nth-last-child(-n+2){border-bottom:0}
 </style>
 </head>
 <body>
@@ -672,7 +704,7 @@ function annuncio(m){
 const gal=m.gal||[m.img];const tel=m.n%2==1;
 const altre=M.filter(x=>x!==m&&(x.fam==m.fam||x.stile==m.stile)).slice(0,3);
 const T=[['Anno',m.anno],['Chilometri',km(m.km)],['Cilindrata',th(m.cc)+' cc'],['Stile',m.stile],['Famiglia',m.fam],['Zona',m.prov],['Venditore','Privato'],['Online da',m.gg+' giorni']];
-return `<div class="w back"><a class="tl" href="#moto">${BACK} Torna alle moto</a></div>
+return `<div class="back"><div class="w g"><a class="tl" href="#moto">${BACK} Torna alle moto</a></div></div>
 <article class="w sk">
 <div class="gal"><div class="gm"><img id="gm" src="${IMG}${gal[0]}-l.webp" alt="Harley-Davidson ${esc(m.mod)} del ${m.anno}, foto 1 di ${gal.length}" fetchpriority="high"></div>
 ${gal.length>1?`<div class="gnav"><button type="button" class="btn b3 sm" data-s="-1" aria-label="Foto precedente">${BACK}</button><p class="gr" id="gc" aria-live="polite">Foto 1 di ${gal.length}</p><button type="button" class="btn b3 sm" data-s="1" aria-label="Foto successiva">${ARR}</button></div>
@@ -875,6 +907,15 @@ new MutationObserver(fit).observe(document.getElementById('main'),{childList:tru
 
 
 
+/* 16/12 sera: domande che si aprono e chiudono con una transizione; cursori del modulo sincronizzati; file 01-02-03 alta quanto la fila dei prezzi */
+;(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.77,0,.175,1)';
+document.addEventListener('click',e=>{const sm=e.target.closest('summary');if(!sm||rm)return;const d=sm.parentNode,c=d.querySelector(':scope>p');if(!c)return;e.preventDefault();
+if(d.open){const h=c.offsetHeight;c.style.overflow='hidden';const a=c.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:300,easing:E});a.onfinish=()=>{d.open=false;c.style.overflow=''}}
+else{d.open=true;const h=c.offsetHeight;c.style.overflow='hidden';const a=c.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:300,easing:E});a.onfinish=()=>{c.style.overflow=''}}});
+if(!rm)setInterval(()=>document.documentElement.classList.toggle('cz'),530);
+const eq=()=>document.querySelectorAll('.soft').forEach(x=>{const a=x.querySelector('.steps'),b=x.querySelector('.prices');if(!a||!b)return;a.style.minHeight=b.style.minHeight='';if(innerWidth<=900)return;const h=Math.max(a.offsetHeight,b.offsetHeight);a.style.minHeight=b.style.minHeight=h+'px'});
+addEventListener('resize',eq);addEventListener('load',eq);if(document.fonts)document.fonts.ready.then(eq);
+new MutationObserver(()=>requestAnimationFrame(eq)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(eq)})();
 </script>
 </body>
 </html>
