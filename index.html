@@ -528,11 +528,15 @@ footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin
 .hh .hl{position:absolute;z-index:1;left:calc(50% + var(--m) / 2);right:var(--m);top:0;display:block;margin:0;padding:0;border:0;visibility:hidden}
 .hh .hl.on{visibility:visible}
 .hh .hl .lead{font-size:17px;line-height:20px}
+/* tre punti dalla colonna 11 (come Domande nell'header), uno per riga, sulle stesse righe della frase */
+.hh .hl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--m);align-items:baseline}
+.hh .hl .lead{grid-column:1/5;text-wrap:pretty}.hh .hl .trust{grid-column:5/7;display:block;margin:0;font-size:13px;line-height:20px}.hh .hl .trust li{display:block;padding:0;white-space:nowrap}
 .hh.hstack .hl{position:static;grid-row:2;grid-column:7/13;margin-top:var(--s);visibility:visible}
 .hh .choose{flex:1 1 auto;margin-top:calc(var(--s) * 4);min-height:200px}
 @media (max-width:900px){
 .hh .hl,.hh.hstack .hl{position:static;grid-row:2;grid-column:1/-1;margin-top:var(--s);visibility:visible}
 .hh .hl .lead{font-size:18px;line-height:20px}
+.hh .hl{display:block}.hh .hl .trust{margin-top:8px;font-size:14px;line-height:17px}
 .hh .choose{min-height:0}
 .hh .choice{min-height:128px}
 }
@@ -644,7 +648,7 @@ const prices=pricesB();
 function home(){
 return `<section class="hero hh"><div class="w g">
 <h1 class="h1x">Compra e vendi moto custom, da privato a privato.</h1>
-<div class="hl"><p class="lead">Harley-Davidson, bobber e chopper in vendita da chi le ha guidate.<br>Scrivi direttamente a chi vende.</p></div>
+<div class="hl"><p class="lead">Harley-Davidson, bobber e chopper in vendita da chi le ha guidate.<br>Scrivi direttamente a chi vende.</p><ul class="trust"><li>Solo moto custom</li><li>Contatto diretto</li><li>Nessun rinnovo automatico</li></ul></div>
 </div>
 <div class="choose">
 <a class="choice c1" href="#moto"><span class="t">Cerca una moto ${ARR}</span><span class="s">${M.length} moto in vendita in tutta Italia</span></a>
