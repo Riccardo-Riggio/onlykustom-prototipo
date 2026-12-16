@@ -710,7 +710,7 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 @media (prefers-reduced-motion:reduce){#ra{display:none}}
 </style>
 </head>
-<body><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('okRA'))return;sessionStorage.setItem('okRA','1')}catch(e){}
+<body><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const d=document.createElement('div');d.id='ra';d.setAttribute('aria-hidden','true');d.innerHTML='<img src="img/ruota-alata.svg" alt="">';document.body.appendChild(d);
 let t;const go=()=>{if(d.classList.contains('out'))return;clearTimeout(t);d.classList.add('out');setTimeout(()=>d.remove(),600);removeEventListener('keydown',go)};
 t=setTimeout(go,2800);d.addEventListener('click',go);addEventListener('keydown',go)})();</script>
