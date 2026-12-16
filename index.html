@@ -690,6 +690,9 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 /* 16/12 19:37 regola: sotto la testata di ogni pagina (tranne home) 4 x --s prima del contenuto */
 .hero:not(.hh){padding-bottom:calc(var(--s) * 4)}
 .hero .mlead{margin:var(--s) 0 0}
+
+/* 16/12 19:40 prima fila del catalogo fino al fondo dello schermo */
+#catw .cards[style*="--ih"] .card img{aspect-ratio:auto;height:var(--ih)}
 </style>
 </head>
 <body>
@@ -820,7 +823,7 @@ return `<div class="fbar2" role="search" aria-label="Filtra le moto"><div class=
 <div class="fpan" id="fpan"${FO?'':' hidden'}>${sel('mar','Marca',MAR)}${sel('sti','Stile',STF)}${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('cc','Cilindrata',CC.map(x=>x[0]))}${sel('km','Chilometri',KM.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="fpa"><button type="button" class="btn b1" data-fc>Mostra ${r.length} ${r.length==1?'moto':'moto'} ${ARR}</button>${any?`<button type="button" class="btn b3" data-reset>Togli i filtri</button>`:''}</div></div></div>
 
 ${r.length?`<div class="cards">${r.map(card).join('')}</div>`:`<div class="notice"><p>Nessuna moto con questi filtri. Prova a togliere qualche filtro.</p><p style="margin-top:12px"><button type="button" class="btn b2 sm" data-reset>Togli i filtri</button></p></div>`}`}
-function moto(){return `<section class="hero"><div class="w g"><h1>Moto in vendita</h1><p class="lead mlead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></section><section class="gs"><div class="w" id="catw">${catalogo()}</div></section>`}
+function moto(){return `<section class="hero"><div class="w g"><h1>Moto in vendita</h1><div class="hl"><p class="lead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></div></section><section class="gs"><div class="w" id="catw">${catalogo()}</div></section>`}
 
 function annuncio(m){
 const gal=m.gal||[m.img];const tel=m.n%2==1;
@@ -882,7 +885,7 @@ return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div cl
 <section class="sec"><div class="w"><div class="sh"><h2>Domande</h2></div>${faq(FAQ.slice(0,6))}</div></section>`}
 
 function domande(){return `<section class="hero"><div class="w"><h1>Domande frequenti</h1></div></section><section style="padding-bottom:var(--s)"><div class="w">${faq(FAQ)}</div></section>`}
-function accedi(){return `<section class="hero"><div class="w"><h1>Accedi</h1></div></section>
+function accedi(){return `<section class="hero"><div class="w g"><h1>Accedi</h1><div class="hl"><p class="lead">Entra per gestire i tuoi annunci e rispondere ai messaggi. Se non hai un account, lo crei mentre pubblichi.</p></div></div></section>
 <section><div class="w"><div class="acc">
 <div><h2>Hai già un account</h2>
 <form id="af" novalidate><div class="fld"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email"><p class="err" id="ae-e" hidden></p></div><div class="fld"><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password"><p class="hint"><a href="#accedi">Password dimenticata?</a></p></div><div class="fa"><button class="btn b1" type="submit">Accedi ${ARR}</button></div><p id="amsg" aria-live="polite" style="margin-top:12px"></p></form></div>
@@ -1042,6 +1045,14 @@ if(!rm)setInterval(()=>document.documentElement.classList.toggle('cz'),530);
 const eq=()=>document.querySelectorAll('.soft').forEach(x=>{const a=x.querySelector('.steps'),b=x.querySelector('.prices');if(!a||!b)return;a.style.minHeight=b.style.minHeight='';if(innerWidth<=900)return;const h=Math.max(a.offsetHeight,b.offsetHeight);a.style.minHeight=b.style.minHeight=h+'px'});
 addEventListener('resize',eq);addEventListener('load',eq);if(document.fonts)document.fonts.ready.then(eq);
 new MutationObserver(()=>requestAnimationFrame(eq)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(eq)})();
+(function(){function fr(){const c=document.querySelector('#catw .cards');if(!c)return;c.style.removeProperty('--ih');
+const n=getComputedStyle(c).gridTemplateColumns.split(' ').length,row=[...c.children].slice(0,n);if(!row.length)return;
+const p=document.getElementById('fpan'),po=p&&!p.hidden?p.offsetHeight:0;
+const top=c.getBoundingClientRect().top+scrollY-po;const img=row[0].querySelector('img');if(!img)return;
+const ex=Math.max(...row.map(x=>x.offsetHeight))-img.offsetHeight;const t=Math.round(innerHeight-top-ex);
+c.style.setProperty('--ih',Math.max(100,t)+'px');const k=c.children[n];if(k&&t>100){const d=k.getBoundingClientRect().top+scrollY-po-innerHeight;if(Math.abs(d)>.01)c.style.setProperty('--ih',Math.max(100,t-d)+'px')}}
+window.fitRow=fr;addEventListener('resize',fr);addEventListener('load',fr);if(document.fonts)document.fonts.ready.then(fr);
+new MutationObserver(()=>requestAnimationFrame(fr)).observe(document.getElementById('main'),{childList:true,subtree:true});requestAnimationFrame(fr)})();
 </script>
 </body>
 </html>
