@@ -466,17 +466,6 @@ background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-rep
 .acc .lst{margin-bottom:0}
 #amsg:empty{display:none}
 
-/* apertura: da OK a ONLY KUSTOM, una volta per sessione */
-#intro{position:fixed;inset:0;z-index:50;background:var(--or);color:#000;display:grid;place-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1);cursor:pointer}
-#intro svg{width:min(86vw,1400px);height:auto;overflow:visible;transform:scale(1.8);transition:transform 1s cubic-bezier(.7,0,.2,1)}
-#intro.go svg{transform:none}
-#intro .g0{transform:translateX(216px);transition:transform 1s cubic-bezier(.7,0,.2,1)}
-#intro .k{transform:translateX(-165px);transition:transform 1s cubic-bezier(.7,0,.2,1)}
-#intro .r{opacity:0;transition:opacity .45s ease .35s}
-#intro.go .g0,#intro.go .k{transform:none}
-#intro.go .r{opacity:1}
-#intro.out{transform:translateY(-100%)}
-@media (prefers-reduced-motion:reduce){#intro{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* spazi simmetrici (Riccardo 14/12): sopra e sotto ogni blocco e ogni filetto lo stesso spazio, --s */
 .sec{padding-bottom:var(--s)}
@@ -533,21 +522,27 @@ footer .cpy{grid-column:1/6;grid-row:1;margin-top:calc(17px * 3 + 4px);font:400 
 .sh .tl{grid-column:1/-1;align-self:start}
 footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin-top:0}
 }
-/* prima schermata (Riccardo 16/12): pulsanti più bassi e appoggiati in fondo; testo sotto il titolo dalla colonna 7 (asse di menu e "Vendi"), a sinistra resta bianco */
-.hh .hl .lead{grid-column:7/12}
-.hh .trust{grid-column:7/13;display:block}
+/* prima schermata (Riccardo 16/12, seconda versione): frase e punti accanto al titolo, nel bianco a destra dell'ultima riga (col 9-12, in alto allineati all'ultima riga, lo script calcola lo scarto);
+   il filetto è quello in testa ai pulsanti, che riempiono la schermata fino in fondo. Se il testo toccherebbe il titolo, va sotto (classe .hstack). */
+.hh .g{row-gap:0}
+.hh .g>h1{grid-row:1;align-self:start}
+.hh .hl{grid-row:1;grid-column:9/13;display:block;align-self:start;margin:0;padding:0;border-top:0}
+.hh .hl .lead{font-size:17px;line-height:20px}
+.hh .trust{display:block;margin-top:4px;font-size:13px;line-height:17px}
 .hh .trust li{padding:0}
-.hh .hl{margin-bottom:calc(var(--s) * 2)}
-.hh .choose{flex:none;margin-top:auto;min-height:0;height:calc(var(--s) * 8)}
+.hh .choose{flex:1 1 auto;margin-top:var(--s);min-height:240px}
+.hh.hstack .hl{grid-row:2;grid-column:1/-1;margin-top:var(--s);display:grid;grid-template-columns:subgrid}
+.hh.hstack .hl .lead{grid-column:1/7}.hh.hstack .trust{grid-column:7/13;margin-top:0}
 @media (max-width:900px){
-.hh .hl .lead,.hh .trust{grid-column:1/-1}
-.hh .choose{height:auto}
-.hh .choice{min-height:calc(var(--s) * 7)}
+.hh .hl,.hh.hstack .hl{grid-row:2;grid-column:1/-1;margin-top:var(--s);display:block}
+.hh .hl .lead{font-size:18px;line-height:20px}
+.hh .trust{margin-top:8px}
+.hh .choose{min-height:0}
+.hh .choice{min-height:128px}
 }
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><svg viewBox="440 505 556 52" fill="currentColor"><g class="g0"><path class="o" d="M472.44,514.5c13.16,0,22.86,3.69,22.86,9.57v13.62c0,5.88-9.71,9.57-22.86,9.57-15.49,0-22.44-3.69-22.44-9.57v-13.62c0-5.88,6.95-9.57,22.44-9.57ZM472.44,540.02c1.87,0,3.03-1.26,3.03-3.27v-11.76c0-2.01-1.17-3.27-3.03-3.27-1.59,0-2.61,1.26-2.61,3.27v11.76c0,2.01,1.03,3.27,2.61,3.27Z"/><path class="r" d="M535.2,533.91v-9.8h-4.2v-8.87h20.76v8.87h-4.2v22.4h-25.94l-10.22-19.78v10.92h4.2v8.87h-20.76v-8.87h4.2v-13.53h-4.2v-8.87h30.14l10.22,18.66Z"/><path class="r" d="M584.2,524.11h-6.53v13.53h8.68v-3.27h12.83v12.13h-47.87v-8.87h6.53v-13.53h-6.53v-8.87h32.9v8.87Z"/><path class="r" d="M593.11,515.25h26.41v8.87h-1.54l2.85,3.08,2.8-3.08h-1.77v-8.87h19.36v8.87h-4.29l-9.84,10.22v3.31h6.53v8.87h-32.9v-8.87h6.53v-3.31l-9.85-10.22h-4.29v-8.87Z"/><path class="k" d="M690.12,524.11h-1.87v4.81l7.33-4.81h-3.13v-8.87h25.34v8.87h-6.53l-7.37,4.81h.19l10.31,8.73h4.9v8.87h-26.83v-8.87h2.01l-6.21-4.76v4.76h1.87v8.87h-26.83v-8.87h5.13v-13.53h-5.13v-8.87h26.83v8.87Z"/><path class="r" d="M722.42,524.11h-5.13v-8.87h29.16v8.87h-4.2v12.46c0,1.82,2.38,3.27,5.41,3.27s5.37-1.45,5.37-3.27v-12.46h-4.25v-8.87h21.74v8.87h-5.13v13.39c0,5.88-7.75,9.57-20.11,9.57-14.05,0-22.86-3.69-22.86-9.57v-13.39Z"/><path class="r" d="M819.85,536.34c0,6.25-6.11,10.17-15.86,10.17h-32.52v-8.87h17.59c0,1.31,1.21,2.1,3.17,2.1h3.69c2.24,0,3.64-.79,3.64-2.1s-1.49-2.05-3.87-2.05h-9.75c-9.75,0-15.86-3.92-15.86-10.17s6.11-10.17,15.86-10.17h31.59v8.87h-17.59c0-1.31-1.21-2.1-3.17-2.1h-2.75c-2.24,0-3.64.79-3.64,2.1s1.49,2.05,3.87,2.05h9.75c9.75,0,15.86,3.92,15.86,10.17Z"/><path class="r" d="M867.21,527.38h-12.83v-3.27h-2.33v13.53h7.93v8.87h-35.7v-8.87h7.93v-13.53h-2.33v3.27h-12.83v-12.13h50.16v12.13Z"/><path class="r" d="M889.19,514.5c13.16,0,22.86,3.69,22.86,9.57v13.62c0,5.88-9.71,9.57-22.86,9.57-15.49,0-22.44-3.69-22.44-9.57v-13.62c0-5.88,6.95-9.57,22.44-9.57ZM889.19,540.02c1.87,0,3.03-1.26,3.03-3.27v-11.76c0-2.01-1.17-3.27-3.03-3.27-1.59,0-2.61,1.26-2.61,3.27v11.76c0,2.01,1.03,3.27,2.61,3.27Z"/><path class="r" d="M949.2,529.24l6.49-14h29.77v8.87h-5.13v13.53h5.13v8.87h-26.92v-8.87h1.96v-9.33l-8.31,18.2h-14.75l-8.35-18.29v9.43h1.96v8.87h-19.46v-8.87h5.13v-13.53h-5.13v-8.87h31.08l6.53,14Z"/></g></svg></div>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header><div class="w g hb">
 <a class="logo" href="#home" aria-label="OnlyKustom, home"><svg class="wmk wmk3" viewBox="1224.74 310.82 142.74 46.16" fill="currentColor" aria-hidden="true"><path d="M1256.37,310.82c18.54,0,32.22,5.2,32.22,13.48v19.2c0,8.29-13.68,13.48-32.22,13.48-21.83,0-31.63-5.19-31.63-13.48v-19.2c0-8.29,9.8-13.48,31.63-13.48ZM1256.37,346.79c2.63,0,4.27-1.78,4.27-4.6v-16.57c0-2.83-1.64-4.6-4.27-4.6-2.24,0-3.68,1.78-3.68,4.6v16.57c0,2.83,1.45,4.6,3.68,4.6Z"/><path d="M1326.4,324.36h-2.63v6.77l10.32-6.77h-4.41v-12.49h35.71v12.49h-9.21l-10.39,6.77h.26l14.53,12.3h6.9v12.49h-37.81v-12.49h2.83l-8.75-6.71v6.71h2.63v12.49h-37.81v-12.49h7.23v-19.07h-7.23v-12.49h37.81v12.49Z"/></svg></a>
@@ -833,11 +828,6 @@ addEventListener('hashchange',route);
 
 route();
 }
-;(()=>{const el=document.getElementById('intro');if(!el)return;
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||(location.hash&&location.hash!='#home')){el.remove();return}
-const end=()=>{el.classList.add('out');setTimeout(()=>el.remove(),750)};
-el.onclick=end;addEventListener('keydown',end,{once:true});
-setTimeout(()=>el.classList.add('go'),450);setTimeout(end,2400)})();
 
 ;(()=>{const m=document.getElementById('mmenu'),b=document.querySelector('header .mbtn');if(!m||!b)return;
 m.querySelector('.mlogo').innerHTML=document.querySelector('.logo svg').outerHTML;
@@ -885,6 +875,15 @@ const over=()=>{const r=document.createRange();r.selectNodeContents(h);return h.
 while(over()&&i++<60){f-=1;h.style.fontSize=f+'px'}})};
 window.fitH1=fit;addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit);
 new MutationObserver(fit).observe(document.getElementById('main'),{childList:true});fit()})();
+/* home: frase e punti partono in alto all'altezza dell'ultima riga del titolo; se la toccano, passano sotto il titolo */
+;(()=>{const chk=()=>{const hh=document.querySelector('.hh');if(!hh)return;const h=hh.querySelector('h1'),hl=hh.querySelector('.hl');if(!h||!hl)return;
+hh.classList.remove('hstack');hl.style.marginTop='';if(innerWidth<=900)return;
+const hr=h.getBoundingClientRect(),lh=parseFloat(getComputedStyle(h).lineHeight),n=Math.round(hr.height/lh),r=document.createRange();r.selectNodeContents(h);
+let last=0;[...r.getClientRects()].forEach(x=>{if(x.width&&((x.top+x.bottom)/2-hr.top)>(n-1)*lh)last=Math.max(last,x.right)});
+const fs=parseFloat(getComputedStyle(h).fontSize);hl.style.marginTop=((n-1)*lh+fs*.14)+'px';const b=hl.getBoundingClientRect();
+if(n<2||last>b.left-12){hh.classList.add('hstack');hl.style.marginTop=''}};
+addEventListener('resize',chk);addEventListener('load',chk);if(document.fonts)document.fonts.ready.then(chk);
+new MutationObserver(()=>requestAnimationFrame(chk)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(chk)})();
 </script>
 </body>
 </html>
