@@ -686,6 +686,10 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 /* 16/12 19:28 cella Filtri sempre nera */
 .fbtn,.fbtn[aria-expanded="true"],.fbtn:hover,.fbtn:focus-visible{background:var(--ink);color:#fff}
 .fbtn:hover,.fbtn:focus-visible{text-decoration:underline;text-underline-offset:4px}
+
+/* 16/12 19:37 regola: sotto la testata di ogni pagina (tranne home) 4 x --s prima del contenuto */
+.hero:not(.hh){padding-bottom:calc(var(--s) * 4)}
+.hero .mlead{margin:var(--s) 0 0}
 </style>
 </head>
 <body>
@@ -816,7 +820,7 @@ return `<div class="fbar2" role="search" aria-label="Filtra le moto"><div class=
 <div class="fpan" id="fpan"${FO?'':' hidden'}>${sel('mar','Marca',MAR)}${sel('sti','Stile',STF)}${sel('prz','Prezzo',PRZ.map(x=>x[0]))}${sel('ann','Anno',ANN.map(x=>x[0]))}${sel('cc','Cilindrata',CC.map(x=>x[0]))}${sel('km','Chilometri',KM.map(x=>x[0]))}${sel('reg','Regione',REG)}${sel('ord','Ordina per',ORD)}<div class="fpa"><button type="button" class="btn b1" data-fc>Mostra ${r.length} ${r.length==1?'moto':'moto'} ${ARR}</button>${any?`<button type="button" class="btn b3" data-reset>Togli i filtri</button>`:''}</div></div></div>
 
 ${r.length?`<div class="cards">${r.map(card).join('')}</div>`:`<div class="notice"><p>Nessuna moto con questi filtri. Prova a togliere qualche filtro.</p><p style="margin-top:12px"><button type="button" class="btn b2 sm" data-reset>Togli i filtri</button></p></div>`}`}
-function moto(){return `<section class="hero"><div class="w g"><h1>Moto in vendita</h1></div></section><section class="gs"><div class="w g"><p class="lead mlead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div><div class="w" id="catw">${catalogo()}</div></section>`}
+function moto(){return `<section class="hero"><div class="w g"><h1>Moto in vendita</h1><p class="lead mlead">Annunci di privati. Filtra per marca, stile, prezzo, anno, cilindrata, chilometri e regione.</p></div></section><section class="gs"><div class="w" id="catw">${catalogo()}</div></section>`}
 
 function annuncio(m){
 const gal=m.gal||[m.img];const tel=m.n%2==1;
