@@ -527,10 +527,11 @@ footer .cols>div{grid-row:auto}footer .cpy{grid-column:1/-1;grid-row:auto;margin
 .hh .g{row-gap:0;position:relative}
 .hh .hl{position:absolute;z-index:1;left:calc(50% + var(--m) / 2);right:var(--m);top:0;display:block;margin:0;padding:0;border:0;visibility:hidden}
 .hh .hl.on{visibility:visible}
-.hh .hl .lead{font-size:17px;line-height:20px}
+.hh .hl .lead{font-size:21px;line-height:24px}
 /* tre punti dalla colonna 11 (come Domande nell'header), uno per riga, sulle stesse righe della frase */
 .hh .hl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--m);align-items:baseline}
-.hh .hl .lead{grid-column:1/5;text-wrap:pretty}.hh .hl .trust{grid-column:5/7;display:block;margin:0;font-size:13px;line-height:20px}.hh .hl .trust li{display:block;padding:0;white-space:nowrap}
+.hh .hl .lead{grid-column:1/5;text-wrap:pretty}.hh .hl .trust{grid-column:5/7;display:block;margin:0;font-size:15px;line-height:20px}.hh .hl .trust li{display:block;padding:0;white-space:nowrap}
+.hh .hl{align-items:start}
 .hh.hstack .hl{position:static;grid-row:2;grid-column:7/13;margin-top:var(--s);visibility:visible}
 .hh .choose{flex:1 1 auto;margin-top:calc(var(--s) * 4);min-height:200px}
 @media (max-width:900px){
@@ -876,12 +877,17 @@ window.fitH1=fit;addEventListener('resize',fit);if(document.fonts)document.fonts
 new MutationObserver(fit).observe(document.getElementById('main'),{childList:true});fit()})();
 
 
-/* home: la frase sta dalla colonna 7, centrata sull'ultima riga del titolo; se l'ultima riga arriva oltre la colonna 7, scende sotto il titolo */
+/* home: la frase sta dalla colonna 7, centrata sull'occhio delle maiuscole dell'ultima riga del titolo (linea di base meno mezza altezza delle maiuscole, 0,72 em);
+   i tre punti si spartiscono la stessa altezza della frase. Se l'ultima riga arriva oltre la colonna 7, frase e punti scendono sotto il titolo */
 ;(()=>{const place=()=>{const hh=document.querySelector('.hh'),h=hh&&hh.querySelector('h1'),st=hh&&hh.querySelector('.hl');if(!st)return;hh.classList.remove('hstack');st.style.top='';
-if(innerWidth<=900)return;const hr=h.getBoundingClientRect(),lh=parseFloat(getComputedStyle(h).lineHeight),n=Math.round(hr.height/lh),r=document.createRange();r.selectNodeContents(h);
+const ld=st.querySelector('.lead'),tr=st.querySelector('.trust');if(tr)tr.style.lineHeight='';
+if(innerWidth<=900)return;
+if(tr&&ld)tr.style.lineHeight=(ld.offsetHeight/3)+'px';
+const hr=h.getBoundingClientRect(),cs=getComputedStyle(h),lh=parseFloat(cs.lineHeight),fs=parseFloat(cs.fontSize),n=Math.round(hr.height/lh),r=document.createRange();r.selectNodeContents(h);
 let last=0;[...r.getClientRects()].forEach(x=>{if(x.width&&((x.top+x.bottom)/2-hr.top)>(n-1)*lh)last=Math.max(last,x.right)});
 const sr=st.getBoundingClientRect();if(n<2||last>sr.left-24){hh.classList.add('hstack');return}
-st.style.top=(h.offsetTop+(n-.5)*lh-st.offsetHeight/2)+'px';st.classList.add('on')};
+const p=document.createElement('span');p.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';h.appendChild(p);const base=p.getBoundingClientRect().top-hr.top;p.remove();
+st.style.top=(h.offsetTop+base-fs*.36-st.offsetHeight/2)+'px';st.classList.add('on')};
 addEventListener('resize',place);addEventListener('load',place);if(document.fonts)document.fonts.ready.then(place);
 new MutationObserver(()=>requestAnimationFrame(place)).observe(document.getElementById('main'),{childList:true});requestAnimationFrame(place)})();
 </script>
