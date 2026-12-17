@@ -839,7 +839,7 @@ async function make(m){
   const yTop=yName-nameH-44-M/2;
   // foto
   const ph=yTop-(M*2+2)-M;
-  try{const i=await img(m.gal?('https://onlykustom.it/wp-content/uploads/classified-listing/2026/'+m.gal[0]):('img/'+m.img+'-l.webp'),1);const r=Math.max((W)/i.width,ph/i.height),sw=W/r,sh=ph/r;c.drawImage(i,(i.width-sw)/2,(i.height-sh)*.75,sw,sh,0,M*2+2+M/2,W,ph)}catch(e){}
+  try{const i=await img(m.gal?('img/a/'+m.gal[0].replace(/\//g,'-').replace(/\.[^.]+$/,'')+'.webp'):('img/'+m.img+'-l.webp'),1);const r=Math.max((W)/i.width,ph/i.height),sw=W/r,sh=ph/r;c.drawImage(i,(i.width-sw)/2,(i.height-sh)*.75,sw,sh,0,M*2+2+M/2,W,ph)}catch(e){}
   // marca
   c.font='400 32px '+mono;c.fillText((m.mar||'Harley-Davidson').toUpperCase(),M,yTop+M/2+32);
   // modello
@@ -914,7 +914,7 @@ const M=[
 ];
 const BYN={};M.forEach(m=>BYN[m.n]=m);
 const pad=n=>String(n).padStart(3,'0');
-const PH=g=>g.includes('/')?'https://onlykustom.it/wp-content/uploads/classified-listing/2026/'+g:IMG+g+'-l.webp';
+const PH=g=>g.includes('/')?'img/a/'+g.replace(/\//g,'-').replace(/\.[^.]+$/,'')+'.webp':IMG+g+'-l.webp';
 const COV=m=>m.gal?PH(m.gal[0]):IMG+m.img+'-s.webp';
 const VEN='Pasquale Bizzarri',TELV='+39 3452592906';
 const nome=m=>m.mod;
