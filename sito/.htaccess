@@ -1,0 +1,38 @@
+# OnlyKustom su hosting Linux Aruba (Apache)
+Options -Indexes
+DirectoryIndex index.php
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # sempre https e www
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
+  RewriteRule ^ https://www.onlykustom.it%{REQUEST_URI} [L,R=301]
+
+  # cartelle interne mai raggiungibili dal web
+  RewriteRule ^(app|install|cli)(/|$) - [F,L]
+
+  # tutto ciò che non è un file esistente va a index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  <FilesMatch "\.(webp|woff2|svg|css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# file di configurazione e sorgenti mai scaricabili
+<FilesMatch "\.(sql|md|log|json|dist)$|^config\.php$">
+  Require all denied
+</FilesMatch>
