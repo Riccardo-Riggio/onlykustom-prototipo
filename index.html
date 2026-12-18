@@ -715,7 +715,7 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 .mmenu nav a{padding:8px 0}
 /* 16/12 22:30 aquila con cartiglio OK = timbro secondario (prezzi, conferma) */
 .aq{display:block;aspect-ratio:300/302;background:currentColor;-webkit-mask:url(img/aquila.svg) center/contain no-repeat;mask:url(img/aquila.svg) center/contain no-repeat}
-.fill{min-height:calc(100svh - var(--hh))}.fqa{align-items:start}.fqa .faq{grid-column:1/9;max-width:none}.fqa .aq{grid-column:10/13;position:sticky;top:calc(var(--hh) + var(--s))}
+.fill{min-height:calc(100svh - var(--hh))}.fcol{display:flex;flex-direction:column}.fcol>section:last-child{flex:1;display:flex}.fcol>section:last-child>.w{flex:1;display:flex;flex-direction:column}.fcol .acc{flex:1}.fqa{align-items:start}.fqa .faq{grid-column:1/9;max-width:none}.fqa .aq{grid-column:10/13;align-self:end}
 @media (max-width:900px){.fqa .faq{grid-column:1/-1}.fqa .aq{grid-column:1/3;position:static;margin-top:calc(var(--s) * 4)}}
 /* 17/12 aquila in fondo al menu mobile */
 .mmenu:not([hidden]){display:flex;flex-direction:column}.mmenu .mmh{width:100%;box-sizing:border-box}.mmenu .aq{margin:auto var(--m) var(--m) auto;flex:none;width:calc((100% - var(--m) * 5) / 4 * 2 + var(--m));color:var(--or)}
@@ -952,6 +952,7 @@ const FAQ=[
 ['Il mio numero di telefono sarà visibile?','Sì, perché chi è interessato ti contatta solo al telefono: sul sito non ci sono messaggi. Il numero appare dopo un clic su “Mostra il numero”, così i programmi che raccolgono numeri non lo leggono.'],
 ['Quando pago?','Quando invii l\'annuncio l\'importo viene solo bloccato sulla carta. Controlliamo ogni annuncio prima di metterlo online, di solito entro 24 ore: se lo approviamo addebitiamo il pagamento, se no il blocco si annulla e non paghi nulla. I pagamenti passano da Stripe: i dati della carta non arrivano mai a noi.'],
 ['Cosa succede quando l\'annuncio scade?','Esce dal sito. Tre giorni prima ti mandiamo un\'email: se vuoi lo ripubblichi con un clic.'],
+['Posso modificare l\'annuncio dopo averlo pubblicato?','Sì, dal tuo account: cambi testo, prezzo e foto quando vuoi, senza costi.'],
 ['Come faccio foto buone con il telefono?','Di giorno, all\'aperto, con la moto intera di lato. Poi motore, cruscotto e dettagli. Almeno 6 foto.'],
 ['Non voglio occuparmene io. Cosa posso fare?','Se è una Harley-Davidson, Kustomporn a Vidigulfo (PV) la vende per te in conto vendita.'],
 ['Come segnalo un annuncio sospetto?','In ogni annuncio c\'è il link “Segnala l\'annuncio”. Rispondiamo entro 48 ore.']];
@@ -1042,14 +1043,14 @@ return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div cl
 <section class="sec"><div class="w"><div class="sh"><h2>Domande</h2></div>${faq(FAQ.slice(0,6))}</div></section>`}
 
 function domande(){return `<div class="fill"><section class="hero"><div class="w g"><h1>Domande frequenti</h1><div class="hl"><p class="lead">Prezzi, annunci, contatti e sicurezza.<br>Se non trovi la tua risposta, <a href="#legale">scrivici</a>.</p></div></div></section><section style="padding-bottom:var(--s)"><div class="w g fqa">${faq(FAQ)}<span class="aq" aria-hidden="true"></span></div></section></div>`}
-function accedi(){return `<section class="hero"><div class="w g"><h1>Accedi</h1><div class="hl"><p class="lead">Entra per gestire e rinnovare i tuoi annunci.<br>Se non hai un account, lo crei mentre pubblichi.</p></div></div></section>
+function accedi(){return `<div class="fill fcol"><section class="hero"><div class="w g"><h1>Accedi</h1><div class="hl"><p class="lead">Entra per gestire e rinnovare i tuoi annunci.<br>Se non hai un account, lo crei mentre pubblichi.</p></div></div></section>
 <section><div class="w"><div class="acc">
 <div><h2>Hai già un account</h2>
 <form id="af" novalidate><div class="fld"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email"><p class="err" id="ae-e" hidden></p></div><div class="fld"><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password"><p class="hint"><a href="#accedi">Password dimenticata?</a></p></div><div class="fa"><button class="btn b1" type="submit">Accedi ${ARR}</button></div><p id="amsg" aria-live="polite" style="margin-top:12px"></p></form></div>
 <div><h2>Sei nuovo su OnlyKustom</h2><p class="lead" style="color:var(--ink)">Per vendere serve un account. Lo crei nel primo passaggio dell'annuncio.</p>
 <ul class="lst"><li><span>01</span><span>Crea il tuo account</span></li><li><span>02</span><span>Descrivi la moto</span></li><li><span>03</span><span>Scegli la durata e pubblica</span></li></ul>
 <a class="btn b2" href="#pubblica">Crea il tuo account ${ARR}</a></div>
-</div></div></section>`}
+</div></div></section></div>`}
 function legale(){return `<section class="hero"><div class="w"><div class="form"><h1>Note legali</h1><p class="lead" style="margin-top:var(--s)">Struttura delle pagine. I testi vanno scritti e verificati da un consulente prima di attivare i pagamenti.</p>
 <dl class="spec" style="margin-top:32px">${['Ragione sociale','Sede','Partita IVA','Email e PEC','Punto di contatto (DSA)'].map(a=>`<div><dt>${a}</dt><dd class="gr">Da inserire</dd></div>`).join('')}</dl>
 ${[['Condizioni d\'uso e di vendita','Cosa si può pubblicare, responsabilità, foto, prezzi IVA inclusa, recesso e rimborsi.'],['Segnalazioni e rimozioni','Come si segnala un annuncio, tempi di risposta, come contestare una decisione.'],['Privacy','Quali dati raccogliamo, perché e per quanto tempo. Il telefono non è mai obbligatorio.'],['Cookie','Solo cookie tecnici, nessun tracciamento pubblicitario.'],['Dichiarazione di accessibilità','Livello di conformità alle WCAG 2.2 AA, parti non ancora accessibili e come segnalarle.']].map(([t,d])=>`<h2 style="margin-top:32px">${t}</h2><p class="gr" style="margin-top:8px">${d}</p>`).join('')}</div></div></section>`}
