@@ -1035,7 +1035,7 @@ return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div cl
 <div class="fld"><label for="pd">Descrizione</label><textarea id="pd" placeholder=" "></textarea><p class="hint">Cosa hai modificato, tagliandi, eventuali difetti.</p></div>
 </fieldset>
 <fieldset class="ws" data-w="2" hidden style="border:0;padding:0;margin:0"><legend class="sr">Durata e pubblicazione</legend>
-<div class="rw"><p class="rl">Per quanto tempo?</p><div class="opts2 rv"><label class="opt"><input type="radio" name="du" value="21" checked>3 settimane<span class="v">9,99 €</span></label><label class="opt"><input type="radio" name="du" value="35">5 settimane<span class="v">14,99 €</span></label></div></div>
+<div class="rw"><p class="rl">Per quanto tempo?</p><div class="opts2 rv" onchange="document.getElementById('du-n').textContent=event.target.value=='35'?'Paghi solo 4 settimane: una è in regalo.':'Paghi solo 2 settimane: una è in regalo.'"><label class="opt"><input type="radio" name="du" value="21" checked>3 settimane<span class="v">9,99 €</span></label><label class="opt"><input type="radio" name="du" value="35">5 settimane<span class="v">14,99 €</span></label></div><p class="hint" id="du-n" aria-live="polite">Paghi solo 2 settimane: una è in regalo.</p></div>
 <div class="fld"><label for="vt">Telefono</label><input type="tel" id="vt" autocomplete="tel" placeholder=" "><p class="hint">Chi è interessato ti chiama a questo numero.</p><p class="err" id="vt-e" hidden></p></div>
 </fieldset>
 <div class="fa"><button class="btn b1" type="submit" id="wnext">Continua ${ARR}</button><button type="button" class="btn b3" id="wback" hidden>${BACK} Indietro</button></div>
