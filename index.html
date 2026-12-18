@@ -383,7 +383,7 @@ footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
 #modulo{padding-bottom:0}
 :is(#pf,.pf2) .fa .btn{min-width:0;width:100%;justify-content:space-between}
 #wnext{grid-column:4/7;grid-row:1}#wback{grid-column:7/10;grid-row:1}
-#pmsg{margin-top:var(--s)}#pmsg:empty{display:none}
+#pmsg{grid-column:10/13;grid-row:1;margin:0;align-self:start;display:grid}#pmsg>span{grid-area:1/1}
 @media (max-width:900px){
 .wsteps{grid-template-columns:1fr}
 .wsteps li{grid-column:1/-1;margin:0;display:none}.wsteps li.on{display:flex;padding-left:12px}
@@ -391,7 +391,7 @@ footer .leg p:first-child,footer .leg p:last-child{grid-column:1/-1}
 :is(#pf,.pf2) .fld,:is(#pf,.pf2) .rw,:is(#pf,.pf2) .fa{grid-template-columns:repeat(4,minmax(0,1fr))}
 :is(#pf,.pf2) .fld>label,:is(#pf,.pf2) .rl,:is(#pf,.pf2) .fld>input,:is(#pf,.pf2) .fld>select,:is(#pf,.pf2) .fld>textarea,:is(#pf,.pf2) .rv,:is(#pf,.pf2) .hint,:is(#pf,.pf2) .err,:is(#pf,.pf2) .prev{grid-column:1/-1;grid-row:auto}
 :is(#pf,.pf2) .fld>label:has(+textarea){padding-top:0}
-#wnext,#wback{grid-column:span 2;grid-row:1}
+#wnext,#wback{grid-column:span 2;grid-row:1}#pmsg{grid-column:1/-1;grid-row:2;margin-top:var(--s)}
 :is(#pf,.pf2) .fa:has(#wback[hidden]) #wnext{grid-column:1/-1}
 }
 
@@ -1038,8 +1038,7 @@ return `<section class="hero"><div class="w g"><h1>Vendi la tua moto</h1><div cl
 <div class="rw"><p class="rl">Per quanto tempo?</p><div class="opts2 rv" onchange="document.getElementById('du-n').textContent=event.target.value=='35'?'Paghi solo 4 settimane: una è in regalo.':'Paghi solo 2 settimane: una è in regalo.'"><label class="opt"><input type="radio" name="du" value="21" checked>3 settimane<span class="v">9,99 €</span></label><label class="opt"><input type="radio" name="du" value="35">5 settimane<span class="v">14,99 €</span></label></div><p class="hint" id="du-n" aria-live="polite">Paghi solo 2 settimane: una è in regalo.</p></div>
 <div class="fld"><label for="vt">Telefono</label><input type="tel" id="vt" autocomplete="tel" placeholder=" "><p class="hint">Chi è interessato ti chiama a questo numero.</p><p class="err" id="vt-e" hidden></p></div>
 </fieldset>
-<div class="fa"><button class="btn b1" type="submit" id="wnext">Continua ${ARR}</button><button type="button" class="btn b3" id="wback" hidden>${BACK} Indietro</button></div>
-<p id="pmsg" aria-live="polite"></p>
+<div class="fa"><button class="btn b1" type="submit" id="wnext">Continua ${ARR}</button><button type="button" class="btn b3" id="wback" hidden>${BACK} Indietro</button><p class="hint" id="pmsg" aria-live="polite" hidden><span>L'importo viene solo bloccato sulla carta: lo addebitiamo quando approviamo l'annuncio.</span><span style="visibility:hidden">Qui si passa al pagamento: nel prototipo non è attivo.</span></p></div>
 </form></div></div></section>
 <section class="sec"><div class="w"><div class="sh"><h2>Domande</h2></div>${faq(FAQ.slice(0,6))}</div></section>`}
 
@@ -1205,14 +1204,14 @@ $('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.hr
 $('rep').onclick=()=>{$('info2').textContent='Qui si apre il modulo di segnalazione. Rispondiamo entro 48 ore.'};}
 const pf=$('pf');
 if(pf){let w=0;const ws=[...pf.querySelectorAll('.ws')],T=['Il tuo account','La tua moto','Durata e pubblicazione'];
-const show=()=>{ws.forEach((f,i)=>f.hidden=i!=w);document.querySelectorAll('.wsteps li').forEach((l,i)=>{l.classList.toggle('on',i==w);l.classList.toggle('done',i<w);if(i==w)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});$('wback').hidden=!w;$('wnext').innerHTML=w==2?'Continua al pagamento':'Continua '+ARR;$('pmsg').textContent='';$('modulo').scrollIntoView();$('wt').tabIndex=-1;$('wt').focus({preventScroll:true})};
+const show=()=>{ws.forEach((f,i)=>f.hidden=i!=w);document.querySelectorAll('.wsteps li').forEach((l,i)=>{l.classList.toggle('on',i==w);l.classList.toggle('done',i<w);if(i==w)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});$('wback').hidden=!w;$('wnext').innerHTML=w==2?'Continua al pagamento':'Continua '+ARR;$('pmsg').hidden=w!=2;[...$('pmsg').children].forEach((x,i)=>x.style.visibility=i?'hidden':'');$('modulo').scrollIntoView();$('wt').tabIndex=-1;$('wt').focus({preventScroll:true})};
 $('wback').onclick=()=>{w--;show()};
 pf.onsubmit=e=>{e.preventDefault();
 if(w==0){const n=$('vn').value.trim(),a=$('ve').value.includes('@'),p=$('vp').value.length>=8,c=$('vc').checked;err('vn',n?'':'Scrivi nome e cognome.');err('ve',a?'':'Scrivi un indirizzo email valido.');err('vp',p?'':'Servono almeno 8 caratteri.');err('vc',c?'':'Accetta le condizioni per continuare.');if(!n){$('vn').focus();return}if(!a){$('ve').focus();return}if(!p){$('vp').focus();return}if(!c)return}
 if(w==1){const a=$('pmo').value.trim(),b=$('pp').value.trim();err('pmo',a?'':'Scrivi marca e modello.');err('pp',b?'':'Scrivi il prezzo che chiedi.');if(!a){$('pmo').focus();return}if(!b){$('pp').focus();return}}
 if(w==2){const t=$('vt').value.replace(/\D/g,'').length>=9;err('vt',t?'':'Scrivi il numero a cui chiamarti.');if(!t){$('vt').focus();return}}
 if(w<2){w++;show();return}
-$('pmsg').textContent='Qui si passa al pagamento. L\'importo viene solo bloccato sulla carta: lo addebitiamo quando approviamo l\'annuncio, di solito entro 24 ore. Se non lo approviamo, il blocco si annulla e non paghi nulla. Nel prototipo i pagamenti non sono attivi.'};
+[...$('pmsg').children].forEach((x,i)=>x.style.visibility=i?'':'hidden')};
 $('pf1').onchange=e=>{$('pv2').innerHTML=[...e.target.files].slice(0,20).map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')}}
 const af=$('af');if(af)af.onsubmit=e=>{e.preventDefault();const a=$('ae').value.includes('@');err('ae',a?'':'Scrivi un indirizzo email valido.');if(a){sessionStorage.setItem('okU','1');location.hash='#account'}};
 }
