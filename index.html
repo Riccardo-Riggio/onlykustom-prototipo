@@ -22,6 +22,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 p a,.note a,dd a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+strong,b,th,summary,legend{font-weight:400}
 ul{list-style:none}
 button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
@@ -37,12 +38,12 @@ h1{font-size:clamp(56px,7vw,112px);line-height:.84}
 h2{font-size:40px;line-height:36px}
 .h1x{font-size:clamp(44px,7.5vw,120px);line-height:.82;grid-column:1/-1}
 .sh h2{font-size:clamp(48px,8vw,128px);line-height:.82}
-h3{font-size:19px;line-height:22px;font-weight:500;letter-spacing:-.01em}
+h3{font-size:19px;line-height:22px;font-weight:400;letter-spacing:-.01em}
 .lead{font-size:21px;line-height:26px;color:var(--g);letter-spacing:-.01em}
 .ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
 
 /* pulsanti: rettangoli pieni, testo esplicito, 56 px */
-.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:48px;padding:0 16px;border:1px solid transparent;border-radius:0;font:500 17px/22px var(--sans);text-decoration:none;cursor:pointer;text-align:left}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:48px;padding:0 16px;border:1px solid transparent;border-radius:0;font:400 17px/22px var(--sans);text-decoration:none;cursor:pointer;text-align:left}
 .b1{background:var(--or);color:#000;border-color:var(--ink)}.b1:hover{background:var(--orh);color:#fff}
 .b2{background:var(--ink);color:var(--bg);border-color:var(--ink)}.b2:hover{background:var(--orh)}
 .b3{background:transparent;color:inherit;border-color:currentColor}.b3:hover{background:var(--ink);color:#fff}
@@ -114,7 +115,7 @@ figcaption,.cap{margin-top:8px;font:400 var(--mo) var(--mono);letter-spacing:-.0
 .card{transition:background-color .15s,color .15s}.card:hover,.card:focus-visible{background:var(--ink);color:#fff}
 .card:hover .no,.card:hover .meta,.card:hover .pz,.card:hover h3,.card:focus-visible .no,.card:focus-visible .meta,.card:focus-visible .pz,.card:focus-visible h3{color:#fff}
 .card .meta{font:400 var(--mo) var(--mono);letter-spacing:-.01em;color:var(--g);margin-top:8px}
-.card .pz{font-size:19px;line-height:22px;font-weight:500;margin-top:8px}
+.card .pz{font-size:19px;line-height:22px;font-weight:400;margin-top:8px}
 
 /* filtri */
 .fbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px var(--m);align-items:end;margin:0 calc(var(--m) * -1);padding:var(--s) var(--m);background:var(--ink);color:#fff}
@@ -245,7 +246,7 @@ footer .leg p{grid-column:1/-1}
 .pt{border-collapse:collapse;width:100%;font-size:16px;line-height:20px}
 .pt th,.pt td{text-align:left;vertical-align:top;padding:8px var(--m) 16px 0;border-top:1px solid var(--ink)}
 .pt thead th{font:400 var(--mo) var(--mono);color:var(--g)}
-.pt th{font-weight:500;width:25%}
+.pt th{font-weight:400;width:25%}
 .src li{margin-bottom:8px}
 
 @media (max-width:1100px){.lg{display:none}}
@@ -715,7 +716,7 @@ input:hover,textarea:hover,input[type=search]:hover{box-shadow:none}
 .mmenu nav a{padding:8px 0}
 /* 16/12 22:30 aquila con cartiglio OK = timbro secondario (prezzi, conferma) */
 .aq{display:block;aspect-ratio:300/302;background:currentColor;-webkit-mask:url(img/aquila.svg) center/contain no-repeat;mask:url(img/aquila.svg) center/contain no-repeat}
-.fill{min-height:calc(100svh - var(--hh))}.fcol{display:flex;flex-direction:column}.fcol>section:last-child{flex:1;display:flex}.fcol>section:last-child>.w{flex:1;display:flex;flex-direction:column}.fcol .acc{flex:1}.fqa{align-items:start}.fqa .faq{grid-column:1/9;max-width:none}.fqa .aq{grid-column:10/13;align-self:end}
+.fill{min-height:calc(100svh - var(--hh))}.fcol{display:flex;flex-direction:column}.fcol>section:last-child{flex:1;display:flex}.fcol>section:last-child>.w{flex:1;display:flex;flex-direction:column}.fcol .acc{flex:1;grid-template-rows:auto 1fr}@media (min-width:901px){.fcol .acc::after{content:"";grid-row:2;grid-column:7/13;margin-left:calc(var(--m) / -2);border-left:1px solid var(--ink)}}.fqa{align-items:start}.fqa .faq{grid-column:1/9;max-width:none}.fqa .aq{grid-column:10/13;align-self:end}
 @media (max-width:900px){.fqa .faq{grid-column:1/-1}.fqa .aq{grid-column:1/3;position:static;margin-top:calc(var(--s) * 4)}}
 /* 17/12 aquila in fondo al menu mobile */
 .mmenu:not([hidden]){display:flex;flex-direction:column}.mmenu .mmh{width:100%;box-sizing:border-box}.mmenu .aq{margin:auto var(--m) var(--m) auto;flex:none;width:calc((100% - var(--m) * 5) / 4 * 2 + var(--m));color:var(--or)}
