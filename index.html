@@ -814,8 +814,9 @@ h3,summary,.card .pz,.dc p,.wsteps li{font-size:16px;line-height:20px}
 .btn,.fbtn,.csl li{font-size:16px;line-height:20px}
 }
 
-/* riga piccola dei pulsanti home: 24 px = testo grande WCAG, basta 3:1 (nero su #a82e04 = 3,1:1) */
-.choice .s,.hh .choice .s{font:400 24px/28px var(--sans);letter-spacing:-.01em}
+/* riga piccola dei pulsanti home (Riccardo 21/12): corpo dell'apertura 21/24, mobile 20/22. Arancio su arancio = eccezione voluta (contrasto 2:1) */
+.choice .s,.hh .choice .s{font:400 21px/24px var(--sans);letter-spacing:-.01em}
+@media (max-width:900px){.choice .s,.hh .choice .s{font-size:20px;line-height:22px}}
 
 /* sotto il filetto finale resta --s di bianco prima della fascia successiva */
 .sec.gs,.gs{padding-bottom:var(--s)}
